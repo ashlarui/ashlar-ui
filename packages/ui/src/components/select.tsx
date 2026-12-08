@@ -19,7 +19,7 @@ import { useField, useFieldControl } from "./field";
 
 // Trigger heights match Button (xs 24, sm 28, default 32, lg 36).
 export const selectTriggerVariants = cva(
-  "inline-flex w-full min-w-36 cursor-pointer items-center gap-2 bg-card text-start shadow-raised transition-[box-shadow,background-color] duration-150 ease-out outline-none select-none hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-64 data-expanded:shadow-raised-hover data-invalid:ring-2 data-invalid:ring-destructive/30 [&_svg]:shrink-0",
+  "inline-flex w-full min-w-36 cursor-pointer items-center gap-2 bg-card text-start shadow-raised transition-[box-shadow,background-color] duration-instant ease-out outline-none select-none hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-64 data-expanded:shadow-raised-hover data-invalid:ring-2 data-invalid:ring-destructive/30 [&_svg]:shrink-0",
   {
     variants: {
       size: {
@@ -52,7 +52,7 @@ export const selectItemVariants = cva(
 export const listboxContentClass = (size: ControlSize) =>
   cn(
     "relative z-50 max-h-(--kb-popper-content-available-height) min-w-(--kb-popper-anchor-width) overflow-hidden frame-inset-1 bg-popover text-popover-foreground shadow-surface outline-none",
-    "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-200 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-150 motion-reduce:animate-none",
+    "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-instant motion-reduce:animate-none",
     size === "xs" ? "frame-control-sm" : size === "sm" ? "frame-control-md" : "frame-lg",
   );
 

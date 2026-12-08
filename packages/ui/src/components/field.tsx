@@ -1,5 +1,5 @@
 import { dynamic, type JSX } from "@solidjs/web";
-import { Show, createContext, createEffect, createMemo, createSignal, createUniqueId, omit, onSettled, useContext, type ValidComponent } from "solid-js";
+import { Show, createContext, createMemo, createSignal, createUniqueId, omit, onSettled, useContext, type ValidComponent } from "solid-js";
 import { ControlSizeContext, useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
 import { cn } from "../lib/utils";
 
@@ -177,36 +177,27 @@ export function FieldDescription(props: JSX.HTMLAttributes<HTMLParagraphElement>
 }
 
 export type FieldErrorProps = Omit<JSX.HTMLAttributes<HTMLParagraphElement>, "children"> & {
-  /** The message. The error stays collapsed while it is empty. */
+  /** The message. Nothing renders while it is empty. */
   children?: JSX.Element;
 };
 
-/** Slides open while it has a message and shut when it is cleared. */
+/** Rises in while it has a message; the field links it to the control only while `invalid`. */
 export function FieldError(props: FieldErrorProps) {
   const field = useField();
   const message = createMemo(() => props.children);
-  // Keep the last message while the row collapses, so it doesn't empty before it closes.
-  const [last, setLast] = createSignal<JSX.Element>(undefined);
-  createEffect(message, (m) => {
-    if (m) setLast(() => m);
-  });
   const rest = omit(props, "class", "children");
   return (
-    <div
-      data-slot="field-error"
-      data-open={message() ? "" : undefined}
-      class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-open:grid-rows-[1fr] data-open:opacity-100 motion-reduce:transition-none"
-    >
+    <Show when={message()}>
       <p
+        data-slot="field-error"
         id={field?.errorId}
-        aria-live="polite"
-        aria-hidden={message() ? undefined : "true"}
-        class={cn("min-h-0 overflow-hidden text-ui-sm text-destructive-text", props.class)}
+        role="alert"
+        class={cn("animate-rise text-ui-sm text-destructive-text", props.class)}
         {...rest}
       >
-        {message() ? message() : last()}
+        {message()}
       </p>
-    </div>
+    </Show>
   );
 }
 

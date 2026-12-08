@@ -12,7 +12,7 @@ import { cn, type KobalteAttrs } from "../lib/utils";
  * `tile` stacks a large icon over its label; put the glyph in ToggleGroupItemIcon.
  */
 export const toggleVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-control text-ui font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow] duration-150 ease-out outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-64 data-pressed:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-control text-ui font-medium whitespace-nowrap text-muted-foreground transition-[background-color,color,box-shadow] duration-instant ease-out outline-none select-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-64 data-pressed:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -126,7 +126,7 @@ export function ToggleGroupItemIcon(props: JSX.HTMLAttributes<HTMLSpanElement>) 
       data-slot="toggle-group-item-icon"
       aria-hidden="true"
       class={cn(
-        "flex size-12 items-center justify-center rounded-2xl transition-[background-color,box-shadow] duration-200 ease-out group-hover/toggle:bg-foreground/5 group-data-pressed/toggle:bg-card group-data-pressed/toggle:shadow-raised",
+        "flex size-12 items-center justify-center rounded-2xl transition-[background-color,box-shadow] duration-standard ease-out group-hover/toggle:bg-foreground/5 group-data-pressed/toggle:bg-card group-data-pressed/toggle:shadow-raised",
         props.class,
       )}
       {...rest}

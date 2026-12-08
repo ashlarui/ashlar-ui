@@ -302,11 +302,11 @@ export function Calendar(props: CalendarProps) {
                                 onPointerEnter={() => isRange() && range().from && !range().to && setHovered(d)}
                                 onKeyDown={(e) => onKeyDown(e, d)}
                                 class={cn(
-                                  "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-lg tabular-nums outline-none transition-colors duration-150",
+                                  "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-lg tabular-nums outline-none transition-colors duration-instant",
                                   "hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring",
                                   "data-outside:text-muted-foreground/60",
                                   "data-preview:shadow-[inset_0_0_0_1.5px_var(--primary)]",
-                                  "data-selected:bg-primary data-selected:font-semibold data-selected:text-primary-foreground data-selected:hover:bg-primary",
+                                  "data-selected:animate-pop data-selected:bg-primary data-selected:font-semibold data-selected:text-primary-foreground data-selected:hover:bg-primary",
                                   "disabled:cursor-not-allowed disabled:text-muted-foreground/40 disabled:line-through disabled:hover:bg-transparent",
                                   "aria-[current=date]:not-data-selected:font-semibold aria-[current=date]:not-data-selected:underline aria-[current=date]:not-data-selected:underline-offset-4",
                                 )}

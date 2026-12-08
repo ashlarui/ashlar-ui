@@ -83,7 +83,7 @@ export function Radio(props: RadioProps) {
         class={cn(
           radioVariants({ size: size() }),
           "group/radio relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-background shadow-[inset_0_0_0_1px_var(--border-control)] outline-none after:absolute after:-inset-1 dark:bg-input/32",
-          "transition-[background-color,box-shadow] duration-150 data-checked:shadow-[inset_0_0_0_1px_var(--primary)]",
+          "transition-[background-color,box-shadow] duration-instant data-checked:shadow-[inset_0_0_0_1px_var(--primary)]",
           "peer-focus-visible:ring-2 peer-focus-visible:ring-ring data-invalid:shadow-[inset_0_0_0_1px_var(--destructive)] data-disabled:cursor-not-allowed data-disabled:opacity-64",
           props.class,
         )}
@@ -91,7 +91,7 @@ export function Radio(props: RadioProps) {
         <KRadioGroup.ItemIndicator forceMount class="flex items-center justify-center">
           <span
             data-slot="radio-dot"
-            class="block scale-0 rounded-full bg-primary transition-transform duration-200 ease-[cubic-bezier(0.34,1.3,0.64,1)] group-data-checked/radio:scale-100 motion-reduce:transition-none"
+            class="block scale-0 rounded-full bg-primary transition-transform duration-standard ease-spring group-data-checked/radio:scale-100 motion-reduce:transition-none"
           />
         </KRadioGroup.ItemIndicator>
       </KRadioGroup.ItemControl>

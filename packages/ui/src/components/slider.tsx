@@ -128,7 +128,7 @@ export function Slider<V extends number | number[]>(props: SliderProps<V>) {
                   data-active={active() ? "" : undefined}
                   style={{ [vertical() ? "bottom" : "inset-inline-start"]: `${pct()}%` }}
                   class={cn(
-                    "pointer-events-none absolute rounded-full transition-colors duration-150",
+                    "pointer-events-none absolute rounded-full transition-colors duration-instant",
                     contained() ? "size-1.5 bg-foreground/25 data-active:bg-primary-foreground/45" : "size-1 bg-foreground/20 data-active:bg-primary-foreground/70",
                     vertical() ? "left-1/2 -translate-x-1/2 translate-y-1/2" : "top-1/2 -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2",
                   )}
@@ -146,8 +146,7 @@ export function Slider<V extends number | number[]>(props: SliderProps<V>) {
                   "group/thumb block rounded-full bg-card shadow-raised outline-none",
                   vertical() ? "left-1/2 -translate-x-1/2" : "top-1/2 -translate-y-1/2",
                   dims().thumb,
-                  "transition-[scale,box-shadow] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] has-focus-visible:ring-2 has-focus-visible:ring-ring motion-reduce:transition-none",
-                  contained() ? "active:scale-95" : "hover:scale-110 active:scale-115",
+                  "transition-[box-shadow] duration-instant has-focus-visible:ring-2 has-focus-visible:ring-ring motion-reduce:transition-none",
                 )}
               >
                 <KSlider.Input />
@@ -157,7 +156,7 @@ export function Slider<V extends number | number[]>(props: SliderProps<V>) {
                     aria-hidden="true"
                     class={cn(
                       "pointer-events-none absolute rounded-md bg-popover px-2 py-0.5 text-ui-sm font-medium whitespace-nowrap text-popover-foreground tabular-nums shadow-surface",
-                      "transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                      "transition-[opacity,scale] duration-standard ease-ash motion-reduce:transition-none",
                       vertical() ? "top-1/2 left-full ml-2 origin-left -translate-y-1/2" : "bottom-full left-1/2 mb-2 origin-bottom -translate-x-1/2",
                       props.showValue === "always"
                         ? "opacity-100"
