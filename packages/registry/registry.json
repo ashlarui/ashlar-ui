@@ -468,7 +468,8 @@
    "registryDependencies": [
     "theme",
     "utils",
-    "control-size"
+    "control-size",
+    "field"
    ],
    "files": [
     {
@@ -492,7 +493,8 @@
     "theme",
     "utils",
     "control-size",
-    "icons"
+    "icons",
+    "field"
    ],
    "files": [
     {
@@ -1541,6 +1543,53 @@
    ],
    "meta": {
     "category": "Charts"
+   }
+  },
+  {
+   "name": "field",
+   "type": "registry:ui",
+   "title": "Field",
+   "description": "Label, control, help text and error wired together by ids.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/field.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "select",
+   "type": "registry:ui",
+   "title": "Select",
+   "description": "A button that opens a listbox to choose one option.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/select.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
    }
   }
  ]

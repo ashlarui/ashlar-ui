@@ -3,6 +3,7 @@ import { omit } from "solid-js";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
 import { cn } from "../lib/utils";
+import { useFieldControl } from "./field";
 
 // Padding and text follow the Input sizes, so a textarea under an input of the same size keeps the same inset and type.
 export const textareaVariants = cva(
@@ -25,5 +26,6 @@ export type TextareaProps = JSX.TextareaHTMLAttributes<HTMLTextAreaElement> & { 
 export function Textarea(props: TextareaProps) {
   const rest = omit(props, "class", "size");
   const size = useControlSize(() => props.size);
-  return <textarea data-slot="textarea" data-size={size()} class={cn(textareaVariants({ size: size() }), props.class)} {...rest} />;
+  const field = useFieldControl();
+  return <textarea data-slot="textarea" data-size={size()} class={cn(textareaVariants({ size: size() }), props.class)} {...field} {...rest} />;
 }
