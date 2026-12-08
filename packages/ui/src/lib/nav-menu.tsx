@@ -80,6 +80,7 @@ export type NavMenuItemProps = KobalteAttrs<Omit<JSX.HTMLAttributes<HTMLDivEleme
   closeOnSelect?: boolean;
   /** Render the item as a link. */
   href?: string;
+  hreflang?: string;
   variant?: "default" | "destructive";
   textValue?: string;
 };

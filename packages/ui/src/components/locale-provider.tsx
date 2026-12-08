@@ -16,6 +16,8 @@ export type LocaleLabels = {
   accountMenu: (name: string) => string
   workspaceSwitch: (name: string) => string
   createWorkspace: string
+  profileSetup: string
+  nextStep: (step: string) => string
   workspaces: string
   hasChanges: string
   closeTab: string
@@ -60,6 +62,8 @@ const en: LocaleLabels = {
   accountMenu: (n) => `Account menu for ${n}`,
   workspaceSwitch: (n) => `Workspace: ${n}. Switch workspace`,
   createWorkspace: "Create workspace",
+  profileSetup: "Profile setup",
+  nextStep: (s) => `Next: ${s}`,
   workspaces: "Workspaces",
   hasChanges: "Has changes",
   closeTab: "Close tab",
@@ -104,6 +108,8 @@ const zhCN: LocaleLabels = {
   accountMenu: (n) => `${n}的账号菜单`,
   workspaceSwitch: (n) => `工作区：${n}。切换工作区`,
   createWorkspace: "创建工作区",
+  profileSetup: "资料设置",
+  nextStep: (s) => `下一步：${s}`,
   workspaces: "工作区",
   hasChanges: "有更改",
   closeTab: "关闭标签页",
@@ -148,6 +154,8 @@ const ja: LocaleLabels = {
   accountMenu: (n) => `${n} のアカウントメニュー`,
   workspaceSwitch: (n) => `ワークスペース：${n}。ワークスペースを切り替え`,
   createWorkspace: "ワークスペースを作成",
+  profileSetup: "プロフィール設定",
+  nextStep: (s) => `次へ：${s}`,
   workspaces: "ワークスペース",
   hasChanges: "変更あり",
   closeTab: "タブを閉じる",

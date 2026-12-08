@@ -1793,6 +1793,109 @@
    "meta": {
     "category": "Navigation"
    }
+  },
+  {
+   "name": "user-menu",
+   "type": "registry:ui",
+   "title": "User Menu",
+   "description": "The signed-in user's avatar and name, opening the account menu with optional setup progress.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/user-menu.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "workspace-switcher",
+   "type": "registry:ui",
+   "title": "Workspace Switcher",
+   "description": "The current workspace's mark and name at the top of a sidebar, opening a menu of the others.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/workspace-switcher.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "version-switcher",
+   "type": "registry:ui",
+   "title": "Version Switcher",
+   "description": "A docs version picker whose options link to the same page in each release.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu",
+    "locale-provider",
+    "badge",
+    "button"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/version-switcher.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "locale-switcher",
+   "type": "registry:ui",
+   "title": "Locale Switcher",
+   "description": "A header control listing the site's languages, each a link labelled in its own language.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu",
+    "locale-provider",
+    "button"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/locale-switcher.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Foundations"
+   }
   }
  ]
 }
