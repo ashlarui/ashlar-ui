@@ -1746,6 +1746,53 @@
    "meta": {
     "category": "Navigation"
    }
+  },
+  {
+   "name": "menubar",
+   "type": "registry:ui",
+   "title": "Menubar",
+   "description": "A row of menus, as in a desktop app's title bar.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/menubar.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "navigation-menu",
+   "type": "registry:ui",
+   "title": "Navigation Menu",
+   "description": "Site navigation with panels of links that open from a header.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/navigation-menu.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
   }
  ]
 }

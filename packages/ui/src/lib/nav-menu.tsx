@@ -23,43 +23,50 @@ export const navMenuContentClass =
 export const navMenuItemClass =
   "relative flex min-h-6.5 w-full cursor-default items-center gap-2 rounded-inner px-2 py-px text-ui text-foreground no-underline outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-highlighted:[&_svg]:text-foreground";
 
+/**
+ * Makes one highlight glide between a menu's items with a spring instead of jumping row to row.
+ * Call from `onSettled` with the menu content and an absolutely positioned highlight inside it.
+ */
+export function glideHighlight(content: HTMLElement, glide: HTMLElement) {
+  let shown = false;
+  const follow = () => {
+    const item = Array.from(content.querySelectorAll<HTMLElement>("[data-highlighted]")).find((el) => el.closest("[role=menu]") === content);
+    if (!item) {
+      glide.style.opacity = "0";
+      shown = false;
+      return;
+    }
+    const to = { y: item.offsetTop, height: item.offsetHeight };
+    glide.style.left = `${item.offsetLeft}px`;
+    glide.style.width = `${item.offsetWidth}px`;
+    if (!shown || reducedMotion()) {
+      glide.style.transform = `translateY(${to.y}px)`;
+      glide.style.height = `${to.height}px`;
+      glide.style.opacity = "1";
+    } else {
+      void animate(glide, { y: to.y, height: `${to.height}px` }, SPRING_THUMB);
+    }
+    shown = true;
+  };
+  const mo = new MutationObserver(follow);
+  mo.observe(content, { subtree: true, attributes: true, attributeFilter: ["data-highlighted"] });
+  follow();
+  return () => mo.disconnect();
+}
+
+/** The gliding highlight: render it as the first child of a menu's content. */
+export function MenuHighlight() {
+  let glide!: HTMLSpanElement;
+  onSettled(() => (glide.parentElement ? glideHighlight(glide.parentElement, glide) : undefined));
+  return <span ref={glide} aria-hidden="true" data-slot="menu-highlight" class="pointer-events-none absolute top-0 -z-10 rounded-inner bg-secondary opacity-0" />;
+}
+
 export function NavMenuContent(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>>) {
   const rest = omit(props, "class", "children");
-  let content!: HTMLDivElement;
-  let glide!: HTMLSpanElement;
-
-  // One highlight glides between items with a spring instead of jumping row to row.
-  onSettled(() => {
-    let shown = false;
-    const follow = () => {
-      const item = content.querySelector<HTMLElement>("[data-highlighted]");
-      if (!item) {
-        glide.style.opacity = "0";
-        shown = false;
-        return;
-      }
-      const to = { y: item.offsetTop, height: item.offsetHeight };
-      glide.style.left = `${item.offsetLeft}px`;
-      glide.style.width = `${item.offsetWidth}px`;
-      if (!shown || reducedMotion()) {
-        glide.style.transform = `translateY(${to.y}px)`;
-        glide.style.height = `${to.height}px`;
-        glide.style.opacity = "1";
-      } else {
-        void animate(glide, { y: to.y, height: `${to.height}px` }, SPRING_THUMB);
-      }
-      shown = true;
-    };
-    const mo = new MutationObserver(follow);
-    mo.observe(content, { subtree: true, attributes: true, attributeFilter: ["data-highlighted"] });
-    follow();
-    return () => mo.disconnect();
-  });
-
   return (
     <KMenu.Portal>
-      <KMenu.Content ref={content} data-slot="menu-content" class={cn(navMenuContentClass, props.class)} {...rest}>
-        <span ref={glide} aria-hidden="true" data-slot="menu-highlight" class="pointer-events-none absolute top-0 -z-10 rounded-inner bg-secondary opacity-0" />
+      <KMenu.Content data-slot="menu-content" class={cn(navMenuContentClass, props.class)} {...rest}>
+        <MenuHighlight />
         {props.children}
       </KMenu.Content>
     </KMenu.Portal>
