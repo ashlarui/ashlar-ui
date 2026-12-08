@@ -1,126 +1,431 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "solid-ashlar",
-  "homepage": "https://github.com/sinhong2011/solid-ashlar",
-  "items": [
+ "$schema": "https://ui.shadcn.com/schema/registry.json",
+ "name": "solid-ashlar",
+ "homepage": "https://github.com/sinhong2011/solid-ashlar",
+ "items": [
+  {
+   "name": "theme",
+   "type": "registry:style",
+   "title": "Theme",
+   "description": "Shared design tokens for every component: neutral surfaces, translucent fills, ten accent roles, status colours, chart palette, shadows and concentric radii.",
+   "files": [
     {
-      "name": "theme",
-      "type": "registry:style",
-      "title": "Theme",
-      "description": "Shared design tokens for every component: neutral surfaces, translucent fills, ten accent roles, status colours, chart palette, shadows and concentric radii.",
-      "files": [
-        {
-          "path": "packages/tokens/styles/globals.css",
-          "type": "registry:file",
-          "target": "src/styles/ashlar/globals.css"
-        },
-        {
-          "path": "packages/tokens/styles/theme-accents.css",
-          "type": "registry:file",
-          "target": "src/styles/ashlar/theme-accents.css"
-        },
-        {
-          "path": "packages/tokens/styles/strict-tokens.css",
-          "type": "registry:file",
-          "target": "src/styles/ashlar/strict-tokens.css"
-        },
-        {
-          "path": "packages/tokens/styles/typeset.css",
-          "type": "registry:file",
-          "target": "src/styles/ashlar/typeset.css"
-        }
-      ],
-      "meta": {
-        "category": "Foundations"
-      }
+     "path": "packages/tokens/styles/globals.css",
+     "type": "registry:file",
+     "target": "src/styles/ashlar/globals.css"
     },
     {
-      "name": "utils",
-      "type": "registry:lib",
-      "title": "Utils",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/lib/utils.ts",
-          "type": "registry:lib"
-        }
-      ]
+     "path": "packages/tokens/styles/theme-accents.css",
+     "type": "registry:file",
+     "target": "src/styles/ashlar/theme-accents.css"
     },
     {
-      "name": "motion",
-      "type": "registry:lib",
-      "title": "Motion presets",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/lib/motion.ts",
-          "type": "registry:lib"
-        }
-      ]
+     "path": "packages/tokens/styles/strict-tokens.css",
+     "type": "registry:file",
+     "target": "src/styles/ashlar/strict-tokens.css"
     },
     {
-      "name": "control-size",
-      "type": "registry:lib",
-      "title": "Control size",
-      "files": [
-        {
-          "path": "packages/core/src/control-size.ts",
-          "type": "registry:lib"
-        }
-      ]
-    },
-    {
-      "name": "button",
-      "type": "registry:ui",
-      "title": "Button",
-      "dependencies": [
-        "class-variance-authority"
-      ],
-      "registryDependencies": [
-        "theme",
-        "utils",
-        "control-size"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/button.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Forms"
-      },
-      "description": "Triggers an action. Six variants and four control sizes."
-    },
-    {
-      "name": "segmented-control",
-      "type": "registry:ui",
-      "title": "Segmented Control",
-      "dependencies": [
-        "class-variance-authority",
-        "motion"
-      ],
-      "registryDependencies": [
-        "theme",
-        "utils",
-        "motion",
-        "control-size"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/segmented-control.tsx",
-          "type": "registry:ui"
-        }
-      ],
-      "meta": {
-        "category": "Forms"
-      },
-      "description": "Switches a setting between a few options."
+     "path": "packages/tokens/styles/typeset.css",
+     "type": "registry:file",
+     "target": "src/styles/ashlar/typeset.css"
     }
-  ]
+   ],
+   "meta": {
+    "category": "Foundations"
+   }
+  },
+  {
+   "name": "utils",
+   "type": "registry:lib",
+   "title": "Utils",
+   "dependencies": [
+    "clsx",
+    "tailwind-merge"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/lib/utils.ts",
+     "type": "registry:lib"
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "type": "registry:lib",
+   "title": "Motion presets",
+   "dependencies": [
+    "motion"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/lib/motion.ts",
+     "type": "registry:lib"
+    }
+   ]
+  },
+  {
+   "name": "control-size",
+   "type": "registry:lib",
+   "title": "Control size",
+   "files": [
+    {
+     "path": "packages/core/src/control-size.ts",
+     "type": "registry:lib"
+    }
+   ]
+  },
+  {
+   "name": "icons",
+   "type": "registry:lib",
+   "title": "Icons",
+   "description": "Rounded outline icons on a 24px grid, drawn in the text colour.",
+   "dependencies": [],
+   "registryDependencies": [],
+   "files": [
+    {
+     "path": "packages/ui/src/icons/index.tsx",
+     "type": "registry:lib",
+     "target": "components/ui/icons.tsx"
+    }
+   ]
+  },
+  {
+   "name": "button",
+   "type": "registry:ui",
+   "title": "Button",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/button.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   },
+   "description": "Triggers an action. Six variants and four control sizes."
+  },
+  {
+   "name": "segmented-control",
+   "type": "registry:ui",
+   "title": "Segmented Control",
+   "dependencies": [
+    "class-variance-authority",
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion",
+    "control-size"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/segmented-control.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   },
+   "description": "Switches a setting between a few options."
+  },
+  {
+   "name": "separator",
+   "type": "registry:ui",
+   "title": "Separator",
+   "description": "Divides groups of content with a hairline.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/separator.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Display"
+   }
+  },
+  {
+   "name": "label",
+   "type": "registry:ui",
+   "title": "Label",
+   "description": "Names a form control.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/label.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "skeleton",
+   "type": "registry:ui",
+   "title": "Skeleton",
+   "description": "Placeholder shape while content loads.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/skeleton.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Display"
+   }
+  },
+  {
+   "name": "kbd",
+   "type": "registry:ui",
+   "title": "Kbd",
+   "description": "Shows a keyboard key or shortcut.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/kbd.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Text"
+   }
+  },
+  {
+   "name": "spinner",
+   "type": "registry:ui",
+   "title": "Spinner",
+   "description": "Shows that something is working right now.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/spinner.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Display"
+   }
+  },
+  {
+   "name": "textarea",
+   "type": "registry:ui",
+   "title": "Textarea",
+   "description": "A text field that grows with your writing.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/textarea.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "input",
+   "type": "registry:ui",
+   "title": "Input",
+   "description": "Single-line text field.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/input.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "card",
+   "type": "registry:ui",
+   "title": "Card",
+   "description": "Groups related content and actions on one surface.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/card.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Display"
+   }
+  },
+  {
+   "name": "badge",
+   "type": "registry:ui",
+   "title": "Badge",
+   "description": "Labels an item with a short status or category.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/badge.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Display"
+   }
+  },
+  {
+   "name": "switch",
+   "type": "registry:ui",
+   "title": "Switch",
+   "description": "Toggles a setting, with drag, press stretch, async saving and an optional label.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/switch.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "checkbox",
+   "type": "registry:ui",
+   "title": "Checkbox",
+   "description": "Toggles a single option on or off.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/checkbox.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "tooltip",
+   "type": "registry:ui",
+   "title": "Tooltip",
+   "description": "Labels a control with a short hint on hover or focus.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "kbd"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/tooltip.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "dialog",
+   "type": "registry:ui",
+   "title": "Dialog",
+   "description": "Asks for a decision or input in a modal window.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/dialog.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  }
+ ]
 }

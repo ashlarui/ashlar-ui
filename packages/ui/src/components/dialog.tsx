@@ -1,0 +1,81 @@
+import { Dialog as KDialog } from "@kobalte/core/dialog";
+import type { JSX } from "@solidjs/web";
+import { Show, omit } from "solid-js";
+import { XIcon } from "../icons";
+import { cn, type KobalteAttrs } from "../lib/utils";
+
+export const Dialog = KDialog;
+export const DialogTrigger = KDialog.Trigger;
+export const DialogClose = KDialog.CloseButton;
+
+export type DialogContentProps = KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>> & {
+  /** Show the close button in the top-right corner. Default true. */
+  showClose?: boolean;
+  /** Accessible name of the close button. Default "Close". */
+  closeLabel?: string;
+};
+
+export function DialogContent(props: DialogContentProps) {
+  const rest = omit(props, "class", "children", "showClose", "closeLabel");
+  return (
+    <KDialog.Portal>
+      <KDialog.Overlay
+        data-slot="dialog-backdrop"
+        class="fixed inset-0 z-50 bg-black/40 data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-200 data-closed:animate-out data-closed:fade-out-0 data-closed:duration-150 motion-reduce:animate-none"
+      />
+      <div data-slot="dialog-viewport" class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
+        <KDialog.Content
+          data-slot="dialog-content"
+          class={cn(
+            "pointer-events-auto relative flex max-h-full w-full max-w-md flex-col gap-3 overflow-y-auto overscroll-contain rounded-3xl bg-popover p-5 text-popover-foreground shadow-xl outline-none",
+            "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:slide-in-from-bottom-2 data-expanded:duration-250 data-expanded:ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-150 motion-reduce:animate-none",
+            props.class,
+          )}
+          {...rest}
+        >
+          {props.children}
+          <Show when={props.showClose !== false}>
+            {/* Last in the DOM (focus order unchanged) but shown first as a zero-height sticky row, so it stays
+                pinned to the top-right corner while long content scrolls under it. */}
+            <div data-slot="dialog-close-row" class="sticky top-0 z-10 order-first -mb-4 flex h-0 shrink-0 justify-end">
+              <KDialog.CloseButton
+                data-slot="dialog-close"
+                aria-label={props.closeLabel ?? "Close"}
+                class="-me-1.5 -mt-1.5 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-popover text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <XIcon size={16} />
+              </KDialog.CloseButton>
+            </div>
+          </Show>
+        </KDialog.Content>
+      </div>
+    </KDialog.Portal>
+  );
+}
+
+export function DialogHeader(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>>) {
+  const rest = omit(props, "class");
+  return <div data-slot="dialog-header" class={cn("flex flex-col gap-1 pe-8", props.class)} {...rest} />;
+}
+
+export function DialogFooter(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>>) {
+  const rest = omit(props, "class");
+  return <div data-slot="dialog-footer" class={cn("flex items-center justify-end gap-2 pt-2", props.class)} {...rest} />;
+}
+
+export function DialogTitle(props: KobalteAttrs<JSX.HTMLAttributes<HTMLHeadingElement>>) {
+  const rest = omit(props, "class");
+  return <KDialog.Title data-slot="dialog-title" class={cn("font-heading text-lg leading-tight font-semibold icon-bold", props.class)} {...rest} />;
+}
+
+export function DialogDescription(props: KobalteAttrs<JSX.HTMLAttributes<HTMLParagraphElement>>) {
+  const rest = omit(props, "class");
+  return (
+    <KDialog.Description
+      data-slot="dialog-description"
+      class={cn("text-ui leading-snug text-pretty text-muted-foreground", props.class)}
+      {...rest}
+    />
+  );
+}

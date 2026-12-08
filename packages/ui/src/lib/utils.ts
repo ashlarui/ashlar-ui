@@ -19,3 +19,6 @@ const twMerge = extendTailwindMerge({
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
+
+/** DOM attributes for parts rendered by a Kobalte primitive, whose `id` must be a plain string. */
+export type KobalteAttrs<T> = Omit<T, "id" | "style"> & { id?: string; style?: string | import("@solidjs/web").JSX.CSSProperties };

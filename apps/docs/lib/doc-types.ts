@@ -8,7 +8,7 @@ export type PropDoc = {
   /** TypeScript type as the user writes it, e.g. `"default" | "sm"` or `(value: string) => void`. */
   type: string;
   default?: string;
-  description: string;
+  description?: string;
   required?: boolean;
 };
 
@@ -18,6 +18,8 @@ export type PartDoc = {
   description?: string;
   /** Where the rest of its props come from, e.g. `button`. */
   extends?: string;
+  /** Docs for the primitive it extends. */
+  extendsHref?: string;
   props: PropDoc[];
   /** data-* attributes useful for styling. */
   dataAttributes?: { name: string; description: string }[];

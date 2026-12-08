@@ -63,7 +63,7 @@ export function componentMarkdown(item: RegistryItem, doc: ComponentDoc | undefi
       out.push("| Prop | Type | Default | Description |", "| --- | --- | --- | --- |");
       for (const p of part.props) {
         const esc = (v: string) => v.replace(/\|/g, "\\|");
-        out.push(`| \`${p.name}\`${p.required ? " (required)" : ""} | \`${esc(p.type)}\` | ${p.default ? `\`${esc(p.default)}\`` : "—"} | ${esc(p.description)} |`);
+        out.push(`| \`${p.name}\`${p.required ? " (required)" : ""} | \`${esc(p.type)}\` | ${p.default ? `\`${esc(p.default)}\`` : "—"} | ${esc(p.description ?? "")} |`);
       }
       out.push("");
       if (part.dataAttributes?.length) out.push(...part.dataAttributes.map((a) => `- \`${a.name}\` ${a.description}`), "");

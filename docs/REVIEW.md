@@ -8,5 +8,7 @@ Each item can be checked mechanically. Cite the decision a finding breaks.
 - [ ] No provenance phrases outside `THIRD_PARTY_NOTICES.md` (`D-004`).
 - [ ] Docs pages are `.astro`, and Solid islands use library components (`D-005`).
 - [ ] PR targets `dev`, and the title and commits are scoped Conventional Commits (`D-006`).
+- [ ] Focus, dismiss and listbox behaviour come from a Kobalte primitive where one exists (`D-007`).
+- [ ] One component per name, styled with tokens: no `*-clean` duplicates, injected CSS or hex colours (`D-008`).
 - [ ] New components have a registry item, a demo, a `content/docs/<name>.ts` page, and keyboard support.
 - [ ] `pnpm typecheck && pnpm build` pass; visual changes come with light and dark screenshots.
