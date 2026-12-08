@@ -1941,6 +1941,59 @@
    "meta": {
     "category": "Forms"
    }
+  },
+  {
+   "name": "combobox",
+   "type": "registry:ui",
+   "title": "Combobox",
+   "description": "A text input that filters a listbox.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "field",
+    "select"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/combobox.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "multi-select",
+   "type": "registry:ui",
+   "title": "Multi Select",
+   "description": "Pick several options, shown as removable chips.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "combobox",
+    "field",
+    "select"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/multi-select.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
   }
  ]
 }
