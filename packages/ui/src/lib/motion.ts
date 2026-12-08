@@ -5,6 +5,22 @@
  */
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 export const EASE_IN_OUT = [0.65, 0, 0.35, 1] as const;
+/** Only for a pop: a small overshoot, never on movement across the screen. */
+export const EASE_SPRING = [0.34, 1.56, 0.64, 1] as const;
+
+/** Durations in seconds, matching the --duration-* tokens. Exits use the next step down. */
+export const DURATION = {
+  /** Hover and press colours, a pressed button's dip. */
+  instant: 0.12,
+  /** Fades, a chevron turning, a tooltip appearing. */
+  quick: 0.16,
+  /** Menus and popovers opening, a highlight gliding. */
+  standard: 0.22,
+  /** Larger morphs: a card moving, a panel resizing. */
+  calm: 0.32,
+  /** Whole lists entering, staggered 30–60ms per item. */
+  slow: 0.42,
+} as const;
 
 /** Sliding thumbs and indicators (segmented controls, tabs). */
 export const SPRING_THUMB = { type: "spring", stiffness: 500, damping: 40, mass: 0.6 } as const;

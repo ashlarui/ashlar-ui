@@ -28,6 +28,11 @@
      "path": "packages/tokens/styles/typeset.css",
      "type": "registry:file",
      "target": "src/styles/ashlar/typeset.css"
+    },
+    {
+     "path": "packages/tokens/styles/motion.css",
+     "type": "registry:file",
+     "target": "src/styles/ashlar/motion.css"
     }
    ],
    "meta": {

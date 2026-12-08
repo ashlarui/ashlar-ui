@@ -3,6 +3,7 @@
 @import "./strict-tokens.css";
 @import "tw-animate-css";
 @import "./typeset.css";
+@import "./motion.css";
 @import "./theme-accents.css";
 
 /* The desktop example has its own install; never scan it for classes. */
