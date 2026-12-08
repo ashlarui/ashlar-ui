@@ -1542,6 +1542,346 @@
    "meta": {
     "category": "Charts"
    }
+  },
+  {
+   "name": "popover",
+   "type": "registry:ui",
+   "title": "Popover",
+   "description": "A small floating panel attached to its trigger.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/popover.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "menu",
+   "type": "registry:ui",
+   "title": "Menu",
+   "description": "Actions and choices behind a trigger, with checks, submenus and a data-driven form.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/menu.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "context-menu",
+   "type": "registry:ui",
+   "title": "Context Menu",
+   "description": "A menu that opens at the pointer on right-click or long press.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "menu"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/context-menu.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "hover-card",
+   "type": "registry:ui",
+   "title": "Hover Card",
+   "description": "A preview card that opens while a link is hovered or focused.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/hover-card.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "toast",
+   "type": "registry:ui",
+   "title": "Toast",
+   "description": "Short notifications from anywhere, with types, actions and promises.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/toast.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "alert-dialog",
+   "type": "registry:ui",
+   "title": "Alert Dialog",
+   "description": "A dialog that interrupts for a decision.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "button"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/alert-dialog.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "drawer",
+   "type": "registry:ui",
+   "title": "Drawer",
+   "description": "A side panel over the page that slides in from an edge.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/drawer.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "bottom-sheet",
+   "type": "registry:ui",
+   "title": "Bottom Sheet",
+   "description": "A panel that rises from the bottom and rests at snap heights.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/bottom-sheet.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "popover-morph",
+   "type": "registry:ui",
+   "title": "Popover Morph",
+   "description": "A popover whose panel grows out of its trigger.",
+   "dependencies": [
+    "@kobalte/core",
+    "motion"
+   ],
+   "registryDependencies": [
+    "utils",
+    "icons",
+    "motion"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/popover-morph.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "morphing-modal",
+   "type": "registry:ui",
+   "title": "Morphing Modal",
+   "description": "One modal with several views that spring between heights.",
+   "dependencies": [
+    "@kobalte/core",
+    "motion"
+   ],
+   "registryDependencies": [
+    "utils",
+    "icons",
+    "motion"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/morphing-modal.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "command",
+   "type": "registry:ui",
+   "title": "Command",
+   "description": "A searchable list of actions, inline or as a palette.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/command.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "menu-list",
+   "type": "registry:ui",
+   "title": "Menu List",
+   "description": "A highlightable list that leaves focus in the editor.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/menu-list.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "overflow-hint",
+   "type": "registry:ui",
+   "title": "Overflow Hint",
+   "description": "Shows the full text of a truncated label on hover.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/overflow-hint.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "bottom-stack",
+   "type": "registry:ui",
+   "title": "Bottom Stack",
+   "description": "A column at the bottom edge so pinned bars never overlap.",
+   "registryDependencies": [
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/bottom-stack.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "consent-banner",
+   "type": "registry:ui",
+   "title": "Consent Banner",
+   "description": "Asks once for analytics consent and remembers the answer.",
+   "registryDependencies": [
+    "bottom-stack",
+    "button"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/consent-banner.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
+   "name": "media-bar",
+   "type": "registry:ui",
+   "title": "Media Bar",
+   "description": "A floating playback bar with status, play/pause, skip and stop.",
+   "registryDependencies": [
+    "bottom-stack",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/media-bar.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
   }
  ]
 }

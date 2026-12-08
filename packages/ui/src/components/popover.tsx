@@ -1,0 +1,112 @@
+import { Popover as KPopover } from "@kobalte/core/popover";
+import type { JSX } from "@solidjs/web";
+import { omit } from "solid-js";
+import { XIcon } from "../icons";
+import { cn, type KobalteAttrs } from "../lib/utils";
+
+type Side = "top" | "bottom" | "left" | "right";
+type Align = "start" | "center" | "end";
+
+export type PopoverProps = {
+  children: JSX.Element;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Where it opens; flips when the other side has more room. Default "bottom". */
+  side?: Side;
+  /** Which edges of popover and trigger line up. Default "center". */
+  align?: Align;
+  /** Gap between trigger and popover in px. Default 8. */
+  sideOffset?: number;
+  /** Shift along the aligned edge in px. Default 0. */
+  alignOffset?: number;
+  /** Trap focus and block the page while open. Default false. */
+  modal?: boolean;
+};
+
+/** Root. Placement lives here because the primitive positions from the root. */
+export function Popover(props: PopoverProps) {
+  const placement = () => {
+    const side = props.side ?? "bottom";
+    const align = props.align ?? "center";
+    return (align === "center" ? side : `${side}-${align}`) as "bottom";
+  };
+  return (
+    <KPopover
+      open={props.open}
+      defaultOpen={props.defaultOpen}
+      onOpenChange={props.onOpenChange}
+      placement={placement()}
+      gutter={props.sideOffset ?? 8}
+      shift={props.alignOffset ?? 0}
+      overflowPadding={8}
+      modal={props.modal ?? false}
+    >
+      {props.children}
+    </KPopover>
+  );
+}
+
+export const PopoverTrigger = KPopover.Trigger;
+export const PopoverAnchor = KPopover.Anchor;
+
+export function PopoverContent(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>>) {
+  const rest = omit(props, "class", "children");
+  return (
+    <KPopover.Portal>
+      <KPopover.Content
+        data-slot="popover-content"
+        class={cn(
+          "relative z-50 flex w-64 max-w-[calc(100vw-1rem)] origin-(--kb-popover-content-transform-origin) flex-col gap-2.5 frame-lg frame-inset-2 bg-popover p-3 text-ui text-popover-foreground shadow-surface outline-none",
+          "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-250 data-expanded:ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-150 motion-reduce:animate-none",
+          props.class,
+        )}
+        {...rest}
+      >
+        {props.children}
+      </KPopover.Content>
+    </KPopover.Portal>
+  );
+}
+
+export function PopoverHeader(props: JSX.HTMLAttributes<HTMLDivElement>) {
+  const rest = omit(props, "class");
+  return <div data-slot="popover-header" class={cn("flex flex-col gap-1", props.class)} {...rest} />;
+}
+
+export function PopoverTitle(props: KobalteAttrs<JSX.HTMLAttributes<HTMLHeadingElement>>) {
+  const rest = omit(props, "class");
+  return <KPopover.Title data-slot="popover-title" class={cn("text-ui leading-snug font-semibold text-balance icon-bold", props.class)} {...rest} />;
+}
+
+export function PopoverDescription(props: KobalteAttrs<JSX.HTMLAttributes<HTMLParagraphElement>>) {
+  const rest = omit(props, "class");
+  return <KPopover.Description data-slot="popover-description" class={cn("text-ui leading-snug text-muted-foreground", props.class)} {...rest} />;
+}
+
+export function PopoverFooter(props: JSX.HTMLAttributes<HTMLDivElement>) {
+  const rest = omit(props, "class");
+  return <div data-slot="popover-footer" class={cn("flex items-center justify-end gap-2", props.class)} {...rest} />;
+}
+
+/** Plain close part; pass `as={Button}` to turn a Button into a close control. */
+export const PopoverClose = KPopover.CloseButton;
+
+/** Round × button pinned to the popover's top-right corner. */
+export function PopoverCloseButton(props: KobalteAttrs<JSX.ButtonHTMLAttributes<HTMLButtonElement>>) {
+  const rest = omit(props, "class", "aria-label");
+  return (
+    <KPopover.CloseButton
+      data-slot="popover-close-button"
+      aria-label={(props["aria-label"] as string | undefined) ?? "Close"}
+      class={cn(
+        "absolute end-2 top-2 inline-flex size-6 cursor-pointer items-center justify-center rounded-inner-or-xs text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        props.class,
+      )}
+      {...rest}
+    >
+      <XIcon size={14} />
+    </KPopover.CloseButton>
+  );
+}

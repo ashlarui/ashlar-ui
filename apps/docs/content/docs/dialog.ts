@@ -106,6 +106,18 @@ export default {
           default: "true",
           description: "Render the close button. It stays pinned while long content scrolls and comes last in the focus order.",
         },
+        {
+          name: "size",
+          type: `"sm" | "md" | "lg"`,
+          default: `"md"`,
+          description: "Width: 24rem, 28rem or 45rem, never wider than the window.",
+        },
+        {
+          name: "closeOnBackdrop",
+          type: "boolean",
+          default: "true",
+          description: "A press on the backdrop closes it. Set false for forms that would lose input.",
+        },
       ],
       dataAttributes: [
         {
