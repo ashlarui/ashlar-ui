@@ -12,20 +12,22 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
+    "@kobalte/core": "^2.1.0",
     "@solid-ashlar/core": "workspace:*",
+    "@tanstack/table-core": "^9.3.1",
+    "@tanstack/virtual-core": "^3.19.17",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "motion": "14.13.0",
-    "tailwind-merge": "^3.3.0",
-    "@kobalte/core": "^2.1.0"
+    "tailwind-merge": "^3.3.0"
   },
   "peerDependencies": {
-    "solid-js": "^2.0.5",
-    "@solidjs/web": "^2.0.5"
+    "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5"
   },
   "devDependencies": {
-    "solid-js": "^2.0.5",
     "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5",
     "typescript": "^5.8.0"
   }
 }

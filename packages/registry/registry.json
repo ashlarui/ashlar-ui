@@ -656,6 +656,199 @@
    "meta": {
     "category": "Effects"
    }
+  },
+  {
+   "name": "simple-table",
+   "type": "registry:ui",
+   "title": "Simple Table",
+   "description": "Semantic HTML table with sticky headers, pinned columns and scroll fades.",
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/simple-table.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Data"
+   }
+  },
+  {
+   "name": "comparison-table",
+   "type": "registry:ui",
+   "title": "Comparison Table",
+   "description": "Compares features across plans with included and excluded marks.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/comparison-table.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Data"
+   }
+  },
+  {
+   "name": "schema-tree",
+   "type": "registry:ui",
+   "title": "Schema Tree",
+   "description": "Lists schema properties in a table that nests objects and arrays.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "badge"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/schema-tree.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Data"
+   }
+  },
+  {
+   "name": "virtual",
+   "type": "registry:lib",
+   "title": "Virtual",
+   "description": "Solid adapter for @tanstack/virtual-core: renders only the rows on screen.",
+   "dependencies": [
+    "@tanstack/virtual-core"
+   ],
+   "registryDependencies": [],
+   "files": [
+    {
+     "path": "packages/ui/src/lib/virtual.ts",
+     "type": "registry:lib"
+    }
+   ]
+  },
+  {
+   "name": "solid-table",
+   "type": "registry:lib",
+   "title": "Solid Table",
+   "description": "Solid adapter for @tanstack/table-core: filtering, sorting and paging state as signals.",
+   "dependencies": [
+    "@tanstack/table-core"
+   ],
+   "registryDependencies": [],
+   "files": [
+    {
+     "path": "packages/ui/src/lib/solid-table.ts",
+     "type": "registry:lib"
+    }
+   ]
+  },
+  {
+   "name": "table",
+   "type": "registry:ui",
+   "title": "Table",
+   "description": "Shows large data sets that people sort, select and resize.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion",
+    "icons",
+    "virtual",
+    "checkbox",
+    "spinner"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/table.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Data"
+   }
+  },
+  {
+   "name": "table-editable",
+   "type": "registry:ui",
+   "title": "Table Editable",
+   "description": "Lets people edit cells and add or remove rows and columns.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "table"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/table-editable.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Data"
+   }
+  },
+  {
+   "name": "table-async",
+   "type": "registry:ui",
+   "title": "Table Async",
+   "description": "Loads table rows page by page as the reader scrolls.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "table",
+    "button"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/table-async.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Data"
+   }
+  },
+  {
+   "name": "data-table",
+   "type": "registry:ui",
+   "title": "Data Table",
+   "description": "Browses, filters and acts on a set of rows.",
+   "dependencies": [
+    "@tanstack/table-core",
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "button",
+    "input",
+    "table",
+    "solid-table"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/data-table.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Data"
+   }
   }
  ]
 }
