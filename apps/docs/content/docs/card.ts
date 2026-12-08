@@ -68,9 +68,10 @@ Card variant="inset"
           description: "The whole card is one link or button: the shadow steps up on hover and focus shows the ring.",
         },
         {
-          name: "render",
-          type: "React.ReactElement | (props, state) => React.ReactElement",
-          description: "Render the card as another element, such as `<a href>` or your router's link.",
+          name: "as",
+          type: "ValidComponent",
+          default: `"div"`,
+          description: "Render as another element, e.g. `\"a\"` with `href` for a card that is one link.",
         },
         {
           name: "variant",

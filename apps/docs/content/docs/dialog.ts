@@ -13,15 +13,15 @@ export default {
   DialogTrigger,
 } from "@/components/ui/dialog"`,
     code: `<Dialog>
-  <DialogTrigger render={<Button variant="secondary" />}>Open</DialogTrigger>
+  <DialogTrigger as={Button} variant="secondary">Open</DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogTitle>Archive project?</DialogTitle>
       <DialogDescription>You can restore it from Settings.</DialogDescription>
     </DialogHeader>
     <DialogFooter>
-      <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
-      <DialogClose render={<Button />}>Archive</DialogClose>
+      <DialogClose as={Button} variant="secondary">Cancel</DialogClose>
+      <DialogClose as={Button}>Archive</DialogClose>
     </DialogFooter>
   </DialogContent>
 </Dialog>`,
@@ -89,7 +89,7 @@ export default {
     },
     {
       name: "DialogTrigger",
-      description: "Re-export. Use `render` to make a Button the trigger.",
+      description: "Re-export. Pass `as={Button}` to make a Button the trigger.",
       extends: "Dialog.Trigger",
       extendsHref: "https://kobalte.dev/docs/core/components/dialog",
       props: [],

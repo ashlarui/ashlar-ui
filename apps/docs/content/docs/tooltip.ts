@@ -5,7 +5,7 @@ export default {
     imports: `import { Tooltip, TooltipContent, TooltipKbd, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"`,
     code: `<TooltipProvider>
   <Tooltip>
-    <TooltipTrigger render={<Button variant="secondary" size="icon" aria-label="Copy" />}>
+    <TooltipTrigger as={Button} variant="secondary" size="icon" aria-label="Copy">
       <CopyIcon />
     </TooltipTrigger>
     <TooltipContent>
@@ -87,7 +87,7 @@ export default {
     },
     {
       name: "TooltipTrigger",
-      description: "Re-export. Use `render` to make a Button the trigger.",
+      description: "Re-export. Pass `as={Button}` to make a Button the trigger.",
       extends: "Tooltip.Trigger",
       extendsHref: "https://kobalte.dev/docs/core/components/tooltip",
       props: [],
