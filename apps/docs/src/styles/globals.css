@@ -1,4 +1,5 @@
 @import "@solid-ashlar/tokens/styles/globals.css";
+@import "@solid-ashlar/tokens/styles/loading.css";
 
 @source "../../../../packages/ui/src";
 @source "../../components";

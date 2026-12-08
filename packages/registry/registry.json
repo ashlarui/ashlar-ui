@@ -242,6 +242,217 @@
    }
   },
   {
+   "name": "loading",
+   "type": "registry:ui",
+   "title": "Loading",
+   "description": "36 loading indicators: rings, dots, bars, grids and orbits, sized, coloured and timed with props.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/loading.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/shared.ts",
+     "type": "registry:ui",
+     "target": "components/ui/loading/shared.ts"
+    },
+    {
+     "path": "packages/ui/src/components/loading/arc.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/arc.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/atom.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/atom.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/blocks.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/blocks.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/bouncing-dots.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/bouncing-dots.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/cascade.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/cascade.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/chevrons.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/chevrons.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/circular-dots.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/circular-dots.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/classic.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/classic.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/classic-v2.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/classic-v2.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/clock.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/clock.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/comet.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/comet.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/compass.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/compass.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/dual.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/dual.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/eclipse.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/eclipse.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/fill.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/fill.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/flip.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/flip.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/gather.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/gather.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/leap.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/leap.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/linear-dots.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/linear-dots.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/loading.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/loading.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/loop.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/loop.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/morph.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/morph.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/orbit.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/orbit.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/phases.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/phases.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/pulse.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/pulse.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/radar.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/radar.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/ring.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/ring.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/ripple.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/ripple.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/scan.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/scan.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/slide.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/slide.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/snake.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/snake.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/split.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/split.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/steps.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/steps.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/swirl.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/swirl.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/trace.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/trace.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/loading/wave.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/loading/wave.tsx"
+    },
+    {
+     "path": "packages/tokens/styles/loading.css",
+     "type": "registry:file",
+     "target": "src/styles/ashlar/loading.css"
+    }
+   ],
+   "meta": {
+    "category": "Display"
+   }
+  },
+  {
    "name": "textarea",
    "type": "registry:ui",
    "title": "Textarea",
