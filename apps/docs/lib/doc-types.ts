@@ -31,6 +31,12 @@ export type ExampleDoc = {
 };
 
 export type ComponentDoc = {
+  /** Situations this component is for, one line each. */
+  whenToUse?: string[];
+  /** Situations it is the wrong choice, each pointing at the right one. */
+  whenNotToUse?: string[];
+  /** How it reads to assistive technology and works from the keyboard, one line each. */
+  accessibility?: string[];
   usage: { imports: string; code: string };
   /** Part tree, e.g. "Tabs\n└── TabsList". */
   composition?: string;

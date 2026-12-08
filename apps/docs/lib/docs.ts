@@ -1,5 +1,5 @@
 import registry from "../../../packages/registry/registry.json";
-import { GUIDE_PAGES } from "./pages";
+import { guides } from "./guides";
 
 /** Category order in the sidebar and the components gallery. */
 export const CATEGORIES = [
@@ -49,7 +49,7 @@ export type NavLink = { href: string; title: string; section: string };
 /** Every docs page in sidebar order, for prev/next links. */
 export function allPages(): NavLink[] {
   return [
-    ...GUIDE_PAGES.map((p) => ({ href: p.href, title: p.title, section: "Getting started" })),
+    ...guides.filter((g) => g.slug !== "changelog").map((g) => ({ href: g.href, title: g.frontmatter.title, section: "Getting started" })),
     ...getGroups().flatMap((g) => g.items.map((i) => ({ href: `/docs/${i.name}/`, title: i.title, section: g.category }))),
   ];
 }

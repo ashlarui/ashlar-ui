@@ -1,8 +1,10 @@
 // @ts-check
 import { fileURLToPath } from "node:url";
+import mdx from "@astrojs/mdx";
 import solid from "@astrojs/solid-js";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import rehypeHeadingAnchors from "./lib/rehype-heading-anchors.mjs";
 
 /** @param {string} p */
 const r = (p) => fileURLToPath(new URL(p, import.meta.url));
@@ -13,7 +15,12 @@ export default defineConfig({
   base: process.env.BASE_PATH || "/",
   trailingSlash: "always",
   build: { format: "directory" },
-  integrations: [solid()],
+  integrations: [solid(), mdx()],
+  markdown: {
+    rehypePlugins: [rehypeHeadingAnchors],
+    // Both themes as CSS variables; globals.css picks one per mode.
+    shikiConfig: { themes: { light: "github-light", dark: "github-dark" }, defaultColor: false },
+  },
   devToolbar: { enabled: false },
   vite: {
     plugins: [tailwindcss()],

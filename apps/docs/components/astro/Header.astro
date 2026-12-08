@@ -1,14 +1,19 @@
 ---
-import { AccentPicker, ThemeSwitch } from "@/components/site/theme-controls";
+import { ThemeSwitch } from "@/components/site/theme-controls";
+import AccentMenu from "@/components/site/accent-menu";
 import MobileNav from "@/components/site/mobile-nav";
+import Search from "@/components/site/search";
 import { AshlarMark } from "@/components/site/logo";
 import { GithubIcon } from "@/components/site/icons";
 import { COMPONENTS_HREF, REPO_URL } from "@/lib/pages";
 import { navGroups } from "@/lib/nav";
+import { searchIndex } from "@/lib/search";
+import { getItem } from "@/lib/docs";
 import { stripBase, withBase } from "@/lib/url";
 
 const path = stripBase(Astro.url.pathname);
-const section = path === COMPONENTS_HREF ? "components" : path.startsWith("/docs/") ? "docs" : "home";
+const name = path.match(/^\/docs\/([^/]+)\/$/)?.[1];
+const section = path === COMPONENTS_HREF || (name && getItem(name)) ? "components" : path.startsWith("/docs/") ? "docs" : "home";
 const links = [
   { id: "docs", href: "/docs/", title: "Docs" },
   { id: "components", href: COMPONENTS_HREF, title: "Components" },
@@ -18,7 +23,7 @@ const headerLink =
   "flex h-7 items-center rounded-md px-2.5 text-ui font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-foreground";
 ---
 
-<header class="sticky top-0 z-40 flex h-12 items-center gap-2 border-b border-border bg-background/95 px-3 backdrop-blur lg:px-4">
+<header class="sticky top-0 z-40 flex h-12 shrink-0 items-center gap-2 border-b border-shell-border bg-shell/95 px-3 backdrop-blur lg:px-4">
   <MobileNav client:idle groups={groups} pathname={Astro.url.pathname} />
   <a
     href={withBase("/")}
@@ -34,15 +39,16 @@ const headerLink =
       </a>
     ))}
   </nav>
-  <div class="ms-auto flex items-center gap-2">
-    <AccentPicker client:idle class="max-sm:hidden" />
+  <div class="ms-auto flex items-center gap-1">
+    <Search client:idle entries={searchIndex()} />
     <a
       href={REPO_URL}
       aria-label="GitHub repository"
-      class="grid size-7 place-items-center rounded-md text-muted-foreground outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+      class="ms-1 grid size-7 place-items-center rounded-md text-muted-foreground outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
     >
       <GithubIcon class="size-4" />
     </a>
-    <ThemeSwitch client:idle />
+    <AccentMenu client:idle />
+    <ThemeSwitch client:idle class="ms-1" />
   </div>
 </header>

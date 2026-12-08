@@ -1,6 +1,22 @@
 import type { ComponentDoc } from "@/lib/doc-types";
 
 export default {
+  whenToUse: [
+    "Triggering an action: save, submit, export, open a dialog",
+    "One `default` (primary) button per view for the main action; `secondary`, `outline` and `ghost` for the rest",
+    "Icon-only actions in toolbars with `size=\"icon-sm\"` and an `aria-label`",
+  ],
+  whenNotToUse: [
+    "Going to another page: use a link (`<a>`) styled as needed",
+    "Choosing one of a few values: use the Segmented Control",
+    "Destructive actions without a confirmation step: pair `destructive` with a dialog",
+  ],
+  accessibility: [
+    "A native `<button>` with `type=\"button\"` by default, so it never submits a form by accident",
+    "Focus shows a 2px ring in the `ring` token; hover and press change only the fill",
+    "`disabled` removes it from the tab order; use `aria-disabled` instead if it must stay focusable to explain why",
+    "Icon-only buttons need an `aria-label`; the icon itself is hidden from screen readers",
+  ],
   usage: {
     imports: `import { Button } from "@/components/ui/button"`,
     code: `<Button>Save changes</Button>

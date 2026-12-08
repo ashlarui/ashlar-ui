@@ -1,53 +1,90 @@
+import type { JSX } from "@solidjs/web";
 import { createSignal, For, onSettled, Show } from "solid-js";
+import { Button } from "@solid-ashlar/ui/components/button";
 import { SegmentedControl } from "@solid-ashlar/ui/components/segmented-control";
 import { cn } from "@solid-ashlar/ui/lib/utils";
-import { CommandCopy, CopyButton } from "../site/copy-button";
-import { CodeIcon, EyeIcon } from "../site/icons";
+import CopyPage from "../site/copy-page";
+import { CheckIcon, CodeIcon, CopyIcon, EyeIcon, LinkIcon, MonitorIcon, XIcon } from "../site/icons";
 import { Demo } from "./demo";
 
-/** One thing the stage can show: the main demo or a named example, with its highlighted source. */
-export type StudioEntry = { key: string; title: string; description?: string; html: string; source: string };
+/** One thing the stage can show: the main demo or a named example, with its source. */
+export type StudioEntry = { key: string; title: string; description?: string; source: string };
 
 export type StudioProps = {
   name: string;
   title: string;
   summary?: string;
-  category: string;
   install: string;
-  dependencies: string[];
+  backHref: string;
+  markdownUrl: string;
+  pageUrl: string;
   entries: StudioEntry[];
+  /** Static Usage view rendered by Astro (install, usage, code, API, notes), passed as a named slot. */
+  usage?: JSX.Element;
 };
 
-const VIEWPORTS = { fit: "100%", desktop: "1024px", tablet: "768px", mobile: "375px" } as const;
+const VIEWPORTS = { fit: "100%", desktop: "1024px", tablet: "768px", mobile: "390px" } as const;
 type Viewport = keyof typeof VIEWPORTS;
 
+const TabletIcon = (p: JSX.SvgSVGAttributes<SVGSVGElement>) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" {...p}>
+    <rect x="5" y="3" width="14" height="18" rx="2.5" />
+    <path d="M11 18h2" />
+  </svg>
+);
+const PhoneIcon = (p: JSX.SvgSVGAttributes<SVGSVGElement>) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" {...p}>
+    <rect x="7" y="3" width="10" height="18" rx="2.5" />
+    <path d="M11 18h2" />
+  </svg>
+);
+const FitIcon = (p: JSX.SvgSVGAttributes<SVGSVGElement>) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" {...p}>
+    <path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15" />
+  </svg>
+);
+
 /**
- * Two-panel component page: a stage (Preview / Code, viewport width) and a sticky rail with the
- * title, install command and example list. `#example-<id>` in the URL opens that example.
- * shortcut: viewports constrain a div rather than an iframe, so media queries don't respond; move
- * the stage into an iframe (/preview/<key>/) when a component needs breakpoints.
+ * Two-panel component page. The stage shows the live preview (with viewport widths) or the Usage
+ * view; the rail card holds the title, the example list, Share and Copy install.
+ * `#example-<id>` in the URL opens that example.
+ * shortcut: viewports constrain a div rather than an iframe, so a component's media queries don't
+ * respond; move the stage into an iframe when a component needs breakpoints.
  */
 export default function ComponentStudio(props: StudioProps) {
   const [key, setKey] = createSignal(props.entries[0]?.key ?? props.name);
-  const [view, setView] = createSignal<"preview" | "code">("preview");
+  const [view, setView] = createSignal<"preview" | "usage">("preview");
   const [viewport, setViewport] = createSignal<Viewport>("fit");
+  const [copied, setCopied] = createSignal<"" | "share" | "install">("");
   const entry = () => props.entries.find((e) => e.key === key()) ?? props.entries[0]!;
 
   onSettled(() => {
     const id = location.hash.match(/^#example-(.+)$/)?.[1];
     if (id && props.entries.some((e) => e.key === `${props.name}/${id}`)) setKey(`${props.name}/${id}`);
+    if (location.hash === "#usage") setView("usage");
   });
 
   function select(k: string) {
     setKey(k);
+    setView("preview");
     const id = k.includes("/") ? k.split("/")[1] : "";
     history.replaceState(null, "", id ? `#example-${id}` : location.pathname);
   }
 
+  async function copy(text: string, what: "share" | "install") {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(what);
+      setTimeout(() => setCopied(""), 1600);
+    } catch {
+      // clipboard blocked: nothing to show
+    }
+  }
+
   return (
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
-      <section aria-label="Preview" class="flex min-w-0 flex-col overflow-hidden rounded-xl bg-card shadow-raised">
-        <div class="flex h-11 items-center gap-2 border-b border-border px-2">
+    <div class="grid grid-cols-1 gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_19rem]">
+      <section aria-label="Preview" class="flex min-h-[28rem] min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-raised">
+        <div class="flex h-12 shrink-0 items-center gap-2 px-2">
           <SegmentedControl
             ariaLabel="View"
             size="sm"
@@ -55,90 +92,101 @@ export default function ComponentStudio(props: StudioProps) {
             onChange={setView}
             options={[
               { value: "preview", label: <><EyeIcon />Preview</> },
-              { value: "code", label: <><CodeIcon />Code</> },
+              { value: "usage", label: <><CodeIcon />Usage</> },
             ]}
           />
-          <Show when={view() === "preview"}>
-            <SegmentedControl
-              ariaLabel="Viewport"
-              size="sm"
-              class="max-sm:hidden"
-              value={viewport()}
-              onChange={setViewport}
-              options={[
-                { value: "fit", label: "Fit" },
-                { value: "desktop", label: "Desktop" },
-                { value: "tablet", label: "Tablet" },
-                { value: "mobile", label: "Mobile" },
-              ]}
-            />
-          </Show>
-          <span class="ms-auto truncate font-mono text-ui-xs text-muted-foreground max-md:hidden">
-            {entry().key.includes("/") ? `${entry().key}.tsx` : `${props.name}-demo.tsx`}
-          </span>
-          <CopyButton text={() => entry().source} label="Copy code" />
+          <SegmentedControl
+            ariaLabel="Viewport"
+            size="sm"
+            class={cn("max-sm:hidden", view() !== "preview" && "invisible")}
+            value={viewport()}
+            onChange={setViewport}
+            options={[
+              { value: "fit", ariaLabel: "Fit", label: <FitIcon /> },
+              { value: "desktop", ariaLabel: "Desktop", label: <MonitorIcon /> },
+              { value: "tablet", ariaLabel: "Tablet", label: <TabletIcon /> },
+              { value: "mobile", ariaLabel: "Mobile", label: <PhoneIcon /> },
+            ]}
+          />
+          <div class="ms-auto">
+            <CopyPage markdownUrl={props.markdownUrl} pageUrl={props.pageUrl} />
+          </div>
         </div>
-        <Show
-          when={view() === "preview"}
-          fallback={<div class="max-h-[32rem] min-h-80 overflow-auto p-4" innerHTML={entry().html} />}
-        >
-          <div class="flex min-h-80 justify-center overflow-x-auto bg-background/40 p-6">
+        <div hidden={view() !== "preview"} class="relative flex min-h-0 flex-1 flex-col">
+          <div class="flex min-h-0 flex-1 justify-center overflow-auto px-3 pb-3">
             <div
-              class="flex w-full items-center justify-center rounded-lg transition-[max-width] duration-200 ease-out data-[framed]:shadow-[inset_0_0_0_1px_var(--border)]"
+              class="flex w-full items-center justify-center rounded-xl transition-[max-width] duration-200 ease-out data-[framed]:bg-background data-[framed]:shadow-[inset_0_0_0_1px_var(--border)]"
               data-framed={viewport() === "fit" ? undefined : ""}
               style={{ "max-width": VIEWPORTS[viewport()] }}
             >
-              <div class="p-6">
+              <div class="p-8">
                 <Demo id={entry().key} />
               </div>
             </div>
           </div>
-        </Show>
-        <Show when={entry().description}>
-          <p class="border-t border-border px-4 py-3 text-ui-sm text-muted-foreground">{entry().description}</p>
-        </Show>
+          <Show when={entry().description}>
+            <p class="px-5 pb-4 text-center text-ui-sm text-muted-foreground">{entry().description}</p>
+          </Show>
+        </div>
+        <div hidden={view() !== "usage"} class="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
+          {props.usage}
+        </div>
       </section>
 
-      <aside class="flex flex-col gap-5 lg:sticky lg:top-16 lg:self-start">
+      <aside class="flex flex-col gap-5 rounded-2xl bg-card p-5 shadow-raised lg:min-h-0">
         <div class="flex flex-col gap-1.5">
-          <span class="text-ui-sm text-muted-foreground">{props.category}</span>
-          <h1 class="text-2xl font-semibold tracking-tight">{props.title}</h1>
+          <div class="flex items-start justify-between gap-2">
+            <h1 class="text-2xl font-semibold tracking-tight">{props.title}</h1>
+            <a
+              href={props.backHref}
+              aria-label="Back to components"
+              title="Back to components"
+              class="-me-1.5 grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <XIcon class="size-4" />
+            </a>
+          </div>
           <Show when={props.summary}>
             <p class="text-ui text-muted-foreground">{props.summary}</p>
           </Show>
         </div>
-        <div class="flex flex-col gap-2">
-          <h2 class="text-ui-sm font-medium">Install</h2>
-          <CommandCopy command={props.install} />
-        </div>
-        <div class="flex flex-col gap-1">
-          <h2 class="mb-1 text-ui-sm font-medium">Examples</h2>
-          <For each={props.entries}>
-            {(e) => (
-              <button
-                type="button"
-                aria-current={e.key === key() ? "true" : undefined}
-                onClick={() => select(e.key)}
-                class={cn(
-                  "flex h-8 cursor-pointer items-center rounded-md px-2.5 text-start text-ui outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  e.key === key() ? "bg-fill-active text-foreground" : "text-muted-foreground hover:bg-fill-hover hover:text-foreground",
-                )}
-              >
-                {e.title}
-              </button>
-            )}
-          </For>
-        </div>
-        <Show when={props.dependencies.length > 0}>
-          <div class="flex flex-col gap-2">
-            <h2 class="text-ui-sm font-medium">Dependencies</h2>
-            <div class="flex flex-wrap gap-1">
-              <For each={props.dependencies}>
-                {(d) => <span class="rounded-control-sm bg-fill-hover px-1.5 py-0.5 font-mono text-ui-xs text-muted-foreground">{d}</span>}
-              </For>
-            </div>
+        <div class="flex min-h-0 flex-col gap-1.5">
+          <span class="text-ui-sm font-medium">Example</span>
+          <div role="radiogroup" aria-label="Example" class="flex flex-col gap-0.5 overflow-y-auto">
+            <For each={props.entries}>
+              {(e) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={e.key === key() ? "true" : "false"}
+                  onClick={() => select(e.key)}
+                  class={cn(
+                    "flex h-8 shrink-0 cursor-pointer items-center rounded-lg px-2.5 text-start text-ui outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    e.key === key()
+                      ? "bg-background font-medium text-foreground shadow-raised dark:bg-fill-active dark:shadow-none"
+                      : "text-muted-foreground hover:bg-fill-hover hover:text-foreground",
+                  )}
+                >
+                  {e.title}
+                </button>
+              )}
+            </For>
           </div>
-        </Show>
+        </div>
+        <div class="mt-auto flex flex-col gap-2">
+          <Button variant="outline" onClick={() => copy(location.href, "share")}>
+            <Show when={copied() === "share"} fallback={<LinkIcon data-icon="inline-start" />}>
+              <CheckIcon data-icon="inline-start" />
+            </Show>
+            {copied() === "share" ? "Link copied" : "Share"}
+          </Button>
+          <Button onClick={() => copy(props.install, "install")}>
+            <Show when={copied() === "install"} fallback={<CopyIcon data-icon="inline-start" />}>
+              <CheckIcon data-icon="inline-start" />
+            </Show>
+            {copied() === "install" ? "Copied" : "Copy install"}
+          </Button>
+        </div>
       </aside>
     </div>
   );
