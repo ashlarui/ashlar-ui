@@ -63,7 +63,7 @@ export function UsageMeter(props: UsageMeterProps) {
       <KMeter.Track class="relative h-1.5 w-full overflow-hidden rounded-full bg-muted shadow-well">
         <KMeter.Fill
           class={cn(
-            "h-full w-(--kb-meter-fill-width) rounded-full transition-[width,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            "h-full w-(--kb-meter-fill-width) rounded-full transition-[width,background-color] duration-calm ease-ash motion-reduce:transition-none",
             level() === "danger" ? "bg-destructive" : level() === "warn" ? "bg-warning" : "bg-primary",
           )}
         />

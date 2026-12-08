@@ -136,7 +136,7 @@ export function ResizableHandle(props: ResizableHandleProps) {
         "data-[orientation=horizontal]:after:inset-y-0 data-[orientation=horizontal]:after:-inset-x-1.5 pointer-coarse:data-[orientation=horizontal]:after:-inset-x-3",
         "data-[orientation=vertical]:after:inset-x-0 data-[orientation=vertical]:after:-inset-y-1.5 pointer-coarse:data-[orientation=vertical]:after:-inset-y-3",
         // A guide shows while hovered (after a beat), focused or dragged.
-        "before:absolute before:bg-foreground/40 before:opacity-0 before:transition-opacity before:duration-150 before:content-[''] motion-reduce:before:transition-none",
+        "before:absolute before:bg-foreground/40 before:opacity-0 before:transition-opacity before:duration-quick before:content-[''] motion-reduce:before:transition-none",
         "data-[orientation=horizontal]:before:inset-y-0 data-[orientation=horizontal]:before:-inset-x-px data-[orientation=vertical]:before:inset-x-0 data-[orientation=vertical]:before:-inset-y-px",
         "hover:before:opacity-100 hover:before:delay-150 focus-visible:before:opacity-100 data-dragging:before:opacity-100 data-dragging:before:delay-0",
         "focus-visible:after:rounded-sm focus-visible:after:ring-2 focus-visible:after:ring-ring",

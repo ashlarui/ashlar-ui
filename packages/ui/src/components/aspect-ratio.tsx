@@ -2,15 +2,15 @@ import type { JSX } from "@solidjs/web";
 import { createContext, createEffect, omit, useContext } from "solid-js";
 import { animate } from "motion";
 import { cn } from "../lib/utils";
-import { reducedMotion } from "../lib/motion";
+import { DURATION, EASE_OUT, reducedMotion } from "../lib/motion";
 
 /*
- * A responsive frame locked to a width / height ratio. Changing `ratio` springs the frame's
+ * A responsive frame locked to a width / height ratio. Changing `ratio` morphs the frame's
  * height to its new shape; AspectRatioImage is cover-cropped, so the crop follows the frame
  * instead of stretching. Reduced motion jumps straight to the end.
  */
 
-const RATIO_SPRING = { type: "spring", stiffness: 340, damping: 34, mass: 0.7 } as const;
+const RATIO_MORPH = { duration: DURATION.calm, ease: EASE_OUT } as const;
 const AspectRatioContext = createContext<() => number>(() => 1);
 
 export type AspectRatioProps = JSX.HTMLAttributes<HTMLDivElement> & {
@@ -37,7 +37,7 @@ export function AspectRatio(props: AspectRatioProps) {
     // Spring the height between the two shapes, then hand layout back to aspect-ratio.
     const from = el.offsetWidth / prev;
     const to = el.offsetWidth / r;
-    const a = animate(el, { height: [`${from}px`, `${to}px`] }, RATIO_SPRING);
+    const a = animate(el, { height: [`${from}px`, `${to}px`] }, RATIO_MORPH);
     void a.then(() => (el.style.height = ""));
     return () => {
       a.stop();

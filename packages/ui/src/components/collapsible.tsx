@@ -35,7 +35,7 @@ export function CollapsibleTrigger(props: CollapsibleTriggerProps) {
     <KCollapsible.Trigger
       data-slot="collapsible-trigger"
       class={cn(
-        "group/collapsible-trigger inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg px-3 text-ui font-medium text-foreground transition-colors duration-150 ease-out outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-50 data-expanded:bg-muted/60 [&_svg]:size-4 [&_svg]:shrink-0",
+        "group/collapsible-trigger inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg px-3 text-ui font-medium text-foreground transition-colors duration-quick ease-out outline-none select-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-50 data-expanded:bg-muted/60 [&_svg]:size-4 [&_svg]:shrink-0",
         props.class,
       )}
       {...rest}
@@ -44,7 +44,7 @@ export function CollapsibleTrigger(props: CollapsibleTriggerProps) {
       <Show when={props.chevron !== false}>
         <ChevronDownIcon
           data-slot="collapsible-chevron"
-          class="ms-auto text-muted-foreground transition-transform duration-150 ease-out group-data-expanded/collapsible-trigger:rotate-180 motion-reduce:transition-none"
+          class="ms-auto text-muted-foreground transition-transform duration-quick ease-out group-data-expanded/collapsible-trigger:rotate-180 motion-reduce:transition-none"
         />
       </Show>
     </KCollapsible.Trigger>
@@ -63,7 +63,7 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
     <KCollapsible.Content
       data-slot="collapsible-panel"
       class={cn(
-        "group/collapsible-panel overflow-hidden data-expanded:animate-collapsible-down data-closed:animate-collapsible-up data-expanded:duration-200 data-closed:duration-200 data-expanded:ease-[cubic-bezier(0.22,1,0.36,1)] data-closed:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none",
+        "group/collapsible-panel overflow-hidden data-expanded:animate-collapsible-down data-closed:animate-collapsible-up data-expanded:duration-standard data-closed:duration-standard data-expanded:ease-ash data-closed:ease-ash motion-reduce:animate-none",
         props.class,
       )}
       {...rest}
@@ -71,7 +71,7 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
       <div
         data-slot="collapsible-content"
         data-typeset={props.typeset === true ? "" : props.typeset || undefined}
-        class="group-data-expanded/collapsible-panel:animate-in group-data-expanded/collapsible-panel:fade-in-0 group-data-expanded/collapsible-panel:slide-in-from-top-1 group-data-closed/collapsible-panel:animate-out group-data-closed/collapsible-panel:fade-out-0 group-data-closed/collapsible-panel:slide-out-to-top-1 duration-200 motion-reduce:animate-none"
+        class="group-data-expanded/collapsible-panel:animate-in group-data-expanded/collapsible-panel:fade-in-0 group-data-expanded/collapsible-panel:slide-in-from-top-1 group-data-closed/collapsible-panel:animate-out group-data-closed/collapsible-panel:fade-out-0 group-data-closed/collapsible-panel:slide-out-to-top-1 duration-standard motion-reduce:animate-none"
       >
         {props.children}
       </div>

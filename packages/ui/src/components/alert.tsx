@@ -4,7 +4,7 @@ import { animate } from "motion";
 import { cva, type VariantProps } from "class-variance-authority";
 import { AlertCircleIcon, CheckCircleIcon, InfoIcon, WarningIcon, XIcon } from "../icons";
 import { cn } from "../lib/utils";
-import { EASE_OUT, FADE_REDUCED, reducedMotion } from "../lib/motion";
+import { DURATION, EASE_OUT, FADE_REDUCED, reducedMotion } from "../lib/motion";
 
 /*
  * A quiet bordered card: the tone lives on the icon (and on the text for destructive), never on
@@ -58,12 +58,9 @@ const defaultIcon = {
 } as const;
 
 const HIDDEN = { opacity: 0, height: "0px", scale: 0.96, filter: "blur(2px)" };
-const SHOWN_TRANSITION = {
-  height: { type: "spring", stiffness: 420, damping: 38, mass: 0.6 },
-  scale: { type: "spring", stiffness: 480, damping: 30, mass: 0.6 },
-  opacity: { duration: 0.18, ease: EASE_OUT },
-  filter: { duration: 0.2, ease: EASE_OUT },
-} as const;
+const SHOWN_TRANSITION = { duration: DURATION.standard, ease: EASE_OUT } as const;
+/** Exits run a step faster and get out of the way. */
+const EXIT_TRANSITION = { duration: DURATION.quick, ease: [0.4, 0, 1, 1] } as const;
 
 export type AlertProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, "role"> & {
   variant?: AlertVariant;
@@ -113,7 +110,7 @@ export function Alert(props: AlertProps) {
     const node = el;
     const a = reducedMotion()
       ? animate(node, { opacity: 0 }, FADE_REDUCED)
-      : animate(node, HIDDEN, { ...SHOWN_TRANSITION, height: { duration: 0.22, ease: EASE_OUT } });
+      : animate(node, HIDDEN, EXIT_TRANSITION);
     void a.then(() => setMounted(false));
     return () => a.stop();
   });
@@ -219,7 +216,7 @@ export function AlertClose(props: JSX.ButtonHTMLAttributes<HTMLButtonElement>) {
       }}
       class={cn(
         size() === "sm" ? "-my-0.5 -me-1 size-6" : "-my-1 -me-1.5 size-7",
-        "flex shrink-0 cursor-pointer items-center justify-center self-start rounded-control text-muted-foreground transition-colors duration-150 ease-out outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5",
+        "flex shrink-0 cursor-pointer items-center justify-center self-start rounded-control text-muted-foreground transition-colors duration-quick ease-out outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5",
         props.class,
       )}
       {...rest}

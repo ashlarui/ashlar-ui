@@ -1,9 +1,8 @@
 import { Image as KImage } from "@kobalte/core/image";
 import type { JSX } from "@solidjs/web";
-import { For, Show, children, createContext, createEffect, createMemo, omit, useContext } from "solid-js";
+import { For, Show, children, createContext, createMemo, omit, useContext } from "solid-js";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn, type KobalteAttrs } from "../lib/utils";
-import { reducedMotion } from "../lib/motion";
 
 /*
  * A round (or squircle) picture of a person: an image with an initials fallback, five sizes, an
@@ -122,16 +121,12 @@ function pattern(id: string) {
 const WAVE = [0, 120, 240, 120, 240, 360, 240, 360, 480];
 
 function MarkCell(props: { on: boolean; delay: number; working?: boolean }) {
-  let el!: HTMLElement;
-  createEffect(
-    () => props.working && props.on,
-    (run) => {
-      if (!run || reducedMotion()) return;
-      const a = el.animate([{ opacity: 1 }, { opacity: 0.25 }, { opacity: 1 }], { duration: 1200, delay: props.delay, iterations: Infinity, easing: "ease-in-out" });
-      return () => a.cancel();
-    },
+  return (
+    <i
+      class={cn("rounded-[1px] bg-current", !props.on && "opacity-0", props.working && props.on && "animate-twinkle")}
+      style={{ "animation-delay": `${props.delay}ms` }}
+    />
   );
-  return <i ref={el} class={cn("rounded-[1px] bg-current", !props.on && "opacity-0")} />;
 }
 
 function AgentMark(props: { seed: string; working?: boolean }) {
@@ -224,7 +219,7 @@ export function AvatarImage(props: KobalteAttrs<Omit<JSX.ImgHTMLAttributes<HTMLI
     <KImage.Img
       data-slot="avatar-image"
       draggable={false}
-      class={cn("size-full rounded-[inherit] object-cover animate-in fade-in-0 duration-200 motion-reduce:animate-none", props.class)}
+      class={cn("size-full rounded-[inherit] object-cover animate-in fade-in-0 duration-standard motion-reduce:animate-none", props.class)}
       {...rest}
     />
   );

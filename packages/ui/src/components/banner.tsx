@@ -31,7 +31,7 @@ export const bannerVariants = cva(
 );
 
 const dismissVariants = cva(
-  "absolute end-2 top-1/2 inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-colors duration-150 outline-none after:absolute after:-inset-1 focus-visible:ring-2 pointer-coarse:after:-inset-2.5",
+  "absolute end-2 top-1/2 inline-flex size-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-colors duration-quick outline-none after:absolute after:-inset-1 focus-visible:ring-2 pointer-coarse:after:-inset-2.5",
   {
     variants: {
       tone: {
@@ -142,7 +142,7 @@ export function Banner(props: BannerProps) {
         data-banner-key={props.storageKey}
         data-leaving={state() === "leaving" ? "" : undefined}
         class={cn(
-          "grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-leaving:grid-rows-[0fr] data-leaving:opacity-0 motion-reduce:data-leaving:grid-rows-[1fr] print:hidden",
+          "grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-standard ease-ash data-leaving:grid-rows-[0fr] data-leaving:opacity-0 motion-reduce:data-leaving:grid-rows-[1fr] print:hidden",
           props.class,
         )}
         onTransitionEnd={(e) => {

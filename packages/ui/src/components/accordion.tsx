@@ -10,10 +10,6 @@ import { cn, type KobalteAttrs } from "../lib/utils";
  * borderless, rows fill on hover and the open item keeps a soft fill.
  */
 
-// Underdamped spring sampled into CSS linear(): ~8% overshoot, settles in ~600ms.
-const SPRING =
-  "ease-[linear(0,0.073,0.242,0.444,0.64,0.805,0.929,1.013,1.061,1.081,1.082,1.072,1.056,1.039,1.024,1.011,1.002,0.997,0.994,0.993,1)]";
-
 export type AccordionVariant = "default" | "ghost";
 const AccordionVariantContext = createContext<AccordionVariant>("default");
 
@@ -62,8 +58,8 @@ export function AccordionItem(props: AccordionItemProps) {
       class={cn(
         "group/accordion-item",
         variant === "default" &&
-          "rounded-inner transition-[background-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-expanded:bg-card data-expanded:shadow-raised",
-        variant === "ghost" && "frame-xl transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] data-expanded:bg-secondary",
+          "rounded-inner transition-[background-color,box-shadow] duration-calm ease-ash data-expanded:bg-card data-expanded:shadow-raised",
+        variant === "ghost" && "frame-xl transition-colors duration-standard ease-ash data-expanded:bg-secondary",
         props.class,
       )}
       {...rest}
@@ -76,7 +72,7 @@ export type AccordionTriggerProps = KobalteAttrs<Omit<JSX.ButtonHTMLAttributes<H
   icon?: JSX.Element;
 };
 
-/** Trigger row with an optional leading icon and a springy chevron. */
+/** Trigger row with an optional leading icon and a turning chevron. */
 export function AccordionTrigger(props: AccordionTriggerProps) {
   const rest = omit(props, "class", "children", "icon");
   const ghost = useContext(AccordionVariantContext) === "ghost";
@@ -85,7 +81,7 @@ export function AccordionTrigger(props: AccordionTriggerProps) {
       <KAccordion.Trigger
         data-slot="accordion-trigger"
         class={cn(
-          "group/accordion-trigger flex flex-1 cursor-pointer items-center gap-2.5 rounded-inner ps-3 pe-2.5 text-start text-ui font-medium text-foreground transition-colors duration-150 outline-none select-none focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none",
+          "group/accordion-trigger flex flex-1 cursor-pointer items-center gap-2.5 rounded-inner ps-3 pe-2.5 text-start text-ui font-medium text-foreground transition-colors duration-quick outline-none select-none focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none",
           ghost
             ? "min-h-9 py-1.5 hover:not-data-expanded:bg-secondary data-disabled:opacity-64"
             : "min-h-11 py-2 hover:not-data-expanded:bg-card/50 data-disabled:opacity-50",
@@ -97,7 +93,7 @@ export function AccordionTrigger(props: AccordionTriggerProps) {
           <span
             data-slot="accordion-icon"
             aria-hidden="true"
-            class="flex shrink-0 text-muted-foreground transition-colors duration-200 group-data-expanded/accordion-trigger:text-foreground [&_svg]:size-4"
+            class="flex shrink-0 text-muted-foreground transition-colors duration-standard group-data-expanded/accordion-trigger:text-foreground [&_svg]:size-4"
           >
             {props.icon}
           </span>
@@ -105,8 +101,7 @@ export function AccordionTrigger(props: AccordionTriggerProps) {
         <span class="min-w-0 flex-1">{props.children}</span>
         <ChevronDownIcon
           class={cn(
-            "size-4 shrink-0 text-muted-foreground transition-transform duration-500 group-data-expanded/accordion-trigger:rotate-180 group-data-expanded/accordion-trigger:text-foreground motion-reduce:transition-none",
-            SPRING,
+            "size-4 shrink-0 text-muted-foreground transition-transform duration-standard ease-ash group-data-expanded/accordion-trigger:rotate-180 group-data-expanded/accordion-trigger:text-foreground motion-reduce:transition-none",
           )}
         />
       </KAccordion.Trigger>
@@ -119,15 +114,14 @@ export type AccordionPanelProps = KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement
   typeset?: boolean | "docs" | "reading" | "chat";
 };
 
-/** Panel with a springy height reveal that eases out without bounce on close. */
+/** Panel with a height reveal on ease-ash; it closes a step faster than it opens. */
 export function AccordionPanel(props: AccordionPanelProps) {
   const rest = omit(props, "class", "children", "typeset");
   return (
     <KAccordion.Content
       data-slot="accordion-panel"
       class={cn(
-        "group/accordion-panel overflow-hidden data-expanded:animate-accordion-down data-expanded:duration-600 data-closed:animate-accordion-up data-closed:duration-300 data-closed:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none",
-        "data-expanded:ease-[linear(0,0.073,0.242,0.444,0.64,0.805,0.929,1.013,1.061,1.081,1.082,1.072,1.056,1.039,1.024,1.011,1.002,0.997,0.994,0.993,1)]",
+        "group/accordion-panel overflow-hidden data-expanded:animate-accordion-down data-expanded:duration-calm data-expanded:ease-ash data-closed:animate-accordion-up data-closed:duration-standard data-closed:ease-exit motion-reduce:animate-none",
         props.class,
       )}
       {...rest}
@@ -137,7 +131,7 @@ export function AccordionPanel(props: AccordionPanelProps) {
         data-typeset={props.typeset === true ? "" : props.typeset || undefined}
         class={cn(
           !props.typeset && "text-ui-sm leading-5 text-muted-foreground",
-          "px-3 pb-3 duration-400 group-data-expanded/accordion-panel:animate-in group-data-expanded/accordion-panel:fade-in-0 group-data-expanded/accordion-panel:slide-in-from-top-1.5 group-data-closed/accordion-panel:animate-out group-data-closed/accordion-panel:fade-out-0 group-data-closed/accordion-panel:slide-out-to-top-1.5 motion-reduce:animate-none",
+          "px-3 pb-3 duration-slow group-data-expanded/accordion-panel:animate-in group-data-expanded/accordion-panel:fade-in-0 group-data-expanded/accordion-panel:slide-in-from-top-1.5 group-data-closed/accordion-panel:animate-out group-data-closed/accordion-panel:fade-out-0 group-data-closed/accordion-panel:slide-out-to-top-1.5 motion-reduce:animate-none",
           "group-has-data-[slot=accordion-icon]/accordion-item:ps-9.5",
           props.class,
         )}

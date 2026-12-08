@@ -290,10 +290,10 @@ function ScrollBar(props: { axis: "x" | "y"; metrics: Metrics; track: (el: HTMLD
       data-dragging={dragging() ? "" : undefined}
       onPointerDown={onPointerDown}
       class={cn(
-        "absolute z-30 flex touch-none rounded-full opacity-0 transition-opacity delay-300 duration-300 select-none motion-reduce:transition-none",
+        "absolute z-30 flex touch-none rounded-full opacity-0 transition-opacity delay-300 duration-calm select-none motion-reduce:transition-none",
         "after:absolute after:-inset-1",
         props.metrics.overflow ? "" : "pointer-events-none invisible",
-        "group-data-hovering/scroll-area:opacity-100 group-data-hovering/scroll-area:delay-0 group-data-hovering/scroll-area:duration-150",
+        "group-data-hovering/scroll-area:opacity-100 group-data-hovering/scroll-area:delay-0 group-data-hovering/scroll-area:duration-quick",
         "group-data-scrolling/scroll-area:opacity-100! group-data-scrolling/scroll-area:delay-0 group-data-scrolling/scroll-area:duration-0",
         "group-data-[type=always]/scroll-area:opacity-100 data-dragging:opacity-100",
         vertical ? "flex-col" : "flex-row",
@@ -303,7 +303,7 @@ function ScrollBar(props: { axis: "x" | "y"; metrics: Metrics; track: (el: HTMLD
       <div
         data-slot="scroll-area-thumb"
         class={cn(
-          "relative z-10 shrink-0 rounded-full bg-(--scrollbar) transition-colors duration-150 hover:bg-(--scrollbar-hover) active:bg-(--scrollbar-hover)",
+          "relative z-10 shrink-0 rounded-full bg-(--scrollbar) transition-colors duration-quick hover:bg-(--scrollbar-hover) active:bg-(--scrollbar-hover)",
           vertical ? "w-full" : "h-full",
         )}
         style={

@@ -4,7 +4,7 @@ import { For, Show, createContext, createEffect, createSignal, omit, onCleanup, 
 import { animate } from "motion";
 import { CheckIcon, CopyIcon, FileIcon } from "../icons";
 import { cn } from "../lib/utils";
-import { FADE_REDUCED, reducedMotion } from "../lib/motion";
+import { DURATION, EASE_OUT, FADE_REDUCED, reducedMotion } from "../lib/motion";
 import { ScrollArea } from "./scroll-area";
 
 /*
@@ -38,7 +38,7 @@ function swapIn(el: HTMLElement) {
   onSettled(() => {
     const a = reducedMotion()
       ? animate(el, { opacity: [0, 1] }, FADE_REDUCED)
-      : animate(el, { opacity: [0, 1], scale: [0.25, 1], filter: ["blur(4px)", "blur(0px)"] }, { type: "spring", duration: 0.3, bounce: 0 });
+      : animate(el, { opacity: [0, 1], scale: [0.25, 1], filter: ["blur(4px)", "blur(0px)"] }, { duration: DURATION.quick, ease: EASE_OUT });
     return () => a.stop();
   });
 }
@@ -67,7 +67,7 @@ export function CodeCopyButton(props: CodeCopyButtonProps) {
         if (await copy(text)) props.onCopy?.(text);
       }}
       class={cn(
-        "relative grid size-7 shrink-0 cursor-pointer place-items-center rounded-control text-muted-foreground transition-colors duration-150 ease-out outline-none after:absolute after:-inset-1 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-copied:text-success-text pointer-coarse:after:-inset-2",
+        "relative grid size-7 shrink-0 cursor-pointer place-items-center rounded-control text-muted-foreground transition-colors duration-quick ease-out outline-none after:absolute after:-inset-1 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-copied:text-success-text pointer-coarse:after:-inset-2",
         props.class,
       )}
     >
@@ -276,7 +276,7 @@ export function CodeBlock(props: CodeBlockProps) {
           {...rest}
         >
           <Show when={props.copyable !== false}>
-            <div class="absolute end-2 top-2 z-10 rounded-inner bg-code/80 opacity-0 backdrop-blur-sm transition-opacity duration-150 group-focus-within/code:opacity-100 group-hover/code:opacity-100 pointer-coarse:opacity-100">
+            <div class="absolute end-2 top-2 z-10 rounded-inner bg-code/80 opacity-0 backdrop-blur-sm transition-opacity duration-quick group-focus-within/code:opacity-100 group-hover/code:opacity-100 pointer-coarse:opacity-100">
               <CodeCopyButton class="rounded-inner" value={copyValue} onCopy={props.onCopy} />
             </div>
           </Show>
