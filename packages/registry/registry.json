@@ -637,6 +637,25 @@
    "meta": {
     "category": "Overlays"
    }
+  },
+  {
+   "name": "light-rays",
+   "type": "registry:ui",
+   "title": "Light Rays",
+   "description": "A WebGL field of soft vertical light beams for hero and empty-state backgrounds.",
+   "dependencies": [],
+   "registryDependencies": [
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/light-rays.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Effects"
+   }
   }
  ]
 }
