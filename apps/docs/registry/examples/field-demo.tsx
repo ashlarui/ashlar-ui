@@ -9,7 +9,7 @@ export default function FieldDemo() {
   return (
     <form
       novalidate
-      class="flex w-full max-w-sm flex-col gap-4"
+      class="flex w-80 max-w-full flex-col gap-4"
       onSubmit={(e) => {
         e.preventDefault();
         setError(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email()) ? undefined : "Enter a valid email address.");

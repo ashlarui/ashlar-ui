@@ -7,7 +7,7 @@ const regions = ["Hong Kong", "Singapore", "Tokyo"];
 
 export default function FieldSizes() {
   return (
-    <div class="flex w-full max-w-md flex-col gap-5">
+    <div class="flex w-96 max-w-full flex-col gap-5">
       <For each={["sm", "default", "lg"] as const}>
         {(size) => (
           <div class="grid grid-cols-2 gap-3">

@@ -79,6 +79,7 @@ export function Field(props: FieldProps) {
   const id = createUniqueId();
   const [hasDescription, setHasDescription] = createSignal(false);
   const size = useControlSize(() => props.size);
+  const outer = useContext(ControlSizeContext);
   const ctx: FieldContextValue = {
     get controlId() {
       return props.controlId ?? `field-${id}`;
@@ -95,7 +96,7 @@ export function Field(props: FieldProps) {
   const rest = omit(props, "class", "size", "invalid", "disabled", "required", "controlId");
   return (
     <FieldContext value={ctx}>
-      <ControlSizeContext value={props.size ?? null}>
+      <ControlSizeContext value={props.size ?? outer}>
         <div
           data-slot="field"
           data-size={size()}

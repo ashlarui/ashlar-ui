@@ -1591,6 +1591,99 @@
    "meta": {
     "category": "Forms"
    }
+  },
+  {
+   "name": "toggle-group",
+   "type": "registry:ui",
+   "title": "Toggle Group",
+   "description": "A row of toggles sharing one value, single or multiple.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/toggle-group.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "radio",
+   "type": "registry:ui",
+   "title": "Radio",
+   "description": "Choose exactly one option from a short visible list.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/radio.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "slider",
+   "type": "registry:ui",
+   "title": "Slider",
+   "description": "Pick a value or a range by dragging along a track.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/slider.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "calendar",
+   "type": "registry:ui",
+   "title": "Calendar",
+   "description": "A month grid for picking a date or a range.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/calendar.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
   }
  ]
 }

@@ -78,13 +78,14 @@ export type SelectProps<Option, OptGroup = never> = SelectRootProps<Option, OptG
 };
 
 export function Select<Option, OptGroup = never>(props: SelectProps<Option, NoInfer<OptGroup>>) {
+  const outer = useContext(ControlSizeContext);
   const field = useField();
   const text = (o: unknown) => optionText(o, props.optionTextValue as OptionKey<unknown>);
   const rest = omit(props as SelectProps<Option, OptGroup> & { itemComponent?: unknown }, "size", "invalid", "itemComponent", "gutter", "sameWidth");
   const ItemComponent = (p: { item: { rawValue: Option; textValue: string } & object }) =>
     (props.itemComponent as ((p: unknown) => JSX.Element) | undefined)?.(p) ?? <SelectItem item={p.item}>{p.item.textValue}</SelectItem>;
   return (
-    <ControlSizeContext value={props.size ?? null}>
+    <ControlSizeContext value={props.size ?? outer}>
       <SelectTextContext value={text}>
         <KSelect
           gutter={props.gutter ?? 6}

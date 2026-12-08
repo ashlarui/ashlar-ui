@@ -10,7 +10,7 @@ const models = [
 
 export default function SelectDemo() {
   return (
-    <Field class="w-full max-w-56">
+    <Field class="w-56 max-w-full">
       <FieldLabel>Model</FieldLabel>
       <Select
         options={models}
