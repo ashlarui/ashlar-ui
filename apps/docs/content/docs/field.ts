@@ -38,7 +38,7 @@ export default {
   notes: [
     {
       title: "Validation",
-      body: "Validate however you like and pass the message to `FieldError`; it slides open while it has a message and shut when it is cleared.",
+      body: "Validate however you like and pass the message to `FieldError`; it rises in while it has a message and renders nothing when it is empty.",
     },
   ],
   api: [

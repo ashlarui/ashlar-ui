@@ -95,8 +95,8 @@ export function Slider<V extends number | number[]>(props: SliderProps<V>) {
       minValue={min()}
       maxValue={max()}
       step={step()}
-      minStepsBetweenThumbs={props.minStepsBetweenThumbs}
-      orientation={props.orientation}
+      minStepsBetweenThumbs={props.minStepsBetweenThumbs ?? 0}
+      orientation={props.orientation ?? "horizontal"}
       disabled={props.disabled || field?.disabled()}
       name={props.name}
       getValueLabel={props.formatValue ? (p: { values: number[] }) => p.values.map(format).join(" – ") : undefined}

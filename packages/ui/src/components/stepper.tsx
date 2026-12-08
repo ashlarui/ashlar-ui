@@ -56,8 +56,9 @@ export function Stepper(props: StepperProps) {
   return (
     <KNumberField
       data-slot="stepper"
+      // Starts from the value either way; later controlled changes arrive through rawValue.
+      defaultValue={untrack(() => props.value ?? props.defaultValue)}
       rawValue={props.value}
-      defaultValue={props.defaultValue}
       onRawValueChange={(next: number) => {
         const prev = value();
         if (prev != null && !Number.isNaN(next) && next !== prev) setDirection(next > prev ? 1 : -1);
@@ -66,7 +67,7 @@ export function Stepper(props: StepperProps) {
       }}
       minValue={props.min}
       maxValue={props.max}
-      step={props.step}
+      step={props.step ?? 1}
       formatOptions={props.format}
       disabled={props.disabled || field?.disabled()}
       name={props.name}

@@ -1684,6 +1684,263 @@
    "meta": {
     "category": "Forms"
    }
+  },
+  {
+   "name": "native-select",
+   "type": "registry:ui",
+   "title": "Native Select",
+   "description": "The browser's own select, styled as a field.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/native-select.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "password-input",
+   "type": "registry:ui",
+   "title": "Password Input",
+   "description": "A password field with a show and hide button.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "input"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/password-input.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "button-group",
+   "type": "registry:ui",
+   "title": "Button Group",
+   "description": "Joins buttons and inputs into one control.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/button-group.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "input-group",
+   "type": "registry:ui",
+   "title": "Input Group",
+   "description": "An input with icons, text and buttons inside its well.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "button",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/input-group.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "input-otp",
+   "type": "registry:ui",
+   "title": "Input OTP",
+   "description": "A one-time code field with one slot per character.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/input-otp.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "swatch-picker",
+   "type": "registry:ui",
+   "title": "Swatch Picker",
+   "description": "Pick one colour from a fixed palette.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/swatch-picker.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "accent-picker",
+   "type": "registry:ui",
+   "title": "Accent Picker",
+   "description": "Switch the app's accent preset.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/accent-picker.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "stepper",
+   "type": "registry:ui",
+   "title": "Stepper",
+   "description": "A number with minus and plus buttons and rolling digits.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/stepper.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "button-stateful",
+   "type": "registry:ui",
+   "title": "Stateful Button",
+   "description": "A button that shows loading, success and error.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "button"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/button-stateful.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "action-swap-blur",
+   "type": "registry:ui",
+   "title": "Action Swap Blur",
+   "description": "A button whose label and icon swap with a blur.",
+   "dependencies": [
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion",
+    "button"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/action-swap-blur.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "action-swap-roll",
+   "type": "registry:ui",
+   "title": "Action Swap Roll",
+   "description": "A button whose label and icon roll to the next state.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "action-swap-blur"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/action-swap-roll.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
   }
  ]
 }

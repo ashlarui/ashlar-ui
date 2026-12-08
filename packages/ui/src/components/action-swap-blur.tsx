@@ -87,7 +87,7 @@ export function ActionSwapIcon(props: ActionSwapIconProps) {
   );
 }
 
-export type ActionSwapButtonProps = Omit<ButtonProps, "children" | "value"> & {
+export type ActionSwapButtonProps = Omit<ButtonProps, "children" | "value" | "onChange"> & {
   items: ActionSwapItem[];
   value?: string;
   defaultValue?: string;
