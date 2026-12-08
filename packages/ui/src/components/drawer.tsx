@@ -38,13 +38,13 @@ export function DrawerContent(props: DrawerContentProps) {
   const rest = omit(props, "class", "children", "showClose", "closeLabel");
   return (
     <KDrawer.Portal>
-      <KDrawer.Overlay data-slot="drawer-backdrop" class="fixed inset-0 z-50 bg-black/30 transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+      <KDrawer.Overlay data-slot="drawer-backdrop" class="fixed inset-0 z-50 bg-black/30 transition-opacity duration-standard ease-ash" />
       <KDrawer.Content
         data-slot="drawer-content"
         class={cn(
           "fixed inset-y-2 z-50 flex w-[min(24rem,calc(100vw-1rem))] flex-col overflow-hidden rounded-3xl bg-popover text-popover-foreground shadow-xl outline-none",
           "data-[side=left]:left-2 data-[side=right]:right-2",
-          "transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] data-closing:duration-250 motion-reduce:transition-none",
+          "transition-transform duration-calm ease-ash data-closing:duration-quick data-closing:ease-exit motion-reduce:transition-none",
           props.class,
         )}
         {...rest}
@@ -54,7 +54,7 @@ export function DrawerContent(props: DrawerContentProps) {
           <KDrawer.CloseButton
             data-slot="drawer-close"
             aria-label={props.closeLabel ?? "Close"}
-            class="absolute end-4 top-4 inline-flex size-8 cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            class="absolute end-4 top-4 inline-flex size-8 cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-colors duration-instant outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <XIcon size={16} />
           </KDrawer.CloseButton>

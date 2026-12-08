@@ -85,7 +85,7 @@ export function BottomSheetContent(props: BottomSheetContentProps) {
   const block = (e: Event) => !sheet.dismissible() && e.preventDefault();
   return (
     <KDrawer.Portal>
-      <KDrawer.Overlay data-slot="bottom-sheet-backdrop" class="fixed inset-0 z-50 bg-black/30 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+      <KDrawer.Overlay data-slot="bottom-sheet-backdrop" class="fixed inset-0 z-50 bg-black/30 transition-opacity duration-calm ease-ash" />
       <KDrawer.Content
         data-slot="bottom-sheet-content"
         onEscapeKeyDown={block}
@@ -95,7 +95,7 @@ export function BottomSheetContent(props: BottomSheetContentProps) {
           "fixed inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-xl flex-col rounded-t-[min(calc(var(--radius)*2.8),var(--radius-max))] bg-popover text-popover-foreground shadow-xl outline-none",
           // Extends below the viewport so an upward overdrag never shows a gap.
           "after:absolute after:inset-x-0 after:top-full after:h-[50vh] after:bg-popover",
-          "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-closing:duration-300 motion-reduce:transition-none",
+          "transition-transform duration-calm ease-ash data-closing:duration-standard data-closing:ease-exit motion-reduce:transition-none",
           props.class,
         )}
         {...rest}
@@ -127,7 +127,7 @@ export function BottomSheetHandle(props: JSX.ButtonHTMLAttributes<HTMLButtonElem
       aria-label={(props["aria-label"] as string | undefined) ?? (multiple() ? (top() ? "Collapse sheet" : "Expand sheet") : "Drag to close")}
       {...rest}
     >
-      <span class="h-1.5 w-10 rounded-full bg-muted shadow-well transition-[width,background-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/handle:w-12 group-focus-visible/handle:bg-foreground/40 group-active/handle:w-14" />
+      <span class="h-1.5 w-10 rounded-full bg-muted shadow-well transition-[width,background-color] duration-standard ease-ash group-hover/handle:w-12 group-focus-visible/handle:bg-foreground/40 group-active/handle:w-14" />
     </button>
   );
 }

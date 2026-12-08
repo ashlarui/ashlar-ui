@@ -74,7 +74,7 @@ export function HoverCardContent(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivE
         data-slot="hover-card-content"
         class={cn(
           "z-50 flex w-72 max-w-[calc(100vw-1rem)] origin-(--kb-hovercard-content-transform-origin) flex-col gap-2.5 rounded-xl bg-popover p-3 text-ui text-popover-foreground shadow-surface outline-none",
-          "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-150 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-100 motion-reduce:animate-none",
+          "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-expanded:ease-ash data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-instant data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]",
           props.class,
         )}
         {...rest}

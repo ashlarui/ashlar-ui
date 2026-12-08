@@ -142,7 +142,7 @@ export function ConsentBanner(props: ConsentBannerProps) {
       data-leaving={leaving() ? "" : undefined}
       class={cn(
         "flex w-full flex-col gap-3 rounded-2xl bg-popover p-4 text-popover-foreground shadow-surface sm:w-sm",
-        "animate-in fade-in-0 slide-in-from-bottom-2 duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-leaving:pointer-events-none data-leaving:animate-out data-leaving:fade-out-0 data-leaving:slide-out-to-top-2 data-leaving:duration-150 motion-reduce:animate-none",
+        "animate-in fade-in-0 slide-in-from-bottom-2 duration-standard ease-ash data-leaving:pointer-events-none data-leaving:animate-out data-leaving:fade-out-0 data-leaving:slide-out-to-top-2 data-leaving:duration-quick data-leaving:ease-exit motion-reduce:[--tw-enter-translate-y:0] motion-reduce:data-leaving:[--tw-exit-translate-y:0]",
         props.class,
       )}
       {...rest}

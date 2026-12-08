@@ -49,7 +49,7 @@ export const MenuTrigger = KMenu.Trigger;
 
 /** Shared by Menu and ContextMenu popups. */
 export const menuPopupClass =
-  "z-50 max-h-(--kb-popper-content-available-height) min-w-44 origin-(--kb-menu-content-transform-origin) overflow-y-auto overscroll-contain frame-lg frame-p-1 bg-popover text-popover-foreground shadow-surface outline-none data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-200 data-expanded:ease-[cubic-bezier(0.22,1,0.36,1)] data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-100 motion-reduce:animate-none";
+  "z-50 max-h-(--kb-popper-content-available-height) min-w-44 origin-(--kb-menu-content-transform-origin) overflow-y-auto overscroll-contain frame-lg frame-p-1 bg-popover text-popover-foreground shadow-surface outline-none data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-expanded:ease-ash data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-instant data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]";
 
 const itemClass =
   "relative flex min-h-6.5 cursor-default items-center gap-2 rounded-inner px-2 py-px text-ui outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 data-highlighted:bg-secondary [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-highlighted:[&_svg]:text-foreground";
@@ -115,7 +115,7 @@ export function MenuCheckboxItem(props: MenuCheckboxItemProps) {
   return (
     <KMenu.CheckboxItem data-slot="menu-checkbox-item" class={cn(itemClass, "ps-7.5", props.class)} closeOnSelect={false} {...rest}>
       <span class="absolute start-2 flex size-4 items-center justify-center">
-        <KMenu.ItemIndicator class="data-expanded:animate-in data-expanded:zoom-in-50 data-expanded:fade-in-0 data-expanded:duration-150">
+        <KMenu.ItemIndicator class="data-expanded:animate-in data-expanded:zoom-in-50 data-expanded:fade-in-0 data-expanded:duration-quick">
           <CheckIcon class="text-foreground!" />
         </KMenu.ItemIndicator>
       </span>
@@ -149,7 +149,7 @@ export function MenuRadioItem(props: KobalteAttrs<Omit<JSX.HTMLAttributes<HTMLDi
   return (
     <KMenu.RadioItem data-slot="menu-radio-item" class={cn(itemClass, "ps-7.5", props.class)} closeOnSelect={false} {...rest}>
       <span class="absolute start-2 flex size-4 items-center justify-center">
-        <KMenu.ItemIndicator class="size-2 rounded-full bg-foreground data-expanded:animate-in data-expanded:zoom-in-0 data-expanded:duration-150" />
+        <KMenu.ItemIndicator class="size-2 rounded-full bg-foreground data-expanded:animate-in data-expanded:zoom-in-0 data-expanded:duration-quick" />
       </span>
       {props.children}
     </KMenu.RadioItem>

@@ -17,7 +17,7 @@ import { cn } from "../lib/utils";
  */
 
 const mediaButton =
-  "relative inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-inner text-foreground outline-none transition-colors duration-150 hover:bg-secondary active:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-64 pointer-coarse:size-9 [&_svg]:size-4";
+  "relative inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-inner text-foreground outline-none transition-colors duration-instant hover:bg-secondary active:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-64 pointer-coarse:size-9 [&_svg]:size-4";
 
 export type MediaBarProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> & {
   /** Playing or paused. */
@@ -56,7 +56,7 @@ export function MediaBar(props: MediaBarProps) {
       data-state={props.playing ? "playing" : "paused"}
       class={cn(
         "inline-flex max-w-full items-center gap-0.5 frame-control frame-p-1 bg-popover text-popover-foreground shadow-surface",
-        "animate-in fade-in-0 slide-in-from-bottom-2 duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none",
+        "animate-in fade-in-0 slide-in-from-bottom-2 duration-standard ease-ash motion-reduce:[--tw-enter-translate-y:0]",
         props.class,
       )}
       {...rest}
@@ -83,7 +83,7 @@ export function MediaBar(props: MediaBarProps) {
         type="button"
         data-slot="media-bar-toggle"
         aria-label={props.playing ? "Pause" : "Play"}
-        class={cn(mediaButton, "grid place-items-center *:col-start-1 *:row-start-1 *:transition-[opacity,scale,filter] *:duration-200")}
+        class={cn(mediaButton, "grid place-items-center *:col-start-1 *:row-start-1 *:transition-[opacity,scale,filter] *:duration-quick")}
         onClick={() => props.onPlayingChange?.(!props.playing)}
       >
         <PauseIcon class={cn(!props.playing && "opacity-0 motion-safe:scale-25 motion-safe:blur-xs")} />

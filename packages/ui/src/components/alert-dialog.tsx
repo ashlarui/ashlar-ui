@@ -24,7 +24,7 @@ export function AlertDialogContent(props: AlertDialogContentProps) {
     <KAlertDialog.Portal>
       <KAlertDialog.Overlay
         data-slot="alert-dialog-backdrop"
-        class="fixed inset-0 z-50 bg-black/40 data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-200 data-closed:animate-out data-closed:fade-out-0 data-closed:duration-150 motion-reduce:animate-none"
+        class="fixed inset-0 z-50 bg-black/40 data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-standard data-closed:animate-out data-closed:fade-out-0 data-closed:duration-quick data-closed:ease-exit"
       />
       <div data-slot="alert-dialog-viewport" class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
         <KAlertDialog.Content
@@ -43,8 +43,8 @@ export function AlertDialogContent(props: AlertDialogContentProps) {
           onPointerDownOutside={(e: Event) => e.preventDefault()}
           class={cn(
             "group/alert-dialog pointer-events-auto relative flex max-h-full w-full flex-col gap-3 overflow-y-auto overscroll-contain rounded-3xl bg-popover p-5 text-popover-foreground shadow-xl outline-none",
-            "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:slide-in-from-bottom-2 data-expanded:duration-250 data-expanded:ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-150 motion-reduce:animate-none",
+            "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:slide-in-from-bottom-2 data-expanded:duration-standard data-expanded:ease-ash",
+            "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-quick data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]",
             size() === "sm" ? "max-w-xs" : "max-w-md",
             props.class,
           )}

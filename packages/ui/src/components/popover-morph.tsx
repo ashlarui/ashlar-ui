@@ -64,7 +64,7 @@ export function MorphPopoverTrigger(props: KobalteAttrs<JSX.ButtonHTMLAttributes
       ref={(el: HTMLElement) => ctx?.setTrigger(el)}
       data-slot="morph-popover-trigger"
       class={cn(
-        "inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg bg-card px-3 text-ui font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color] duration-150 ease-out outline-none select-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+        "inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg bg-card px-3 text-ui font-medium text-secondary-foreground shadow-raised transition-[box-shadow,background-color] duration-instant ease-out outline-none select-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
         props.class,
       )}
       {...rest}
@@ -104,7 +104,7 @@ export function MorphPopoverContent(props: MorphPopoverContentProps) {
         data-slot="morph-popover-content"
         class={cn(
           "relative z-50 flex w-72 max-w-[calc(100vw-1rem)] origin-(--kb-popover-content-transform-origin) flex-col gap-3 rounded-2xl bg-popover p-4 text-ui text-popover-foreground shadow-surface outline-none",
-          "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-90 data-closed:duration-200 motion-reduce:data-expanded:animate-in motion-reduce:data-expanded:fade-in-0",
+          "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-90 data-closed:duration-quick data-closed:ease-exit motion-reduce:data-expanded:animate-in motion-reduce:data-expanded:fade-in-0",
           props.class,
         )}
         {...rest}
@@ -148,7 +148,7 @@ export function MorphPopoverCloseButton(props: KobalteAttrs<JSX.ButtonHTMLAttrib
       data-slot="morph-popover-close-button"
       aria-label={(props["aria-label"] as string | undefined) ?? "Close"}
       class={cn(
-        "absolute end-3 top-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        "absolute end-3 top-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors duration-instant outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
         props.class,
       )}
       {...rest}

@@ -58,8 +58,8 @@ export function PopoverContent(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivEle
         data-slot="popover-content"
         class={cn(
           "relative z-50 flex w-64 max-w-[calc(100vw-1rem)] origin-(--kb-popover-content-transform-origin) flex-col gap-2.5 frame-lg frame-inset-2 bg-popover p-3 text-ui text-popover-foreground shadow-surface outline-none",
-          "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-250 data-expanded:ease-[cubic-bezier(0.22,1,0.36,1)]",
-          "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-150 motion-reduce:animate-none",
+          "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-expanded:ease-ash",
+          "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-quick data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]",
           props.class,
         )}
         {...rest}
@@ -101,7 +101,7 @@ export function PopoverCloseButton(props: KobalteAttrs<JSX.ButtonHTMLAttributes<
       data-slot="popover-close-button"
       aria-label={(props["aria-label"] as string | undefined) ?? "Close"}
       class={cn(
-        "absolute end-2 top-2 inline-flex size-6 cursor-pointer items-center justify-center rounded-inner-or-xs text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+        "absolute end-2 top-2 inline-flex size-6 cursor-pointer items-center justify-center rounded-inner-or-xs text-muted-foreground transition-colors duration-instant outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
         props.class,
       )}
       {...rest}

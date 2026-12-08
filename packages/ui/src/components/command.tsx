@@ -317,13 +317,13 @@ export function CommandDialog(props: CommandDialogProps) {
       <KDialog.Portal>
         <KDialog.Overlay
           data-slot="command-dialog-backdrop"
-          class="fixed inset-0 z-50 bg-black/30 data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-150 data-closed:animate-out data-closed:fade-out-0 data-closed:duration-150 motion-reduce:animate-none"
+          class="fixed inset-0 z-50 bg-black/30 data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-quick data-closed:animate-out data-closed:fade-out-0 data-closed:duration-quick data-closed:ease-exit"
         />
         <KDialog.Content
           data-slot="command-dialog"
           class={cn(
             "fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-xl shadow-xl outline-none",
-            "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-200 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-150 motion-reduce:animate-none",
+            "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-quick data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]",
             props.class,
           )}
         >

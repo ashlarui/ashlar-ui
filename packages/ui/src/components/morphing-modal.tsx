@@ -132,15 +132,15 @@ export function MorphingModalContent(props: MorphingModalContentProps) {
     <KDialog.Portal>
       <KDialog.Overlay
         data-slot="morphing-modal-backdrop"
-        class="fixed inset-0 z-50 bg-black/40 data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-200 data-closed:animate-out data-closed:fade-out-0 data-closed:duration-150 motion-reduce:animate-none"
+        class="fixed inset-0 z-50 bg-black/40 data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-standard data-closed:animate-out data-closed:fade-out-0 data-closed:duration-quick data-closed:ease-exit"
       />
       <div class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
         <KDialog.Content
           data-slot="morphing-modal-content"
           class={cn(
             "pointer-events-auto relative w-full max-w-sm overflow-hidden rounded-3xl bg-popover text-popover-foreground shadow-xl outline-none",
-            "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-96 data-expanded:slide-in-from-bottom-3 data-expanded:duration-300 data-expanded:ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-96 data-closed:duration-200 motion-reduce:animate-none",
+            "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-96 data-expanded:slide-in-from-bottom-3 data-expanded:duration-standard data-expanded:ease-ash",
+            "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-96 data-closed:duration-quick data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]",
             props.class,
           )}
           {...rest}
@@ -154,7 +154,7 @@ export function MorphingModalContent(props: MorphingModalContentProps) {
             <KDialog.CloseButton
               data-slot="morphing-modal-close"
               aria-label={props.closeLabel ?? "Close"}
-              class="absolute end-4 top-4 inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              class="absolute end-4 top-4 inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors duration-instant outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               <XIcon size={16} />
             </KDialog.CloseButton>
@@ -240,7 +240,7 @@ export function MorphingModalBack(props: JSX.ButtonHTMLAttributes<HTMLButtonElem
           if (!e.defaultPrevented) ctx.back();
         }}
         class={cn(
-          "inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+          "inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors duration-instant outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
           props.class,
         )}
         {...rest}
@@ -264,7 +264,7 @@ export function MorphingModalLink(props: JSX.ButtonHTMLAttributes<HTMLButtonElem
         if (!e.defaultPrevented) ctx.push(props.to);
       }}
       class={cn(
-        "flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-start text-ui font-medium transition-[background-color,box-shadow] duration-150 outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
+        "flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-start text-ui font-medium transition-[background-color,box-shadow] duration-instant outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
         props.class,
       )}
       {...rest}

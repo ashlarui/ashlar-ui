@@ -55,10 +55,10 @@ function ToastView(props: { toastId: number; data: Accessor<ToastData> }) {
       data-slot="toast"
       class={cn(
         "pointer-events-auto relative flex w-full items-start gap-3 overflow-hidden rounded-xl bg-popover p-4 pe-10 text-popover-foreground shadow-surface outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4.5 [&_svg]:shrink-0",
-        "data-opened:animate-in data-opened:fade-in-0 data-opened:slide-in-from-bottom-4 data-opened:duration-300 data-opened:ease-[cubic-bezier(0.22,1,0.36,1)]",
-        "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-150",
+        "data-opened:animate-in data-opened:fade-in-0 data-opened:slide-in-from-bottom-4 data-opened:duration-standard data-opened:ease-ash",
+        "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-quick data-closed:ease-exit",
         "data-[swipe=move]:translate-x-(--kb-toast-swipe-move-x) data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform data-[swipe=end]:animate-out data-[swipe=end]:slide-out-to-right-full",
-        "motion-reduce:animate-none",
+        "motion-reduce:data-opened:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1]",
       )}
     >
       <Show when={icon()}>
@@ -74,7 +74,7 @@ function ToastView(props: { toastId: number; data: Accessor<ToastData> }) {
             <button
               type="button"
               data-slot="toast-action"
-              class="mt-2 inline-flex h-7 w-fit cursor-pointer items-center rounded-md bg-card px-2.5 text-ui-sm font-medium shadow-raised transition-[box-shadow,background-color] duration-150 ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring"
+              class="mt-2 inline-flex h-7 w-fit cursor-pointer items-center rounded-md bg-card px-2.5 text-ui-sm font-medium shadow-raised transition-[box-shadow,background-color] duration-instant ease-out outline-none hover:bg-accent hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring"
               onClick={(e) => {
                 action().onClick(e);
                 if (!e.defaultPrevented) dismiss(props.toastId);
@@ -88,7 +88,7 @@ function ToastView(props: { toastId: number; data: Accessor<ToastData> }) {
       <KToast.CloseButton
         aria-label="Close"
         onClick={() => d().onDismiss?.()}
-        class="absolute end-3 top-3 inline-flex size-6 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5!"
+        class="absolute end-3 top-3 inline-flex size-6 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors duration-instant outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5!"
       >
         <XIcon />
       </KToast.CloseButton>
@@ -236,7 +236,7 @@ function ToastRegion(props: ToasterProps) {
         data-position={pos()}
         class={cn(
           "fixed z-60 m-0 flex w-[calc(100%-2rem)] list-none gap-2 p-0 outline-none sm:w-90",
-          top() ? "top-4 flex-col sm:top-6" : "bottom-[calc(var(--bottom-overlay-offset,0px)+--spacing(4))] flex-col-reverse transition-[bottom] duration-200 sm:bottom-[calc(var(--bottom-overlay-offset,0px)+--spacing(6))]",
+          top() ? "top-4 flex-col sm:top-6" : "bottom-[calc(var(--bottom-overlay-offset,0px)+--spacing(4))] flex-col-reverse transition-[bottom] duration-standard ease-ash sm:bottom-[calc(var(--bottom-overlay-offset,0px)+--spacing(6))]",
           pos().endsWith("left") && "start-4 sm:start-6",
           pos().endsWith("right") && "end-4 sm:end-6",
           pos().endsWith("center") && "start-1/2 -translate-x-1/2",
