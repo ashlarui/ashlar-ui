@@ -1,7 +1,14 @@
-solid-ashlar includes and adapts work from PaneUI (https://github.com/taimatsuorg/paneui):
-the design tokens in packages/tokens/styles and the component designs ported to SolidJS.
-PaneUI is distributed under the following license:
+# Third-party notices
 
+This is the only place third-party provenance is recorded (see `D-004` in [docs/DECISIONS.md](docs/DECISIONS.md)).
+
+## PaneUI
+
+- Source: https://github.com/taimatsuorg/paneui
+- Used for: the design tokens in `packages/tokens/styles/` (`globals.css`, `theme-accents.css`, `strict-tokens.css`, `typeset.css`, `fonts.css`), the component designs ported to SolidJS in `packages/ui/src/components/`, and the structure of the documentation site and repository governance.
+- License: MIT
+
+```
 MIT License
 
 Copyright (c) 2026 Wang Qinyang
@@ -23,3 +30,4 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```

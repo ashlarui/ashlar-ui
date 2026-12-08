@@ -1,4 +1,4 @@
-/* Design tokens adapted from PaneUI (MIT, see NOTICE). Neutral accent by default; switch with data-accent. */
+/* solid-ashlar design tokens. Neutral accent by default; switch with data-accent. */
 @import "tailwindcss";
 @import "./strict-tokens.css";
 @import "tw-animate-css";
