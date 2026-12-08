@@ -1,5 +1,5 @@
 import type { JSX } from "@solidjs/web";
-import { createEffect, For, onSettled } from "solid-js";
+import { createEffect, createMemo, For, onSettled } from "solid-js";
 import { animate } from "motion";
 import { cva } from "class-variance-authority";
 import { useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
@@ -19,7 +19,7 @@ import { FADE_REDUCED, reducedMotion, SPRING_THUMB } from "../lib/motion";
  *   />
  *
  * Outer heights match Button (xs 24, sm 28, default 32, lg 36). The track is a frame on the control
- * radius, so the thumb stays concentric with it. Design ported from PaneUI (MIT).
+ * radius, so the thumb stays concentric with it.
  */
 
 export interface SegmentOption<V extends string> {
@@ -28,6 +28,8 @@ export interface SegmentOption<V extends string> {
   /** Colours the selected segment for values that carry meaning (e.g. long / short). */
   tone?: "success" | "destructive";
   disabled?: boolean;
+  /** Accessible name when the label is only an icon. */
+  ariaLabel?: string;
 }
 
 export interface SegmentedControlProps<V extends string> {
@@ -87,8 +89,12 @@ export function SegmentedControl<V extends string>(props: SegmentedControlProps<
   let placed = false;
 
   const size = useControlSize(() => props.size);
-  const index = () => props.options.findIndex((o) => o.value === props.value);
-  const tone = () => props.options[index()]?.tone ?? "neutral";
+  // Read `options` once per change, in an owned computation. An inline options array with JSX labels
+  // compiles to a getter that builds new elements on every read; reading it from effect callbacks,
+  // ResizeObserver or event handlers would create components with no owner.
+  const options = createMemo(() => props.options);
+  const index = createMemo(() => options().findIndex((o) => o.value === props.value));
+  const tone = () => options()[index()]?.tone ?? "neutral";
 
   /** Move the thumb under the active segment: spring after first paint, fade when motion is reduced. */
   function place(animated: boolean) {
@@ -125,15 +131,12 @@ export function SegmentedControl<V extends string>(props: SegmentedControlProps<
     return () => ro.disconnect();
   });
 
-  createEffect(
-    () => props.value,
-    () => {
-      place(true);
-    },
-  );
+  createEffect(index, () => {
+    place(true);
+  });
 
   function select(i: number) {
-    const opt = props.options[i];
+    const opt = options()[i];
     if (!opt || opt.disabled) return;
     if (opt.value === props.value) {
       if (props.allowDeselect) props.onChange("" as V);
@@ -143,7 +146,7 @@ export function SegmentedControl<V extends string>(props: SegmentedControlProps<
   }
 
   function onKeyDown(e: KeyboardEvent) {
-    const n = props.options.length;
+    const n = options().length;
     const from = Math.max(index(), 0);
     let to = -1;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") to = (from + 1) % n;
@@ -153,7 +156,7 @@ export function SegmentedControl<V extends string>(props: SegmentedControlProps<
     if (to < 0) return;
     e.preventDefault();
     const step = e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "End" ? -1 : 1;
-    for (let k = 0; k < n && props.options[to]?.disabled; k++) to = (to + step + n) % n;
+    for (let k = 0; k < n && options()[to]?.disabled; k++) to = (to + step + n) % n;
     select(to);
     buttons[to]?.focus();
   }
@@ -176,7 +179,7 @@ export function SegmentedControl<V extends string>(props: SegmentedControlProps<
           THUMB[tone()],
         )}
       />
-      <For each={props.options}>
+      <For each={options()}>
         {(opt, i) => {
           const on = () => opt.value === props.value;
           return (
@@ -186,6 +189,8 @@ export function SegmentedControl<V extends string>(props: SegmentedControlProps<
               role="radio"
               data-slot="segmented-control-item"
               aria-checked={on() ? "true" : "false"}
+              aria-label={opt.ariaLabel}
+              title={opt.ariaLabel}
               tabindex={on() || (index() < 0 && i() === 0) ? 0 : -1}
               disabled={opt.disabled}
               onClick={() => select(i())}
