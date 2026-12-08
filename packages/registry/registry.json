@@ -1678,6 +1678,74 @@
    "meta": {
     "category": "Navigation"
    }
+  },
+  {
+   "name": "search-button",
+   "type": "registry:ui",
+   "title": "Search Button",
+   "description": "A field-shaped button that opens your search or command palette.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "kbd",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/search-button.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "tab-bar",
+   "type": "registry:ui",
+   "title": "Tab Bar",
+   "description": "Bottom navigation for phones: icons above labels, with badges.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/tab-bar.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "toolbar",
+   "type": "registry:ui",
+   "title": "Toolbar",
+   "description": "A roving-focus row of actions and toggles.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/toolbar.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
   }
  ]
 }
