@@ -1,0 +1,48 @@
+---
+import { AccentPicker, ThemeSwitch } from "@/components/site/theme-controls";
+import MobileNav from "@/components/site/mobile-nav";
+import { AshlarMark } from "@/components/site/logo";
+import { GithubIcon } from "@/components/site/icons";
+import { COMPONENTS_HREF, REPO_URL } from "@/lib/pages";
+import { navGroups } from "@/lib/nav";
+import { stripBase, withBase } from "@/lib/url";
+
+const path = stripBase(Astro.url.pathname);
+const section = path === COMPONENTS_HREF ? "components" : path.startsWith("/docs/") ? "docs" : "home";
+const links = [
+  { id: "docs", href: "/docs/", title: "Docs" },
+  { id: "components", href: COMPONENTS_HREF, title: "Components" },
+];
+const groups = navGroups().map((g) => ({ ...g, links: g.links.map((l) => ({ ...l, href: withBase(l.href) })) }));
+const headerLink =
+  "flex h-7 items-center rounded-md px-2.5 text-ui font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-foreground";
+---
+
+<header class="sticky top-0 z-40 flex h-12 items-center gap-2 border-b border-border bg-background/95 px-3 backdrop-blur lg:px-4">
+  <MobileNav client:idle groups={groups} pathname={Astro.url.pathname} />
+  <a
+    href={withBase("/")}
+    class="-ms-1 flex h-8 items-center gap-2 rounded-lg ps-1 pe-2 text-ui-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring"
+  >
+    <AshlarMark size={20} class="text-foreground" />
+    solid-ashlar
+  </a>
+  <nav aria-label="Main" class="ms-4 flex items-center gap-0.5 max-md:hidden">
+    {links.map((l) => (
+      <a href={withBase(l.href)} aria-current={section === l.id ? "page" : undefined} class={headerLink}>
+        {l.title}
+      </a>
+    ))}
+  </nav>
+  <div class="ms-auto flex items-center gap-2">
+    <AccentPicker client:idle class="max-sm:hidden" />
+    <a
+      href={REPO_URL}
+      aria-label="GitHub repository"
+      class="grid size-7 place-items-center rounded-md text-muted-foreground outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <GithubIcon class="size-4" />
+    </a>
+    <ThemeSwitch client:idle />
+  </div>
+</header>

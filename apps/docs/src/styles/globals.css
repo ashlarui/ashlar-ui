@@ -1,0 +1,21 @@
+@import "@solid-ashlar/tokens/styles/globals.css";
+
+@source "../../../../packages/ui/src";
+@source "../../components";
+@source "../../registry";
+
+/* Highlighted code: Shiki emits both themes as CSS variables; pick one per mode. */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent !important;
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+.shiki {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}

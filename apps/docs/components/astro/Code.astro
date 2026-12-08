@@ -1,0 +1,16 @@
+---
+import { CopyButton } from "@/components/site/copy-button";
+import { highlight } from "@/lib/highlight";
+
+type Props = { code: string; lang?: string; title?: string };
+const { code, lang = "tsx", title } = Astro.props;
+const html = await highlight(code, lang);
+---
+
+<div class="relative overflow-hidden rounded-xl bg-card shadow-raised">
+  {title && <div class="flex h-9 items-center border-b border-border px-4 font-mono text-ui-xs text-muted-foreground">{title}</div>}
+  <div class="absolute end-1.5" class:list={[title ? "top-0.5" : "top-1.5"]}>
+    <CopyButton client:visible text={code.trim()} label="Copy code" />
+  </div>
+  <div class="overflow-x-auto px-4 py-3.5 pe-12" set:html={html} />
+</div>

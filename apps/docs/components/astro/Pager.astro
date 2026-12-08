@@ -1,0 +1,27 @@
+---
+import { docNav } from "@/lib/docs";
+import { stripBase, withBase } from "@/lib/url";
+
+const { prev, next } = docNav(stripBase(Astro.url.pathname));
+const card =
+  "flex min-w-0 flex-1 flex-col gap-0.5 rounded-xl px-4 py-3 shadow-raised outline-none hover:shadow-raised-hover focus-visible:ring-2 focus-visible:ring-ring";
+---
+
+{(prev || next) && (
+  <footer class="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row">
+    {prev ? (
+      <a href={withBase(prev.href)} class={card}>
+        <span class="text-ui-sm text-muted-foreground">← Previous</span>
+        <span class="truncate text-ui-lg font-medium">{prev.title}</span>
+        <span class="text-ui-sm text-muted-foreground">{prev.section}</span>
+      </a>
+    ) : <span class="hidden flex-1 sm:block" />}
+    {next ? (
+      <a href={withBase(next.href)} class:list={[card, "items-end text-end"]}>
+        <span class="text-ui-sm text-muted-foreground">Next →</span>
+        <span class="truncate text-ui-lg font-medium">{next.title}</span>
+        <span class="text-ui-sm text-muted-foreground">{next.section}</span>
+      </a>
+    ) : <span class="hidden flex-1 sm:block" />}
+  </footer>
+)}

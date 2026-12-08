@@ -1,0 +1,40 @@
+---
+import Docs from "@/src/layouts/Docs.astro";
+import PageHeader from "@/components/astro/PageHeader.astro";
+import Section from "@/components/astro/Section.astro";
+import Code from "@/components/astro/Code.astro";
+import { addCommand } from "@/lib/docs";
+
+const site = new URL(import.meta.env.BASE_URL, Astro.site).href.replace(/\/$/, "");
+---
+
+<Docs title="Installation" description="Add the theme, then add components.">
+  <PageHeader eyebrow="Getting started" title="Installation" lede="Add the theme, then add components." />
+  <Section id="requirements" title="Requirements">
+    <p class="text-ui text-muted-foreground">A SolidJS 2 app with Tailwind CSS 4 and a <code class="font-mono">@/</code> path alias to <code class="font-mono">src/</code>.</p>
+    <Code lang="bash" code={`pnpm add solid-js@^2 @solidjs/web@^2 tailwindcss @tailwindcss/vite`} />
+  </Section>
+  <Section id="theme" title="1. Add the theme">
+    <p class="text-ui text-muted-foreground">The theme brings the tokens, the accent presets and the utility classes every component uses.</p>
+    <Code lang="bash" code={addCommand("theme", site)} />
+    <Code title="src/app.css" lang="css" code={`@import "./styles/ashlar/globals.css";`} />
+  </Section>
+  <Section id="components" title="2. Add components">
+    <p class="text-ui text-muted-foreground">Each command copies the component and the libs it needs into your project.</p>
+    <Code lang="bash" code={addCommand("segmented-control", site)} />
+    <Code code={`import { SegmentedControl } from "@/components/ui/segmented-control"`} />
+  </Section>
+  <Section id="workspace" title="Or use the packages">
+    <p class="text-ui text-muted-foreground">In a monorepo you can depend on the workspace packages directly and keep them in sync.</p>
+    <Code
+      title="src/app.css"
+      lang="css"
+      code={`@import "@solid-ashlar/tokens/styles/globals.css";\n@source "../node_modules/@solid-ashlar/ui/src";`}
+    />
+    <Code code={`import { Button } from "@solid-ashlar/ui/components/button"`} />
+  </Section>
+  <Section id="dark-mode" title="Dark mode and accents">
+    <p class="text-ui text-muted-foreground">Add the <code class="font-mono">dark</code> class to <code class="font-mono">&lt;html&gt;</code> for dark mode, and <code class="font-mono">data-accent</code> for an accent preset. Neutral is the default and needs no attribute.</p>
+    <Code lang="html" code={`<html class="dark" data-accent="blue">`} />
+  </Section>
+</Docs>

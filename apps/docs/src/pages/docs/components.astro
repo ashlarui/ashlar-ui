@@ -1,0 +1,42 @@
+---
+import Docs from "@/src/layouts/Docs.astro";
+import PageHeader from "@/components/astro/PageHeader.astro";
+import { Demo } from "@/components/docs/demo";
+import { getGroups, getItems } from "@/lib/docs";
+import { withBase } from "@/lib/url";
+
+const groups = getGroups();
+---
+
+<Docs title="Components" wide pager={false}>
+  <PageHeader title="Components" lede={`${getItems().length} components, each a live preview. Open one for its examples, install command and API.`}>
+    <nav aria-label="Categories" class="flex flex-wrap gap-1">
+      {groups.map((g) => (
+        <a href={`#${g.category.toLowerCase()}`} class="flex h-7 items-center gap-1.5 rounded-control-md bg-secondary px-2.5 text-ui-sm hover:bg-foreground/6">
+          {g.category}<span class="text-muted-foreground">{g.items.length}</span>
+        </a>
+      ))}
+    </nav>
+  </PageHeader>
+  {groups.map((g) => (
+    <section id={g.category.toLowerCase()} class="flex scroll-mt-16 flex-col gap-4">
+      <h2 class="text-xl font-semibold tracking-tight">{g.category}</h2>
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {g.items.map((item) => (
+          <article class="flex flex-col overflow-hidden rounded-xl bg-card shadow-raised">
+            <div class="flex min-h-44 flex-1 items-center justify-center p-6">
+              <Demo client:visible id={item.name} />
+            </div>
+            <a
+              href={withBase(`/docs/${item.name}/`)}
+              class="flex flex-col gap-0.5 border-t border-border px-4 py-3 outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+            >
+              <span class="text-ui font-medium">{item.title}</span>
+              <span class="text-ui-sm text-muted-foreground">{item.description}</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</Docs>

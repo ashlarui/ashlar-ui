@@ -1,0 +1,25 @@
+---
+import { navGroups } from "@/lib/nav";
+import { stripBase, withBase } from "@/lib/url";
+
+const path = stripBase(Astro.url.pathname);
+---
+
+<aside class="sticky top-12 hidden h-[calc(100svh-3rem)] w-60 shrink-0 overflow-y-auto border-e border-border px-3 py-6 lg:block">
+  <nav aria-label="Docs" class="flex flex-col gap-5">
+    {navGroups().map((g) => (
+      <div class="flex flex-col">
+        <span class="px-2 pb-1 text-ui-xs font-medium text-muted-foreground">{g.title}</span>
+        {g.links.map((l) => (
+          <a
+            href={withBase(l.href)}
+            aria-current={path === l.href ? "page" : undefined}
+            class="flex h-7 items-center rounded-md px-2 text-ui text-muted-foreground outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-fill-active aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+          >
+            {l.title}
+          </a>
+        ))}
+      </div>
+    ))}
+  </nav>
+</aside>

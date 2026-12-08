@@ -1,0 +1,27 @@
+---
+/* Document shell for every page: <html>, <head>, metadata and the pre-paint theme script. */
+import "@/src/styles/globals.css";
+import { themeScript } from "@/lib/theme";
+
+type Props = { title?: string; description?: string };
+const { title, description = "Dense, calm, accessible components for SolidJS 2." } = Astro.props;
+const fullTitle = title ? `${title} · solid-ashlar` : "solid-ashlar";
+const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={`${base}/icon.svg`} type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <script is:inline set:html={themeScript} />
+  </head>
+  <body class="bg-background font-sans text-foreground antialiased">
+    <slot />
+  </body>
+</html>

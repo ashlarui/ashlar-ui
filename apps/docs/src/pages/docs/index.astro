@@ -1,0 +1,57 @@
+---
+import Docs from "@/src/layouts/Docs.astro";
+import PageHeader from "@/components/astro/PageHeader.astro";
+import Section from "@/components/astro/Section.astro";
+import { getGroups } from "@/lib/docs";
+import { withBase } from "@/lib/url";
+
+const principles = [
+  { title: "Open code", body: "Copy components into your app with the shadcn CLI and edit them, or import them from the workspace packages." },
+  { title: "Native desktop density", body: "32px default controls, a 13px UI type scale and flat fills, for dense app screens rather than marketing pages." },
+  { title: "Accessible", body: "Real roles, roving focus, arrow keys, Home and End, and visible focus rings on every control." },
+  { title: "Motion with restraint", body: "Springs that settle without bounce, and a cross-fade under reduced motion." },
+  { title: "Tokens only", body: "Every colour, radius and shadow comes from the theme. Tailwind's default palette is removed, so a stray `bg-zinc-100` produces no CSS." },
+  { title: "SolidJS 2.0", body: "Written for Solid 2's signals and `@solidjs/web`, with `motion` animating refs directly." },
+];
+const stack = [
+  ["SolidJS 2.0", "Components and islands"],
+  ["Tailwind CSS 4", "Tokens in `@theme inline`, CSS variables per mode"],
+  ["motion", "Vanilla `animate()` springs"],
+  ["shadcn CLI", "Copy-in registry"],
+  ["Astro", "This site: static pages with Solid islands"],
+];
+---
+
+<Docs title="Introduction">
+  <PageHeader eyebrow="Getting started" title="Introduction" lede="SolidJS 2 components you own and edit." />
+  <Section id="principles" title="Principles">
+    <div class="grid gap-3 sm:grid-cols-2">
+      {principles.map((p) => (
+        <div class="flex flex-col gap-1.5 rounded-xl bg-card px-4 py-3.5 shadow-raised">
+          <h3 class="text-ui font-medium">{p.title}</h3>
+          <p class="text-ui text-muted-foreground">{p.body.replace(/`/g, "")}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+  <Section id="components" title="Components">
+    <ul class="flex flex-col">
+      {getGroups().map((g) => (
+        <li class="flex items-center justify-between border-b border-border-subtle py-2 text-ui">
+          <a href={withBase(`/docs/components/#${g.category.toLowerCase()}`)} class="hover:underline">{g.category}</a>
+          <span class="text-muted-foreground">{g.items.length}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+  <Section id="stack" title="Stack">
+    <ul class="flex flex-col">
+      {stack.map(([name, role]) => (
+        <li class="flex items-center justify-between gap-4 border-b border-border-subtle py-2 text-ui">
+          <span class="font-medium">{name}</span>
+          <span class="text-muted-foreground">{role!.replace(/`/g, "")}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</Docs>

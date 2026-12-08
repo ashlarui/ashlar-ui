@@ -1,0 +1,42 @@
+---
+import Base from "@/src/layouts/Base.astro";
+import Header from "@/components/astro/Header.astro";
+import { Demo } from "@/components/docs/demo";
+import { COMPONENTS_HREF, REPO_URL } from "@/lib/pages";
+import { withBase } from "@/lib/url";
+
+const showcase = [
+  { id: "segmented-control/sizes", title: "Segmented Control" },
+  { id: "button/sizes", title: "Button" },
+  { id: "segmented-control/tones", title: "Tones" },
+  { id: "button/with-icon", title: "With icon" },
+];
+---
+
+<Base>
+  <Header />
+  <main class="mx-auto flex w-full max-w-6xl flex-col gap-16 px-5 py-16 sm:px-8 lg:py-24">
+    <section class="flex max-w-2xl flex-col gap-5">
+      <span class="w-fit rounded-control-sm bg-fill-hover px-2 py-0.5 text-ui-sm text-muted-foreground">SolidJS 2.0 · Tailwind CSS 4</span>
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Dense, calm components for SolidJS.</h1>
+      <p class="text-ui-lg text-muted-foreground">
+        Accessible controls at native desktop density, themed entirely by tokens. Copy them into your app and make them yours.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <a href={withBase("/docs/installation/")} class="inline-flex h-9 items-center rounded-control bg-primary px-3.5 text-ui-lg font-medium text-primary-foreground shadow-primary hover:bg-primary-hover">Get started</a>
+        <a href={withBase(COMPONENTS_HREF)} class="inline-flex h-9 items-center rounded-control bg-secondary px-3.5 text-ui-lg font-medium hover:bg-foreground/6">Browse components</a>
+        <a href={REPO_URL} class="inline-flex h-9 items-center rounded-control px-3.5 text-ui-lg font-medium hover:bg-secondary">GitHub</a>
+      </div>
+    </section>
+    <section aria-label="Showcase" class="grid gap-4 sm:grid-cols-2">
+      {showcase.map((s) => (
+        <article class="flex flex-col overflow-hidden rounded-xl bg-card shadow-raised">
+          <div class="flex min-h-52 flex-1 items-center justify-center p-6">
+            <Demo client:visible id={s.id} />
+          </div>
+          <div class="border-t border-border px-4 py-2.5 text-ui-sm text-muted-foreground">{s.title}</div>
+        </article>
+      ))}
+    </section>
+  </main>
+</Base>
