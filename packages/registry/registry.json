@@ -1,0 +1,55 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "solid-ashlar",
+  "homepage": "https://github.com/sinhong2011/solid-ashlar",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:style",
+      "title": "Theme",
+      "description": "Shared design tokens for every component: neutral surfaces, translucent fills, ten accent roles, status colours, chart palette, shadows and concentric radii.",
+      "files": [
+        { "path": "packages/tokens/styles/globals.css", "type": "registry:file", "target": "src/styles/ashlar/globals.css" },
+        { "path": "packages/tokens/styles/theme-accents.css", "type": "registry:file", "target": "src/styles/ashlar/theme-accents.css" },
+        { "path": "packages/tokens/styles/strict-tokens.css", "type": "registry:file", "target": "src/styles/ashlar/strict-tokens.css" },
+        { "path": "packages/tokens/styles/typeset.css", "type": "registry:file", "target": "src/styles/ashlar/typeset.css" }
+      ]
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [{ "path": "packages/ui/src/lib/utils.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "motion",
+      "type": "registry:lib",
+      "title": "Motion presets",
+      "dependencies": ["motion"],
+      "files": [{ "path": "packages/ui/src/lib/motion.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "control-size",
+      "type": "registry:lib",
+      "title": "Control size",
+      "files": [{ "path": "packages/core/src/control-size.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["theme", "utils", "control-size"],
+      "files": [{ "path": "packages/ui/src/components/button.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "dependencies": ["class-variance-authority", "motion"],
+      "registryDependencies": ["theme", "utils", "motion", "control-size"],
+      "files": [{ "path": "packages/ui/src/components/segmented-control.tsx", "type": "registry:ui" }]
+    }
+  ]
+}
