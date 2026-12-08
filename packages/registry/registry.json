@@ -1542,6 +1542,142 @@
    "meta": {
     "category": "Charts"
    }
+  },
+  {
+   "name": "tabs",
+   "type": "registry:ui",
+   "title": "Tabs",
+   "description": "Switches between panels of related content in one place.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/tabs.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "breadcrumb",
+   "type": "registry:ui",
+   "title": "Breadcrumb",
+   "description": "Shows where the current page sits in a hierarchy, folding long trails into a menu.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/breadcrumb.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "nav-menu",
+   "type": "registry:lib",
+   "title": "Navigation menu parts",
+   "description": "Styled dropdown-menu parts shared by navigation components.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/lib/nav-menu.tsx",
+     "type": "registry:lib",
+     "target": "components/ui/nav-menu.tsx"
+    }
+   ]
+  },
+  {
+   "name": "locale-provider",
+   "type": "registry:ui",
+   "title": "Locale Provider",
+   "description": "Sets the language of every built-in component label, with per-key overrides.",
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/locale-provider.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Foundations"
+   }
+  },
+  {
+   "name": "pagination",
+   "type": "registry:ui",
+   "title": "Pagination",
+   "description": "Moves through pages of a list or table, with a range summary and rows-per-page choice.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "button",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/pagination.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "sidebar-nav",
+   "type": "registry:ui",
+   "title": "Sidebar Nav",
+   "description": "Compact text navigation with search, collapsible sections, groups and page rows.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "kbd",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/sidebar-nav.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
   }
  ]
 }
