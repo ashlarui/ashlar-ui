@@ -2,7 +2,9 @@ import { Tabs as KTabs, useTabsContext } from "@kobalte/core/tabs";
 import type { JSX } from "@solidjs/web";
 import { createContext, createEffect, omit, onSettled, useContext } from "solid-js";
 import { cva, type VariantProps } from "class-variance-authority";
+import { animate } from "motion";
 import { cn, type KobalteAttrs } from "../lib/utils";
+import { FADE_REDUCED, reducedMotion, SPRING_THUMB } from "../lib/motion";
 
 /*
  * Switch between panels of related content in one place.
@@ -45,7 +47,7 @@ export const tabsListVariants = cva(
 );
 
 export const tabsTabVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 font-medium whitespace-nowrap text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[orientation=vertical]:justify-start data-selected:text-foreground data-disabled:pointer-events-none data-disabled:opacity-64 data-icon-only:aspect-square data-icon-only:px-0 [&_svg]:size-3.5 [&_svg]:shrink-0",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 font-medium whitespace-nowrap text-muted-foreground transition-colors duration-instant outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[orientation=vertical]:justify-start data-selected:text-foreground data-disabled:pointer-events-none data-disabled:opacity-64 data-icon-only:aspect-square data-icon-only:px-0 [&_svg]:size-3.5 [&_svg]:shrink-0",
   {
     variants: {
       variant: { default: "", underline: "rounded-md focus-visible:ring-inset", ghost: "rounded-inner focus-visible:ring-inset" },
@@ -84,11 +86,9 @@ const TabsListContext = createContext<{ readonly size: TabsSize; readonly varian
 });
 
 const INDICATOR: Record<TabsVariant, string> = {
-  ghost: "h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) bg-secondary",
-  default:
-    "h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) bg-background shadow-raised dark:bg-fill-active",
-  underline:
-    "h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-[calc(var(--active-tab-top)+var(--active-tab-height)-2px)] rounded-full bg-foreground data-[orientation=vertical]:h-(--active-tab-height) data-[orientation=vertical]:w-0.5 data-[orientation=vertical]:translate-x-0 data-[orientation=vertical]:translate-y-(--active-tab-top)",
+  ghost: "bg-secondary",
+  default: "bg-background shadow-raised dark:bg-fill-active",
+  underline: "rounded-full bg-foreground",
 };
 
 export type TabsProps = KobalteAttrs<Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange">> & {
@@ -142,39 +142,54 @@ export function TabsList(props: TabsListProps) {
   );
 }
 
-/** Slides under the selected tab. Written here rather than Kobalte's indicator, which only tracks one axis. */
+/**
+ * Glides under the selected tab with a spring (a fade when motion is reduced). Written here rather
+ * than with Kobalte's indicator, which only tracks one axis.
+ */
 function TabsIndicator(props: { variant: TabsVariant }) {
   const ctx = useTabsContext();
   let el!: HTMLSpanElement;
-  let ready = false;
+  let placed = false;
 
-  function place() {
+  /** The box under a tab: the full chip, or a 2px bar along its bottom (start edge when vertical). */
+  function target(tab: HTMLElement) {
+    const box = { x: tab.offsetLeft, y: tab.offsetTop, width: tab.offsetWidth, height: tab.offsetHeight };
+    if (props.variant !== "underline") return box;
+    return ctx.orientation() === "vertical"
+      ? { x: 0, y: box.y, width: 2, height: box.height }
+      : { x: box.x, y: box.y + box.height - 2, width: box.width, height: 2 };
+  }
+
+  function place(animated: boolean) {
     const tab = ctx.selectedTab();
     if (!el) return;
     if (!tab) {
       el.style.opacity = "0";
       return;
     }
-    el.style.setProperty("--active-tab-left", `${tab.offsetLeft}px`);
-    el.style.setProperty("--active-tab-top", `${tab.offsetTop}px`);
-    el.style.setProperty("--active-tab-width", `${tab.offsetWidth}px`);
-    el.style.setProperty("--active-tab-height", `${tab.offsetHeight}px`);
-    el.style.opacity = "1";
+    const to = target(tab);
+    const snap = () => {
+      el.style.transform = `translate(${to.x}px, ${to.y}px)`;
+      el.style.width = `${to.width}px`;
+      el.style.height = `${to.height}px`;
+    };
+    if (!animated || !placed) {
+      snap();
+      el.style.opacity = "1";
+    } else if (reducedMotion()) {
+      snap();
+      void animate(el, { opacity: [0, 1] }, FADE_REDUCED);
+    } else {
+      el.style.opacity = "1";
+      void animate(el, { x: to.x, y: to.y, width: `${to.width}px`, height: `${to.height}px` }, SPRING_THUMB);
+    }
+    placed = true;
   }
 
   onSettled(() => {
-    // First placement and layout shifts (fonts, container width) snap; only selection changes slide.
-    el.style.transition = "none";
-    place();
-    requestAnimationFrame(() => {
-      el.style.transition = "";
-      ready = true;
-    });
-    const ro = new ResizeObserver(() => {
-      el.style.transition = "none";
-      place();
-      requestAnimationFrame(() => (el.style.transition = ""));
-    });
+    place(false);
+    // Layout shifts (fonts, container width) snap; only selection changes glide.
+    const ro = new ResizeObserver(() => place(false));
     const list = el.parentElement;
     if (list) {
       ro.observe(list);
@@ -186,7 +201,7 @@ function TabsIndicator(props: { variant: TabsVariant }) {
   createEffect(
     () => ctx.selectedTab(),
     () => {
-      if (ready) place();
+      place(true);
     },
   );
 
@@ -195,9 +210,8 @@ function TabsIndicator(props: { variant: TabsVariant }) {
       ref={el}
       aria-hidden="true"
       data-slot="tabs-indicator"
-      data-orientation={ctx.orientation()}
       class={cn(
-        "pointer-events-none absolute top-0 left-0 -z-10 opacity-0 transition-[translate,width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        "pointer-events-none absolute top-0 left-0 -z-10 opacity-0",
         props.variant !== "underline" && "rounded-inner",
         INDICATOR[props.variant],
       )}

@@ -86,7 +86,7 @@ export function SidebarNavSearch(props: JSX.ButtonHTMLAttributes<HTMLButtonEleme
       <button
         type="button"
         class={cn(
-          "flex h-8 w-full cursor-pointer items-center gap-2 frame-lg frame-inset-2 bg-background px-2.5 text-ui text-muted-foreground shadow-well outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring dark:bg-input/32 [&>[data-slot=kbd]]:rounded-inner-or-2xs",
+          "flex h-8 w-full cursor-pointer items-center gap-2 frame-lg frame-inset-2 bg-background px-2.5 text-ui text-muted-foreground shadow-well outline-none transition-colors duration-instant hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring dark:bg-input/32 [&>[data-slot=kbd]]:rounded-inner-or-2xs",
           props.class,
         )}
         {...rest}
@@ -195,7 +195,7 @@ function SidebarNavFoldSection(props: SidebarNavSectionProps) {
       <span
         aria-hidden="true"
         data-slot="sidebar-nav-section-icon"
-        class={cn("flex size-4 shrink-0 items-center justify-center text-muted-foreground transition-colors duration-150 [&>svg]:size-4", p.hover)}
+        class={cn("flex size-4 shrink-0 items-center justify-center text-muted-foreground transition-colors duration-instant [&>svg]:size-4", p.hover)}
       >
         {icon()}
       </span>
@@ -208,7 +208,7 @@ function SidebarNavFoldSection(props: SidebarNavSectionProps) {
   );
   const Chevron = () => (
     <ChevronRightIcon
-      class="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-expanded/trigger:rotate-90 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-data-expanded/trigger:-rotate-90"
+      class="size-3.5 shrink-0 text-muted-foreground transition-transform duration-quick ease-ash group-data-expanded/trigger:rotate-90 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-data-expanded/trigger:-rotate-90"
     />
   );
   const ChevronSlot = (p: { children?: JSX.Element }) => (
@@ -328,7 +328,7 @@ function SidebarNavFoldSection(props: SidebarNavSectionProps) {
         data-slot="sidebar-nav-section-panel"
         class={cn(
           // height folds; the panel reaches into the gutter so the current-row bar is not clipped
-          "overflow-hidden data-expanded:animate-collapsible-down data-closed:animate-collapsible-up data-expanded:duration-250 data-closed:duration-200 data-expanded:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none",
+          "overflow-hidden data-expanded:animate-collapsible-down data-closed:animate-collapsible-up data-expanded:duration-standard data-expanded:ease-ash data-closed:duration-quick data-closed:ease-exit motion-reduce:animate-none",
           isGroup()
             ? cn("relative ms-4 ps-1.5 [--sidebar-nav-bar:-0.375rem]", icon() ? "[--sidebar-nav-inset:1.375rem]" : "[--sidebar-nav-inset:0px]")
             : "-ms-2 ps-2",
@@ -373,7 +373,7 @@ export function SidebarNavLink(props: SidebarNavLinkProps) {
         data-active={props.active ? "" : undefined}
         aria-current={props.active ? "page" : undefined}
         class={cn(
-          "group/nav relative flex h-7 min-w-0 items-center gap-2 rounded-md text-ui text-muted-foreground outline-none transition-colors duration-150",
+          "group/nav relative flex h-7 min-w-0 items-center gap-2 rounded-md text-ui text-muted-foreground outline-none transition-colors duration-instant",
           icon() ? "px-2" : insetStart,
           "hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
           currentRow,

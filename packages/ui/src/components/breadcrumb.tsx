@@ -26,7 +26,7 @@ export function Breadcrumb(props: JSX.HTMLAttributes<HTMLElement>) {
 
 // Crumb heights step with Button: sm 24px, default 28px (the toolbar size), lg 32px.
 export const breadcrumbCrumbVariants = cva(
-  "inline-flex min-w-0 items-center gap-1.5 transition-[background-color,color,box-shadow] duration-150 outline-none [&_svg]:shrink-0",
+  "inline-flex min-w-0 items-center gap-1.5 transition-[background-color,color,box-shadow] duration-instant outline-none [&_svg]:shrink-0",
   {
     variants: {
       size: {
@@ -66,7 +66,7 @@ export function BreadcrumbItem(props: JSX.LiHTMLAttributes<HTMLLIElement>) {
     <li
       data-slot="breadcrumb-item"
       class={cn(
-        "inline-flex min-w-0 items-center gap-0.5 transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] starting:-translate-x-1 starting:opacity-0 motion-reduce:transition-none",
+        "inline-flex min-w-0 items-center gap-0.5 transition-[opacity,translate] duration-calm ease-ash starting:-translate-x-1 starting:opacity-0 motion-reduce:transition-none",
         props.class,
       )}
       {...rest}
@@ -170,7 +170,7 @@ export function BreadcrumbEllipsis(props: BreadcrumbEllipsisProps) {
           aria-label={props.label ?? locale.labels.showHiddenBreadcrumbs}
           class={cn(
             box(),
-            "cursor-pointer transition-[background-color,color,box-shadow] duration-150 outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-expanded:bg-secondary data-expanded:text-foreground",
+            "cursor-pointer transition-[background-color,color,box-shadow] duration-instant outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-expanded:bg-secondary data-expanded:text-foreground",
           )}
         >
           <MoreHorizontalIcon />

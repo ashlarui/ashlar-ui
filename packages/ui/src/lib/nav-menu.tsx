@@ -1,8 +1,10 @@
 import { DropdownMenu as KMenu } from "@kobalte/core/dropdown-menu";
 import type { JSX } from "@solidjs/web";
-import { omit } from "solid-js";
+import { omit, onSettled } from "solid-js";
+import { animate } from "motion";
 import { CheckIcon } from "../icons";
 import { cn, type KobalteAttrs } from "./utils";
+import { reducedMotion, SPRING_THUMB } from "./motion";
 
 /*
  * Styled Kobalte dropdown-menu parts shared by the navigation components (breadcrumb overflow,
@@ -16,16 +18,50 @@ export const NavMenuGroup = KMenu.Group;
 export const NavMenuRadioGroup = KMenu.RadioGroup;
 
 export const navMenuContentClass =
-  "z-50 max-h-(--kb-popper-content-available-height) min-w-44 origin-(--kb-menu-content-transform-origin) overflow-y-auto overscroll-contain frame-lg frame-p-1 bg-popover text-popover-foreground shadow-surface outline-none data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-200 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-150 motion-reduce:animate-none";
+  "relative isolate z-50 max-h-(--kb-popper-content-available-height) min-w-44 origin-(--kb-menu-content-transform-origin) overflow-y-auto overscroll-contain frame-lg frame-p-1 bg-popover text-popover-foreground shadow-surface outline-none data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-expanded:ease-ash data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-quick data-closed:ease-exit motion-reduce:zoom-in-100 motion-reduce:zoom-out-100";
 
 export const navMenuItemClass =
-  "relative flex min-h-6.5 w-full cursor-default items-center gap-2 rounded-inner px-2 py-px text-ui text-foreground no-underline outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 data-highlighted:bg-secondary [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-highlighted:[&_svg]:text-foreground";
+  "relative flex min-h-6.5 w-full cursor-default items-center gap-2 rounded-inner px-2 py-px text-ui text-foreground no-underline outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-highlighted:[&_svg]:text-foreground";
 
 export function NavMenuContent(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>>) {
-  const rest = omit(props, "class");
+  const rest = omit(props, "class", "children");
+  let content!: HTMLDivElement;
+  let glide!: HTMLSpanElement;
+
+  // One highlight glides between items with a spring instead of jumping row to row.
+  onSettled(() => {
+    let shown = false;
+    const follow = () => {
+      const item = content.querySelector<HTMLElement>("[data-highlighted]");
+      if (!item) {
+        glide.style.opacity = "0";
+        shown = false;
+        return;
+      }
+      const to = { y: item.offsetTop, height: item.offsetHeight };
+      glide.style.left = `${item.offsetLeft}px`;
+      glide.style.width = `${item.offsetWidth}px`;
+      if (!shown || reducedMotion()) {
+        glide.style.transform = `translateY(${to.y}px)`;
+        glide.style.height = `${to.height}px`;
+        glide.style.opacity = "1";
+      } else {
+        void animate(glide, { y: to.y, height: `${to.height}px` }, SPRING_THUMB);
+      }
+      shown = true;
+    };
+    const mo = new MutationObserver(follow);
+    mo.observe(content, { subtree: true, attributes: true, attributeFilter: ["data-highlighted"] });
+    follow();
+    return () => mo.disconnect();
+  });
+
   return (
     <KMenu.Portal>
-      <KMenu.Content data-slot="menu-content" class={cn(navMenuContentClass, props.class)} {...rest} />
+      <KMenu.Content ref={content} data-slot="menu-content" class={cn(navMenuContentClass, props.class)} {...rest}>
+        <span ref={glide} aria-hidden="true" data-slot="menu-highlight" class="pointer-events-none absolute top-0 -z-10 rounded-inner bg-secondary opacity-0" />
+        {props.children}
+      </KMenu.Content>
     </KMenu.Portal>
   );
 }
@@ -51,7 +87,7 @@ export function NavMenuItem(props: NavMenuItemProps) {
       data-variant={props.variant ?? "default"}
       class={cn(
         navMenuItemClass,
-        "data-[variant=destructive]:text-destructive-text data-[variant=destructive]:data-highlighted:bg-destructive/8 data-[variant=destructive]:[&_svg]:text-destructive-text/80",
+        "data-[variant=destructive]:text-destructive-text data-[variant=destructive]:[&_svg]:text-destructive-text/80",
         props.class,
       )}
       {...rest}
