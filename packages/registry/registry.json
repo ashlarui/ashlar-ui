@@ -854,6 +854,86 @@
    "meta": {
     "category": "Data"
    }
+  },
+  {
+   "name": "chart",
+   "type": "registry:lib",
+   "title": "Chart core",
+   "description": "Shared chart shell: measuring, scales, series registration, hover, keyboard, grid, axes, tooltip and legend.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array",
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/chart-utils.ts",
+     "type": "registry:lib",
+     "target": "components/ui/charts/chart-utils.ts"
+    },
+    {
+     "path": "packages/ui/src/components/charts/chart.tsx",
+     "type": "registry:lib",
+     "target": "components/ui/charts/chart.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/charts/grid.tsx",
+     "type": "registry:lib",
+     "target": "components/ui/charts/grid.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/charts/axis.tsx",
+     "type": "registry:lib",
+     "target": "components/ui/charts/axis.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/charts/tooltip.tsx",
+     "type": "registry:lib",
+     "target": "components/ui/charts/tooltip.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/charts/legend.tsx",
+     "type": "registry:lib",
+     "target": "components/ui/charts/legend.tsx"
+    }
+   ]
+  },
+  {
+   "name": "line-chart",
+   "type": "registry:ui",
+   "title": "Line Chart",
+   "description": "Plots one or more series over time as lines, with a crosshair tooltip.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/line.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/line.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/charts/line-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/line-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
   }
  ]
 }
