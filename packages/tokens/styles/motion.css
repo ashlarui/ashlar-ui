@@ -106,8 +106,25 @@
     animation-name: ash-fade;
   }
   .animate-sheen,
-  .animate-twinkle {
-    animation: none;
+  .animate-twinkle,
+  .glow-orbit {
+    animation: none !important;
+  }
+}
+
+/* GlowBorder's light: an iridescent band, the same in both themes. Read from inline styles, so
+ * it lives on :root rather than in @theme (which only emits variables a class uses). */
+:root {
+  --glow-1: oklch(85.5% 0.125 181.1);
+  --glow-2: oklch(74.5% 0.125 230.5);
+  --glow-3: oklch(63.4% 0.234 347.4);
+  --glow-4: oklch(86.9% 0.196 160.3);
+}
+
+/* GlowBorder: a dash travelling round a path normalised to 100 units. */
+@keyframes ash-glow-orbit {
+  to {
+    stroke-dashoffset: -100;
   }
 }
 

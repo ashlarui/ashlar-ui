@@ -2245,6 +2245,26 @@
    }
   },
   {
+   "name": "glow-border",
+   "type": "registry:ui",
+   "title": "Glow Border",
+   "description": "A band of light orbiting a rounded box while it works.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/glow-border.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Agents"
+   }
+  },
+  {
    "name": "grid-background",
    "type": "registry:ui",
    "title": "Grid Background",
