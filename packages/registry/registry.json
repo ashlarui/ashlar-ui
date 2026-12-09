@@ -2073,6 +2073,79 @@
    "meta": {
     "category": "Forms"
    }
+  },
+  {
+   "name": "expandable-control",
+   "type": "registry:ui",
+   "title": "Expandable Control",
+   "description": "Buttons and chips that grow to reveal a label or an action.",
+   "dependencies": [
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/expandable-control.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "select-morph",
+   "type": "registry:ui",
+   "title": "Select Morph",
+   "description": "A select whose trigger grows into the option list.",
+   "dependencies": [
+    "@kobalte/core",
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "motion",
+    "field",
+    "select"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/select-morph.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "range-slider-inline",
+   "type": "registry:ui",
+   "title": "Range Slider Inline",
+   "description": "A slider with its label and value printed inside the track.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/range-slider-inline.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
   }
  ]
 }
