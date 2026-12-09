@@ -2,6 +2,8 @@ import { Tooltip as KTooltip } from "@kobalte/core/tooltip";
 import type { JSX } from "@solidjs/web";
 import { createContext, omit, useContext } from "solid-js";
 import { Kbd, type KbdProps } from "./kbd";
+import { createOverlayState } from "../lib/presence";
+import { tooltipMotion } from "../lib/motion";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
 export type TooltipProps = {
@@ -33,11 +35,12 @@ export function Tooltip(props: TooltipProps) {
     const align = props.align ?? "center";
     return (align === "center" ? side : `${side}-${align}`) as "top";
   };
+  const state = createOverlayState(props);
   return (
     <KTooltip
-      open={props.open}
-      defaultOpen={props.defaultOpen}
-      onOpenChange={props.onOpenChange}
+      open={state.open()}
+      onOpenChange={state.setOpen}
+      forceMount={state.forceMount()}
       openDelay={props.delay ?? shared ?? 300}
       closeDelay={props.closeDelay ?? 0}
       placement={placement()}
@@ -59,7 +62,7 @@ export function TooltipContent(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivEle
         data-slot="tooltip-content"
         class={cn(
           "z-50 flex origin-(--kb-tooltip-content-transform-origin) items-center gap-1.5 frame-md frame-inset-1 bg-popover px-2 py-1 text-ui-sm text-popover-foreground shadow-surface",
-          "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-150 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-100 motion-reduce:animate-none",
+          tooltipMotion,
           props.class,
         )}
         {...rest}

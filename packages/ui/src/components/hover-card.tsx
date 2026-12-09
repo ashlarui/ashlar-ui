@@ -1,6 +1,8 @@
 import { Popover as KPopover } from "@kobalte/core/popover";
 import type { JSX } from "@solidjs/web";
 import { createContext, createSignal, omit, onCleanup, useContext } from "solid-js";
+import { createExitHold } from "../lib/presence";
+import { popupMotion } from "../lib/motion";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
 /*
@@ -46,6 +48,7 @@ export function HoverCard(props: HoverCardProps) {
     timer = setTimeout(() => setOpen(next), ms);
   };
   onCleanup(cancel);
+  const exiting = createExitHold(isOpen);
   const ctx: HoverCtx = {
     openSoon: () => (isOpen() ? cancel() : later(true, props.openDelay ?? 600)),
     closeSoon: () => (isOpen() ? later(false, props.closeDelay ?? 300) : cancel()),
@@ -58,7 +61,7 @@ export function HoverCard(props: HoverCardProps) {
   };
   return (
     <HoverContext value={ctx}>
-      <KPopover open={isOpen()} onOpenChange={setOpen} placement={placement()} gutter={props.sideOffset ?? 8} overflowPadding={8} modal={false}>
+      <KPopover open={isOpen()} onOpenChange={setOpen} forceMount={exiting()} placement={placement()} gutter={props.sideOffset ?? 8} overflowPadding={8} modal={false}>
         {props.children}
       </KPopover>
     </HoverContext>
@@ -108,7 +111,7 @@ export function HoverCardContent(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivE
         onPointerLeave={(e: PointerEvent) => e.pointerType !== "touch" && ctx.closeSoon()}
         class={cn(
           "z-50 flex w-72 max-w-[calc(100vw-1rem)] origin-(--kb-popover-content-transform-origin) flex-col gap-2.5 rounded-xl bg-popover p-3 text-ui text-popover-foreground shadow-surface outline-none",
-          "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-expanded:ease-ash data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-instant data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]",
+          popupMotion,
           props.class,
         )}
         {...rest}

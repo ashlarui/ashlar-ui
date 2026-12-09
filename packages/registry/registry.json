@@ -52,7 +52,8 @@
      "path": "packages/ui/src/lib/utils.ts",
      "type": "registry:lib"
     }
-   ]
+   ],
+   "registryDependencies": []
   },
   {
    "name": "motion",
@@ -64,6 +65,21 @@
    "files": [
     {
      "path": "packages/ui/src/lib/motion.ts",
+     "type": "registry:lib"
+    }
+   ],
+   "registryDependencies": []
+  },
+  {
+   "name": "presence",
+   "type": "registry:lib",
+   "title": "Presence",
+   "description": "Holds an overlay's content mounted through its exit animation.",
+   "dependencies": [],
+   "registryDependencies": [],
+   "files": [
+    {
+     "path": "packages/ui/src/lib/presence.ts",
      "type": "registry:lib"
     }
    ]
@@ -610,7 +626,9 @@
    "registryDependencies": [
     "theme",
     "utils",
-    "kbd"
+    "kbd",
+    "presence",
+    "motion"
    ],
    "files": [
     {
@@ -633,7 +651,9 @@
    "registryDependencies": [
     "theme",
     "utils",
-    "icons"
+    "icons",
+    "presence",
+    "motion"
    ],
    "files": [
     {
@@ -1266,7 +1286,8 @@
     "theme",
     "utils",
     "chart",
-    "line-chart"
+    "line-chart",
+    "motion"
    ],
    "files": [
     {
@@ -1508,7 +1529,8 @@
     "theme",
     "utils",
     "chart",
-    "line-chart"
+    "line-chart",
+    "motion"
    ],
    "files": [
     {
@@ -2753,7 +2775,8 @@
    ],
    "registryDependencies": [
     "theme",
-    "utils"
+    "utils",
+    "motion"
    ],
    "files": [
     {
@@ -2801,7 +2824,8 @@
    ],
    "registryDependencies": [
     "utils",
-    "icons"
+    "icons",
+    "motion"
    ],
    "files": [
     {
@@ -3132,7 +3156,8 @@
     "utils",
     "icons",
     "button",
-    "locale-provider"
+    "locale-provider",
+    "motion"
    ],
    "files": [
     {
@@ -3179,7 +3204,8 @@
    "registryDependencies": [
     "theme",
     "utils",
-    "locale-provider"
+    "locale-provider",
+    "motion"
    ],
    "files": [
     {
@@ -3203,7 +3229,8 @@
     "theme",
     "utils",
     "icons",
-    "locale-provider"
+    "locale-provider",
+    "motion"
    ],
    "files": [
     {
@@ -3250,7 +3277,9 @@
    ],
    "registryDependencies": [
     "utils",
-    "icons"
+    "icons",
+    "presence",
+    "motion"
    ],
    "files": [
     {
@@ -3272,7 +3301,9 @@
    ],
    "registryDependencies": [
     "utils",
-    "icons"
+    "icons",
+    "presence",
+    "motion"
    ],
    "files": [
     {
@@ -3293,7 +3324,8 @@
     "@kobalte/core"
    ],
    "registryDependencies": [
-    "menu"
+    "menu",
+    "presence"
    ],
    "files": [
     {
@@ -3314,7 +3346,9 @@
     "@kobalte/core"
    ],
    "registryDependencies": [
-    "utils"
+    "utils",
+    "presence",
+    "motion"
    ],
    "files": [
     {
@@ -3357,7 +3391,9 @@
     "@kobalte/core"
    ],
    "registryDependencies": [
-    "button"
+    "button",
+    "presence",
+    "motion"
    ],
    "files": [
     {
@@ -3400,7 +3436,8 @@
     "@kobalte/core"
    ],
    "registryDependencies": [
-    "utils"
+    "utils",
+    "motion"
    ],
    "files": [
     {
@@ -3424,7 +3461,8 @@
    "registryDependencies": [
     "utils",
     "icons",
-    "motion"
+    "motion",
+    "presence"
    ],
    "files": [
     {
@@ -3448,7 +3486,8 @@
    "registryDependencies": [
     "utils",
     "icons",
-    "motion"
+    "motion",
+    "presence"
    ],
    "files": [
     {
@@ -3470,7 +3509,9 @@
    ],
    "registryDependencies": [
     "utils",
-    "icons"
+    "icons",
+    "presence",
+    "motion"
    ],
    "files": [
     {
@@ -3615,7 +3656,9 @@
     "utils",
     "control-size",
     "icons",
-    "field"
+    "field",
+    "presence",
+    "motion"
    ],
    "files": [
     {
@@ -3996,7 +4039,8 @@
     "control-size",
     "icons",
     "field",
-    "select"
+    "select",
+    "presence"
    ],
    "files": [
     {
@@ -4050,7 +4094,9 @@
     "icons",
     "calendar",
     "field",
-    "select"
+    "select",
+    "presence",
+    "motion"
    ],
    "files": [
     {
@@ -4078,7 +4124,8 @@
     "calendar",
     "date-picker",
     "field",
-    "select"
+    "select",
+    "presence"
    ],
    "files": [
     {
@@ -4102,7 +4149,8 @@
     "theme",
     "utils",
     "date-picker",
-    "field"
+    "field",
+    "presence"
    ],
    "files": [
     {
@@ -4249,7 +4297,8 @@
     "combobox",
     "date-picker",
     "field",
-    "select"
+    "select",
+    "presence"
    ],
    "files": [
     {

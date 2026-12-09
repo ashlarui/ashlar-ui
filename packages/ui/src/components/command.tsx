@@ -2,6 +2,8 @@ import { Dialog as KDialog } from "@kobalte/core/dialog";
 import type { JSX } from "@solidjs/web";
 import { Show, createContext, createEffect, createSignal, createUniqueId, omit, onSettled, untrack, useContext, type Accessor } from "solid-js";
 import { SearchIcon } from "../icons";
+import { createOverlayState } from "../lib/presence";
+import { backdropMotion, dialogMotion } from "../lib/motion";
 import { cn } from "../lib/utils";
 
 /*
@@ -326,12 +328,21 @@ export function CommandDialog(props: CommandDialogProps) {
       return () => cancelAnimationFrame(id);
     },
   );
+  const state = createOverlayState({
+    get open() {
+      return props.open === undefined ? undefined : shown();
+    },
+    get defaultOpen() {
+      return props.defaultOpen;
+    },
+    onOpenChange: (open) => props.onOpenChange?.(open),
+  });
   return (
-    <KDialog open={props.open === undefined ? undefined : shown()} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
+    <KDialog open={state.open()} onOpenChange={state.setOpen} forceMount={state.forceMount()}>
       <KDialog.Portal>
         <KDialog.Overlay
           data-slot="command-dialog-backdrop"
-          class="fixed inset-0 z-50 bg-black/30 data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-quick data-closed:animate-out data-closed:fade-out-0 data-closed:duration-quick data-closed:ease-exit"
+          class={cn("fixed inset-0 z-50 bg-black/30", backdropMotion)}
         />
         <KDialog.Content
           data-slot="command-dialog"
@@ -343,7 +354,7 @@ export function CommandDialog(props: CommandDialogProps) {
           }}
           class={cn(
             "fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-xl shadow-xl outline-none",
-            "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-quick data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]",
+            dialogMotion,
             props.class,
           )}
         >

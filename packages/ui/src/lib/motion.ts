@@ -37,3 +37,40 @@ export function reducedMotion(): boolean {
   }
 }
 
+
+/*
+ * Enter and exit recipes for overlays, as Tailwind classes. One per kind of surface, so every
+ * popup in the library opens and closes the same way. Entrances take `standard` time with the
+ * decelerating `ash` curve; exits are a step faster on the accelerating `exit` curve, because
+ * leaving should get out of the way. Scale origins come from each primitive's transform-origin
+ * variable, so a popup grows from its trigger. Under reduced motion only the fade remains.
+ *
+ * Exits only play because overlay roots hold their content with `createOverlayState`.
+ */
+const reducedScale =
+  "data-closed:pointer-events-none motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]";
+
+/** Menus, popovers, select and combobox lists, hover cards, pickers. */
+export const popupMotion = [
+  "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-96 data-expanded:duration-standard data-expanded:ease-ash",
+  "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-96 data-closed:duration-quick data-closed:ease-exit",
+  reducedScale,
+].join(" ");
+
+/** Tooltips: quicker both ways, and smaller movement. */
+export const tooltipMotion = [
+  "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-quick data-expanded:ease-ash",
+  "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-instant data-closed:ease-exit",
+  reducedScale,
+].join(" ");
+
+/** Centred dialogs: rise a little as they scale in, sink back as they leave. */
+export const dialogMotion = [
+  "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-96 data-expanded:slide-in-from-bottom-2 data-expanded:duration-standard data-expanded:ease-ash",
+  "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-96 data-closed:slide-out-to-bottom-1 data-closed:duration-quick data-closed:ease-exit",
+  reducedScale,
+].join(" ");
+
+/** The dimmed page behind a dialog. */
+export const backdropMotion =
+  "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-standard data-expanded:ease-ash data-closed:animate-out data-closed:fade-out-0 data-closed:duration-quick data-closed:ease-exit";

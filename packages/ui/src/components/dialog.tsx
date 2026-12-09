@@ -2,12 +2,15 @@ import { Dialog as KDialog } from "@kobalte/core/dialog";
 import type { JSX } from "@solidjs/web";
 import { Show, omit } from "solid-js";
 import { XIcon } from "../icons";
+import { backdropMotion, dialogMotion } from "../lib/motion";
+import { createOverlayState } from "../lib/presence";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
-function DialogRoot(props: { children: JSX.Element; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; modal?: boolean }) {
+function DialogRoot(props: { children: JSX.Element; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; modal?: boolean; forceMount?: boolean }) {
+  const state = createOverlayState(props);
   // Close parts take their names from their text, not a generic "Dismiss".
   return (
-    <KDialog translations={{ dismiss: "" }} open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange} modal={props.modal}>
+    <KDialog translations={{ dismiss: "" }} open={state.open()} onOpenChange={state.setOpen} forceMount={state.forceMount()} modal={props.modal}>
       {props.children}
     </KDialog>
   );
@@ -34,7 +37,7 @@ export function DialogContent(props: DialogContentProps) {
     <KDialog.Portal>
       <KDialog.Overlay
         data-slot="dialog-backdrop"
-        class="fixed inset-0 z-50 bg-black/40 data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-200 data-closed:animate-out data-closed:fade-out-0 data-closed:duration-150 motion-reduce:animate-none"
+        class={cn("fixed inset-0 z-50 bg-black/40", backdropMotion)}
       />
       <div data-slot="dialog-viewport" class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
         <KDialog.Content
@@ -43,8 +46,7 @@ export function DialogContent(props: DialogContentProps) {
           onPointerDownOutside={(e: Event) => props.closeOnBackdrop === false && e.preventDefault()}
           class={cn(
             "pointer-events-auto relative flex max-h-full w-full max-w-md flex-col gap-3 overflow-y-auto overscroll-contain rounded-3xl bg-popover p-5 text-popover-foreground shadow-xl outline-none",
-            "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:slide-in-from-bottom-2 data-expanded:duration-250 data-expanded:ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-150 motion-reduce:animate-none",
+            dialogMotion,
             props.size === "sm" && "max-w-sm",
             props.size === "lg" && "max-w-[45rem]",
             props.class,

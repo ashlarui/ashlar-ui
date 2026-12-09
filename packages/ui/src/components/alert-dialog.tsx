@@ -2,15 +2,18 @@ import { AlertDialog as KAlertDialog } from "@kobalte/core/alert-dialog";
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { Button, type ButtonProps } from "./button";
+import { createOverlayState } from "../lib/presence";
+import { backdropMotion, dialogMotion } from "../lib/motion";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
 /*
  * A dialog that interrupts for a decision. Unlike Dialog it has no close button and a
  * backdrop click does not dismiss it: the user answers with Cancel or the action.
  */
-function AlertDialogRoot(props: { children: JSX.Element; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) {
+function AlertDialogRoot(props: { children: JSX.Element; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; forceMount?: boolean }) {
+  const state = createOverlayState(props);
   // Cancel and the action take their names from their text, not a generic "Dismiss".
-  return <KAlertDialog translations={{ dismiss: "" }} open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>{props.children}</KAlertDialog>;
+  return <KAlertDialog translations={{ dismiss: "" }} open={state.open()} onOpenChange={state.setOpen} forceMount={state.forceMount()}>{props.children}</KAlertDialog>;
 }
 export const AlertDialog = Object.assign(AlertDialogRoot, KAlertDialog);
 export const AlertDialogTrigger = KAlertDialog.Trigger;
@@ -28,7 +31,7 @@ export function AlertDialogContent(props: AlertDialogContentProps) {
     <KAlertDialog.Portal>
       <KAlertDialog.Overlay
         data-slot="alert-dialog-backdrop"
-        class="fixed inset-0 z-50 bg-black/40 data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-standard data-closed:animate-out data-closed:fade-out-0 data-closed:duration-quick data-closed:ease-exit"
+        class={cn("fixed inset-0 z-50 bg-black/40", backdropMotion)}
       />
       <div data-slot="alert-dialog-viewport" class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
         <KAlertDialog.Content
@@ -47,8 +50,7 @@ export function AlertDialogContent(props: AlertDialogContentProps) {
           onPointerDownOutside={(e: Event) => e.preventDefault()}
           class={cn(
             "group/alert-dialog pointer-events-auto relative flex max-h-full w-full flex-col gap-3 overflow-y-auto overscroll-contain rounded-3xl bg-popover p-5 text-popover-foreground shadow-xl outline-none",
-            "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:slide-in-from-bottom-2 data-expanded:duration-standard data-expanded:ease-ash",
-            "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-quick data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]",
+            dialogMotion,
             size() === "sm" ? "max-w-xs" : "max-w-md",
             props.class,
           )}

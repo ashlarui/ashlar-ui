@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { Show, omit, useContext } from "solid-js";
 import { ControlSizeContext, useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { CheckIcon, ChevronsUpDownIcon, SearchIcon, XIcon } from "../icons";
+import { createOverlayState, type OverlayStateProps } from "../lib/presence";
 import { cn, type KobalteAttrs } from "../lib/utils";
 import { useField, useFieldControl } from "./field";
 import { listboxContentClass, selectItemVariants } from "./select";
@@ -54,6 +55,7 @@ export function Combobox<Option, OptGroup = never>(props: ComboboxProps<Option, 
     "defaultFilter",
     "allowsEmptyCollection",
   );
+  const state = createOverlayState(props as OverlayStateProps);
   const ItemComponent = (p: { item: { rawValue: Option; textValue: string } & object }) =>
     (props.itemComponent as ((p: unknown) => JSX.Element) | undefined)?.(p) ?? <ComboboxItem item={p.item}>{p.item.textValue}</ComboboxItem>;
   return (
@@ -70,6 +72,9 @@ export function Combobox<Option, OptGroup = never>(props: ComboboxProps<Option, 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         itemComponent={ItemComponent as any}
         {...(rest as any)}
+        open={state.open()}
+        onOpenChange={state.setOpen}
+        forceMount={state.forceMount()}
       />
     </ControlSizeContext>
   );

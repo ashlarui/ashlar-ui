@@ -5,6 +5,8 @@ import {
   type ControlSize,
 } from "@ashlar-ui/core/control-size";
 import { CalendarIcon, ChevronsUpDownIcon } from "../icons";
+import { createExitHold } from "../lib/presence";
+import { popupMotion } from "../lib/motion";
 import { cn } from "../lib/utils";
 import { Calendar, isoKey } from "./calendar";
 import { useField, useFieldControl } from "./field";
@@ -13,7 +15,7 @@ import { selectTriggerVariants } from "./select";
 /** The popover surface for pickers that open a panel (DatePicker, DateRangePicker, ColorPicker, TimePicker). */
 export const pickerPopoverClass = cn(
   "z-50 w-auto origin-(--kb-popover-content-transform-origin) frame-lg frame-inset-1 bg-popover p-1 text-popover-foreground shadow-surface outline-none",
-  "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-instant motion-reduce:animate-none",
+  popupMotion,
 );
 
 /** Moves focus to the calendar's tabbable day each time the popover opens. */
@@ -98,6 +100,7 @@ export function DatePicker(props: DatePickerProps) {
   const contentRef = useFocusDayOnOpen(open);
   let trigger: HTMLButtonElement | undefined;
   // The popover is non-modal, so Kobalte doesn't restore focus; a closing panel would drop it on the page.
+  const exiting = createExitHold(open);
   const openChange = (next: boolean) => {
     const inside = !next && !!document.activeElement?.closest('[data-slot$="-content"]');
     setOpen(next);
@@ -107,6 +110,7 @@ export function DatePicker(props: DatePickerProps) {
     <KPopover
       open={open()}
       onOpenChange={openChange}
+      forceMount={exiting()}
       gutter={6}
       placement="bottom-start"
     >

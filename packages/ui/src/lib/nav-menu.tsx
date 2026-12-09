@@ -4,7 +4,7 @@ import { omit, onSettled } from "solid-js";
 import { animate } from "motion";
 import { CheckIcon } from "../icons";
 import { cn, type KobalteAttrs } from "./utils";
-import { reducedMotion, SPRING_THUMB } from "./motion";
+import { SPRING_THUMB, popupMotion, reducedMotion } from "./motion";
 
 /*
  * Styled Kobalte dropdown-menu parts shared by the navigation components (breadcrumb overflow,
@@ -18,7 +18,7 @@ export const NavMenuGroup = KMenu.Group;
 export const NavMenuRadioGroup = KMenu.RadioGroup;
 
 export const navMenuContentClass =
-  "relative isolate z-50 max-h-(--kb-popper-content-available-height) min-w-44 origin-(--kb-menu-content-transform-origin) overflow-y-auto overscroll-contain frame-lg frame-p-1 bg-popover text-popover-foreground shadow-surface outline-none data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-expanded:ease-ash data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-quick data-closed:ease-exit motion-reduce:zoom-in-100 motion-reduce:zoom-out-100";
+  "relative isolate z-50 max-h-(--kb-popper-content-available-height) min-w-44 origin-(--kb-menu-content-transform-origin) overflow-y-auto overscroll-contain frame-lg frame-p-1 bg-popover text-popover-foreground shadow-surface outline-none " + popupMotion;
 
 export const navMenuItemClass =
   "relative flex min-h-6.5 w-full cursor-default items-center gap-2 rounded-inner px-2 py-px text-ui text-foreground no-underline outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-highlighted:[&_svg]:text-foreground";

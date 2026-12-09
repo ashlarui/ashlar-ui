@@ -2,6 +2,8 @@ import { DropdownMenu as KMenu } from "@kobalte/core/dropdown-menu";
 import type { JSX } from "@solidjs/web";
 import { For, Show, createContext, omit, useContext } from "solid-js";
 import { CheckIcon, ChevronRightIcon } from "../icons";
+import { createOverlayState } from "../lib/presence";
+import { popupMotion } from "../lib/motion";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
 type Side = "top" | "bottom" | "left" | "right";
@@ -29,11 +31,12 @@ function placementOf(side: Side = "bottom", align: Align = "start") {
 
 /** A menu of actions or choices behind a trigger. */
 export function Menu(props: MenuProps) {
+  const state = createOverlayState(props);
   return (
     <KMenu
-      open={props.open}
-      defaultOpen={props.defaultOpen}
-      onOpenChange={props.onOpenChange}
+      open={state.open()}
+      onOpenChange={state.setOpen}
+      forceMount={state.forceMount()}
       placement={placementOf(props.side, props.align)}
       gutter={props.sideOffset ?? 6}
       shift={props.alignOffset ?? 0}
@@ -49,7 +52,7 @@ export const MenuTrigger = KMenu.Trigger;
 
 /** Shared by Menu and ContextMenu popups. */
 export const menuPopupClass =
-  "z-50 max-h-(--kb-popper-content-available-height) min-w-44 origin-(--kb-menu-content-transform-origin) overflow-y-auto overscroll-contain frame-lg frame-p-1 bg-popover text-popover-foreground shadow-surface outline-none data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-expanded:ease-ash data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-instant data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]";
+  "z-50 max-h-(--kb-popper-content-available-height) min-w-44 origin-(--kb-menu-content-transform-origin) overflow-y-auto overscroll-contain frame-lg frame-p-1 bg-popover text-popover-foreground shadow-surface outline-none " + popupMotion;
 
 const itemClass =
   "relative flex min-h-6.5 cursor-default items-center gap-2 rounded-inner px-2 py-px text-ui outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-64 data-highlighted:bg-secondary [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-highlighted:[&_svg]:text-foreground";

@@ -4,6 +4,7 @@ import { createContext, omit, useContext } from "solid-js";
 import { animate } from "motion";
 import { XIcon } from "../icons";
 import { DURATION, EASE_OUT, reducedMotion } from "../lib/motion";
+import { createOverlayState } from "../lib/presence";
 import { cn, type KobalteAttrs } from "../lib/utils";
 import { focusFirstIn } from "./popover";
 
@@ -35,6 +36,7 @@ export type MorphPopoverProps = {
 
 export function MorphPopover(props: MorphPopoverProps) {
   let trigger: HTMLElement | undefined;
+  const state = createOverlayState(props);
   const placement = () => {
     const side = props.side ?? "bottom";
     const align = props.align ?? "center";
@@ -43,9 +45,9 @@ export function MorphPopover(props: MorphPopoverProps) {
   return (
     <MorphContext value={{ trigger: () => trigger, setTrigger: (el) => (trigger = el) }}>
       <KPopover
-        open={props.open}
-        defaultOpen={props.defaultOpen}
-        onOpenChange={props.onOpenChange}
+        open={state.open()}
+        onOpenChange={state.setOpen}
+        forceMount={state.forceMount()}
         placement={placement()}
         gutter={props.sideOffset ?? 8}
         overflowPadding={8}

@@ -2,6 +2,7 @@ import { Combobox as KCombobox } from "@kobalte/core/combobox";
 import { Show, createMemo, createSignal, untrack } from "solid-js";
 import { useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { ClockIcon, ChevronsUpDownIcon } from "../icons";
+import { createOverlayState } from "../lib/presence";
 import { cn } from "../lib/utils";
 import { ComboboxItem, comboboxWellClass, wellButtonClass } from "./combobox";
 import { useStableLocale } from "./date-picker";
@@ -129,9 +130,13 @@ export function TimePicker(props: TimePickerProps) {
     return label(option).toLowerCase().replace(/\s+/g, "").includes(q);
   };
   const s = () => size();
+  const state = createOverlayState({});
 
   return (
     <KCombobox<string>
+      open={state.open()}
+      onOpenChange={state.setOpen}
+      forceMount={state.forceMount()}
       data-slot="time-picker"
       options={options()}
       optionValue={(o: string) => o}

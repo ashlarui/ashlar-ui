@@ -2,6 +2,8 @@ import { Popover as KPopover } from "@kobalte/core/popover";
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { XIcon } from "../icons";
+import { createOverlayState } from "../lib/presence";
+import { popupMotion } from "../lib/motion";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
 type Side = "top" | "bottom" | "left" | "right";
@@ -31,11 +33,12 @@ export function Popover(props: PopoverProps) {
     const align = props.align ?? "center";
     return (align === "center" ? side : `${side}-${align}`) as "bottom";
   };
+  const state = createOverlayState(props);
   return (
     <KPopover
-      open={props.open}
-      defaultOpen={props.defaultOpen}
-      onOpenChange={props.onOpenChange}
+      open={state.open()}
+      onOpenChange={state.setOpen}
+      forceMount={state.forceMount()}
       placement={placement()}
       gutter={props.sideOffset ?? 8}
       shift={props.alignOffset ?? 0}
@@ -88,8 +91,7 @@ export function PopoverContent(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivEle
         data-slot="popover-content"
         class={cn(
           "relative z-50 flex w-64 max-w-[calc(100vw-1rem)] origin-(--kb-popover-content-transform-origin) flex-col gap-2.5 frame-lg frame-inset-2 bg-popover p-3 text-ui text-popover-foreground shadow-surface outline-none",
-          "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-expanded:ease-ash",
-          "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-quick data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]",
+          popupMotion,
           props.class,
         )}
         {...rest}

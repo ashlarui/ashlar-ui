@@ -1,6 +1,7 @@
 import { ContextMenu as KContextMenu } from "@kobalte/core/context-menu";
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
+import { createOverlayState } from "../lib/presence";
 import { cn, type KobalteAttrs } from "../lib/utils";
 import { menuPopupClass } from "./menu";
 
@@ -21,8 +22,10 @@ export {
 
 /** A menu that opens at the pointer on right-click, on a long press, or with Shift+F10. */
 export function ContextMenu(props: { children: JSX.Element; onOpenChange?: (open: boolean) => void; modal?: boolean }) {
+  // A context menu opens itself from the pointer, so its state is only reported, never set.
+  const state = createOverlayState({ onOpenChange: props.onOpenChange });
   return (
-    <KContextMenu onOpenChange={props.onOpenChange} modal={props.modal} overflowPadding={8}>
+    <KContextMenu onOpenChange={state.setOpen} forceMount={state.forceMount()} modal={props.modal} overflowPadding={8}>
       {props.children}
     </KContextMenu>
   );

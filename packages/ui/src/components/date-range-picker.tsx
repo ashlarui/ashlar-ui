@@ -5,6 +5,7 @@ import {
   type ControlSize,
 } from "@ashlar-ui/core/control-size";
 import { CalendarIcon, ChevronsUpDownIcon } from "../icons";
+import { createExitHold } from "../lib/presence";
 import { cn } from "../lib/utils";
 import {
   Calendar,
@@ -132,6 +133,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
 
   let trigger: HTMLButtonElement | undefined;
   // The popover is non-modal, so Kobalte doesn't restore focus; a closing panel would drop it on the page.
+  const exiting = createExitHold(open);
   const openChange = (next: boolean) => {
     const inside = !next && !!document.activeElement?.closest('[data-slot$="-content"]');
     setOpen(next);
@@ -141,6 +143,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
     <KPopover
       open={open()}
       onOpenChange={openChange}
+      forceMount={exiting()}
       gutter={6}
       placement="bottom-start"
     >

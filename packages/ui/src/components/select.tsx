@@ -4,6 +4,8 @@ import { createContext, omit, useContext } from "solid-js";
 import { cva } from "class-variance-authority";
 import { ControlSizeContext, useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { CheckIcon, ChevronsUpDownIcon } from "../icons";
+import { createOverlayState, type OverlayStateProps } from "../lib/presence";
+import { popupMotion } from "../lib/motion";
 import { cn, type KobalteAttrs } from "../lib/utils";
 import { useField, useFieldControl } from "./field";
 
@@ -52,7 +54,7 @@ export const selectItemVariants = cva(
 export const listboxContentClass = (size: ControlSize) =>
   cn(
     "relative z-50 max-h-(--kb-popper-content-available-height) min-w-(--kb-popper-anchor-width) overflow-hidden frame-inset-1 bg-popover text-popover-foreground shadow-surface outline-none",
-    "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-instant motion-reduce:animate-none",
+    popupMotion,
     size === "xs" ? "frame-control-sm" : size === "sm" ? "frame-control-md" : "frame-lg",
   );
 
@@ -104,6 +106,7 @@ export function Select<Option, OptGroup = never>(props: SelectProps<Option, NoIn
   const field = useField();
   const text = (o: unknown) => optionText(o, props.optionTextValue as OptionKey<unknown>);
   const rest = omit(props as SelectProps<Option, OptGroup> & { itemComponent?: unknown }, "size", "invalid", "itemComponent", "gutter", "sameWidth", "aria-label");
+  const state = createOverlayState(props as OverlayStateProps);
   const ItemComponent = (p: { item: { rawValue: Option; textValue: string } & object }) =>
     (props.itemComponent as ((p: unknown) => JSX.Element) | undefined)?.(p) ?? <SelectItem item={p.item}>{p.item.textValue}</SelectItem>;
   return (
@@ -119,6 +122,9 @@ export function Select<Option, OptGroup = never>(props: SelectProps<Option, NoIn
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           itemComponent={ItemComponent as any}
           {...(rest as any)}
+          open={state.open()}
+          onOpenChange={state.setOpen}
+          forceMount={state.forceMount()}
         />
         </SelectLabelContext>
       </SelectTextContext>

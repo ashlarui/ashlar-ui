@@ -4,6 +4,7 @@ import { Show, createContext, createSignal, omit, onSettled, useContext, type Ac
 import { animate } from "motion";
 import { ChevronLeftIcon, XIcon } from "../icons";
 import { reducedMotion } from "../lib/motion";
+import { createOverlayState } from "../lib/presence";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
 /*
@@ -82,18 +83,19 @@ export function MorphingModal(props: MorphingModalProps) {
     props.onViewChange?.(first());
   };
 
+  const state = createOverlayState(props);
   return (
     <MorphingModalContext
       value={{ view, direction, canGoBack: () => stack().length > 1, push, back, reset, navigated: () => navigated }}
     >
       <KDialog
-        open={props.open}
-        defaultOpen={props.defaultOpen}
+        open={state.open()}
+        forceMount={state.forceMount()}
         translations={{ dismiss: "" }}
         onOpenChange={(open) => {
           // Start from the first view next time.
           if (open) reset();
-          props.onOpenChange?.(open);
+          state.setOpen(open);
         }}
       >
         {props.children}

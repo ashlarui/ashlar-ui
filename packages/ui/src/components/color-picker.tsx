@@ -4,6 +4,7 @@ import { parseColor, tryParseColor, type Color } from "@kobalte/core/colors";
 import { Popover as KPopover } from "@kobalte/core/popover";
 import type { JSX } from "@solidjs/web";
 import { For, Show, createEffect, createSignal, untrack } from "solid-js";
+import { createOverlayState } from "../lib/presence";
 import { cn } from "../lib/utils";
 import { pickerPopoverClass } from "./date-picker";
 import { useField, useFieldControl } from "./field";
@@ -234,8 +235,9 @@ export function ColorPicker(props: ColorPickerProps) {
       <span class="absolute inset-0" style={{ background: state.color().toString("css") }} />
     </span>
   );
+  const overlay = createOverlayState({ defaultOpen: props.defaultOpen });
   return (
-    <KPopover defaultOpen={props.defaultOpen} gutter={8} placement="bottom-start">
+    <KPopover open={overlay.open()} onOpenChange={overlay.setOpen} forceMount={overlay.forceMount()} gutter={8} placement="bottom-start">
       <KPopover.Trigger
         data-slot="color-picker-trigger"
         id={control.id}
