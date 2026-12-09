@@ -96,14 +96,22 @@ export function DatePicker(props: DatePickerProps) {
   };
   const invalid = () => props.invalid || field?.invalid();
   const contentRef = useFocusDayOnOpen(open);
+  let trigger: HTMLButtonElement | undefined;
+  // The popover is non-modal, so Kobalte doesn't restore focus; a closing panel would drop it on the page.
+  const openChange = (next: boolean) => {
+    const inside = !next && !!document.activeElement?.closest('[data-slot$="-content"]');
+    setOpen(next);
+    if (inside) requestAnimationFrame(() => trigger?.focus({ preventScroll: true }));
+  };
   return (
     <KPopover
       open={open()}
-      onOpenChange={setOpen}
+      onOpenChange={openChange}
       gutter={6}
       placement="bottom-start"
     >
       <KPopover.Trigger
+        ref={trigger}
         data-slot="date-picker-trigger"
         data-size={size()}
         data-invalid={invalid() ? "" : undefined}
@@ -152,7 +160,7 @@ export function DatePicker(props: DatePickerProps) {
               onChange={(d) => {
                 setInner(d);
                 props.onChange?.(d);
-                if (d && !props.keepOpen) setOpen(false);
+                if (d && !props.keepOpen) openChange(false);
               }}
               min={props.min}
               max={props.max}

@@ -99,7 +99,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
   const set = (r: DateRange) => {
     setInner(r);
     props.onChange?.(r);
-    if (r.from && r.to && props.closeOnComplete) setOpen(false);
+    if (r.from && r.to && props.closeOnComplete) openChange(false);
   };
   const text = () =>
     formatRange(
@@ -130,14 +130,22 @@ export function DateRangePicker(props: DateRangePickerProps) {
   const invalid = () => props.invalid || field?.invalid();
   const contentRef = useFocusDayOnOpen(open);
 
+  let trigger: HTMLButtonElement | undefined;
+  // The popover is non-modal, so Kobalte doesn't restore focus; a closing panel would drop it on the page.
+  const openChange = (next: boolean) => {
+    const inside = !next && !!document.activeElement?.closest('[data-slot$="-content"]');
+    setOpen(next);
+    if (inside) requestAnimationFrame(() => trigger?.focus({ preventScroll: true }));
+  };
   return (
     <KPopover
       open={open()}
-      onOpenChange={setOpen}
+      onOpenChange={openChange}
       gutter={6}
       placement="bottom-start"
     >
       <KPopover.Trigger
+        ref={trigger}
         data-slot="date-range-picker-trigger"
         data-size={size()}
         data-invalid={invalid() ? "" : undefined}
