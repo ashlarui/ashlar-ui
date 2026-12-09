@@ -12,6 +12,7 @@ import { AshlarMark } from "@/components/site/logo";
 import { ArrowRightIcon } from "@ashlar-ui/ui/icons";
 import { getGroups, getItems } from "@/lib/docs";
 import { CHANGELOG_HREF, COMPONENTS_HREF, REPO_URL } from "@/lib/pages";
+import { SITE } from "@/lib/site";
 import { fmt, getLocale, localize, ui } from "@/lib/i18n";
 
 const locale = getLocale(Astro.url);
@@ -46,7 +47,26 @@ const btn =
   "inline-flex h-9 items-center gap-1.5 rounded-control px-3.5 text-ui-lg font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring";
 ---
 
-<Base>
+<Base
+  jsonLd={[
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "AshlarUI",
+      url: `${SITE}/`,
+      description: "Dense, calm, accessible components for SolidJS 2.",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      name: "AshlarUI",
+      description: "Dense, calm, accessible UI components for SolidJS 2, themed by tokens and installed with the shadcn CLI.",
+      codeRepository: REPO_URL,
+      programmingLanguage: ["TypeScript", "TSX"],
+      license: "https://opensource.org/licenses/MIT",
+    },
+  ]}
+>
   <Header />
   <main class="relative overflow-x-clip">
     {/* Hero */}
@@ -199,6 +219,7 @@ const btn =
       <nav aria-label={t.footer} class="ms-auto flex gap-4">
         <a class="hover:text-foreground" href={withBase("/docs/")}>{t.docs}</a>
         <a class="hover:text-foreground" href={withBase(COMPONENTS_HREF)}>{t.components}</a>
+        <a class="hover:text-foreground" href={localize("/blog/", locale)}>{t.blog}</a>
         <a class="hover:text-foreground" href={withBase(CHANGELOG_HREF)}>{t.changelog}</a>
         <a class="hover:text-foreground" href={REPO_URL}>GitHub</a>
       </nav>

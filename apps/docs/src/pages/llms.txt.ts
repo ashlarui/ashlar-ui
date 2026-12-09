@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getGroups } from "@/lib/docs";
 import { guides } from "@/lib/guides";
+import { posts } from "@/lib/blog";
 import { SITE } from "@/lib/site";
 
 /** llms.txt: what AshlarUI is, and a Markdown link for every docs page. */
@@ -20,6 +21,10 @@ export const GET: APIRoute = () => {
       ...g.items.map((i) => `- [${i.title}](${SITE}/docs/${i.name}.md): ${i.description ?? ""}`),
       "",
     ]),
+    "## Blog",
+    "",
+    ...posts.map((p) => `- [${p.frontmatter.title}](${SITE}${p.href}): ${p.frontmatter.description}`),
+    "",
   ];
   return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
 };

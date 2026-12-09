@@ -18,10 +18,12 @@ const t = ui(locale);
 const path = unlocalize(Astro.url.pathname);
 void stripBase;
 const name = path.match(/^\/docs\/([^/]+)\/$/)?.[1];
-const section = path === COMPONENTS_HREF || (name && getItem(name)) ? "components" : path.startsWith("/docs/") ? "docs" : "home";
+const section =
+  path === COMPONENTS_HREF || (name && getItem(name)) ? "components" : path.startsWith("/docs/") ? "docs" : path.startsWith("/blog/") ? "blog" : "home";
 const links = [
   { id: "docs", href: "/docs/", title: t.docs },
   { id: "components", href: COMPONENTS_HREF, title: t.components },
+  { id: "blog", href: "/blog/", title: t.blog },
 ];
 const groups = navGroups(locale).map((g) => ({ ...g, links: g.links.map((l) => ({ ...l, href: localize(l.href, locale) })) }));
 const entries = searchIndex().map((e) => ({

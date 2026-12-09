@@ -4,12 +4,26 @@ import "@/src/styles/globals.css";
 import { themeScript } from "@/lib/theme";
 import { alternates, getLocale, htmlLang } from "@/lib/i18n";
 
-type Props = { title?: string; description?: string };
-const { title, description = "Dense, calm, accessible components for SolidJS 2." } = Astro.props;
-const fullTitle = title ? `${title} · AshlarUI` : "AshlarUI";
+type Props = {
+  title?: string;
+  description?: string;
+  /** "article" for blog posts; everything else is a website page. */
+  type?: "website" | "article";
+  /** ISO dates for articles. */
+  published?: string;
+  modified?: string;
+  tags?: string[];
+  /** Structured data, one JSON-LD script per object. */
+  jsonLd?: Record<string, unknown>[];
+};
+const { title, description = "Dense, calm, accessible components for SolidJS 2.", type = "website", published, modified, tags = [], jsonLd = [] } = Astro.props;
+const fullTitle = !title ? "AshlarUI" : title.includes("AshlarUI") ? title : `${title} · AshlarUI`;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
 const locale = getLocale(Astro.url);
 const langs = alternates(Astro.url);
+const origin = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, origin).href;
+const abs = (href: string) => new URL(href, origin).href;
 ---
 
 <!doctype html>
@@ -19,11 +33,25 @@ const langs = alternates(Astro.url);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" href={`${base}/icon.svg`} type="image/svg+xml" />
-    {langs.map((l) => <link rel="alternate" hreflang={l.lang} href={new URL(l.href, Astro.site ?? Astro.url).href} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(langs[0]!.href, Astro.site ?? Astro.url).href} />
+    <link rel="alternate" type="application/rss+xml" title="AshlarUI Blog" href={abs(`${base}/blog/rss.xml`)} />
+    <link rel="sitemap" href={abs(`${base}/sitemap.xml`)} />
+    {langs.map((l) => <link rel="alternate" hreflang={l.lang} href={abs(l.href)} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(langs[0]!.href)} />
+    <meta property="og:site_name" content="AshlarUI" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:locale" content={htmlLang(locale).replace("-", "_")} />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
+    {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
     <script is:inline set:html={themeScript} />
   </head>
   <body class="bg-background font-sans text-foreground antialiased">

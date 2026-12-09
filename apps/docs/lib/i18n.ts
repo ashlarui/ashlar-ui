@@ -38,6 +38,8 @@ export function localize(path: string, locale: Locale): string {
   if (!path.startsWith("/") || path.startsWith("//")) return path;
   // Raw files (markdown copies, registry JSON, llms.txt) are the same in every language.
   if (/\.(md|json|txt|xml)$/.test(path.split(/[?#]/)[0]!)) return withBase(path);
+  // The blog is English only.
+  if (ENGLISH_ONLY.test(path)) return withBase(path);
   return withBase(`${localeOf(locale).prefix}${path}`);
 }
 
@@ -46,8 +48,12 @@ export function htmlLang(locale: Locale): string {
 }
 
 /** The same page in every language, for the switcher and hreflang links. */
+/** Paths that exist in English only. */
+export const ENGLISH_ONLY = /^\/blog\//;
+
 export function alternates(url: URL) {
   const path = unlocalize(url.pathname);
+  if (ENGLISH_ONLY.test(path)) return LOCALES.filter((l) => l.code === "en").map((l) => ({ code: l.code, lang: l.lang, label: l.label, href: localize(path, l.code) }));
   return LOCALES.map((l) => ({ code: l.code, lang: l.lang, label: l.label, href: localize(path, l.code) }));
 }
 
@@ -55,6 +61,7 @@ const en = {
   // Header and navigation
   docs: "Docs",
   components: "Components",
+  blog: "Blog",
   searchDocs: "Search docs",
   searchPlaceholder: "Search docs and components…",
   searchSections: "Sections",
@@ -181,6 +188,7 @@ export type Dict = typeof en;
 const zhHant: Dict = {
   docs: "文件",
   components: "元件",
+  blog: "部落格",
   searchDocs: "搜尋文件",
   searchPlaceholder: "搜尋文件與元件…",
   searchSections: "章節",
@@ -301,6 +309,7 @@ const zhHant: Dict = {
 const ja: Dict = {
   docs: "ドキュメント",
   components: "コンポーネント",
+  blog: "ブログ",
   searchDocs: "ドキュメントを検索",
   searchPlaceholder: "ドキュメントとコンポーネントを検索…",
   searchSections: "セクション",
