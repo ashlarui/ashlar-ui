@@ -1,0 +1,12 @@
+---
+import Docs from "@/src/layouts/Docs.astro";
+import PageHeader from "@/components/astro/PageHeader.astro";
+import { Compare } from "@/components/trial/compare";
+---
+
+<Docs title="UI SDK trial">
+  <div class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
+    <PageHeader title="UI SDK trial" lede="The same three components on Kobalte and on UI SDK, side by side." />
+    <Compare client:load />
+  </div>
+</Docs>
