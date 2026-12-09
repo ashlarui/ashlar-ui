@@ -19,7 +19,6 @@
     "@solidjs/web": "^2.0.5",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^7.4.0",
-    "shaders": "^5.0.1",
     "shiki": "^3.0.0",
     "solid-js": "^2.0.5",
     "tailwindcss": "^4.1.0"
