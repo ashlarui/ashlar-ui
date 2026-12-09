@@ -28,7 +28,8 @@ export default {
   api: [
     {
       name: "Label",
-      description: "A `font-medium` text label laid out as a row with an 8px gap. It adds no props of its own.",
+      description:
+        "A `font-medium` text label laid out as a row with an 8px gap. It adds no props of its own.",
       extends: "label",
       props: [],
     },

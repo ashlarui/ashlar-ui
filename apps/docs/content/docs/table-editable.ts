@@ -12,10 +12,10 @@ export default {
     "Formulas, merged cells or thousands of columns: use a dedicated spreadsheet",
   ],
   accessibility: [
-    "The body has `role=\"grid\"`; cells use a roving `tabindex`, so the grid is one tab stop and arrow keys move between cells",
-    "Enter, F2 or typing starts an edit in a labelled input (\"Task, row 3\"); Enter and Tab commit and move, Esc cancels",
-    "Row and column handles are named menu buttons (\"Row 2 options\", \"Owner column options\") that open on Enter or Space",
-    "The + pills are buttons with names like \"Insert row below row 2\" and show on keyboard focus as well as hover",
+    'The body has `role="grid"`; cells use a roving `tabindex`, so the grid is one tab stop and arrow keys move between cells',
+    'Enter, F2 or typing starts an edit in a labelled input ("Task, row 3"); Enter and Tab commit and move, Esc cancels',
+    'Row and column handles are named menu buttons ("Row 2 options", "Owner column options") that open on Enter or Space',
+    'The + pills are buttons with names like "Insert row below row 2" and show on keyboard focus as well as hover',
   ],
   usage: {
     imports: `import { EditableTable } from "@/components/ui/table-editable"`,
@@ -34,12 +34,14 @@ export default {
     {
       id: "cell-edit",
       title: "Cell Edit Callback",
-      description: "Use when you save each edit as it commits instead of holding every row in state.",
+      description:
+        "Use when you save each edit as it commits instead of holding every row in state.",
     },
     {
       id: "create-row",
       title: "Custom New Rows",
-      description: "Use when new rows or columns need ids or defaults from your own data.",
+      description:
+        "Use when new rows or columns need ids or defaults from your own data.",
     },
   ],
   notes: [
@@ -55,7 +57,8 @@ export default {
   api: [
     {
       name: "EditableTable",
-      description: "Editable grid on the virtualized Table core. It also passes `aria-label`, `height`, `headerHeight`, `overscan`, `selectable` and the selection props, `resizable`, `minColumnWidth`, `onColumnResize`, `animateLayout`, `emptyState`, `variant`, `labels` and `class` through to Table.",
+      description:
+        "Editable grid on the virtualized Table core. It also passes `aria-label`, `height`, `headerHeight`, `overscan`, `selectable` and the selection props, `resizable`, `minColumnWidth`, `onColumnResize`, `animateLayout`, `emptyState`, `variant`, `labels` and `class` through to Table.",
       extends: "Table",
       extendsHref: "/docs/table",
       props: [
@@ -89,7 +92,8 @@ export default {
         {
           name: "onColumnsChange",
           type: "(columns: EditableColumn[]) => void",
-          description: "Called after a column is added, renamed, moved or deleted.",
+          description:
+            "Called after a column is added, renamed, moved or deleted.",
         },
         {
           name: "onCellEdit",
@@ -99,7 +103,8 @@ export default {
         {
           name: "createRow",
           type: "(columns: readonly EditableColumn[]) => EditableRow",
-          description: "Build the row the + pills, menus and new-row band insert; defaults to an id and empty cells.",
+          description:
+            "Build the row the + pills, menus and new-row band insert; defaults to an id and empty cells.",
         },
         {
           name: "createColumn",
@@ -116,7 +121,8 @@ export default {
           name: "readOnly",
           type: "boolean",
           default: "false",
-          description: "Turn off editing, the row and column menus, the insert pills and the new-row band. Keyboard navigation stays.",
+          description:
+            "Turn off editing, the row and column menus, the insert pills and the new-row band. Keyboard navigation stays.",
         },
         {
           name: "reorderable",
@@ -133,7 +139,8 @@ export default {
         {
           name: "editableLabels",
           type: "Partial<EditableTableLabels>",
-          description: "Words for the row and column menus, insert pills, cell inputs and the new-row band; English by default.",
+          description:
+            "Words for the row and column menus, insert pills, cell inputs and the new-row band; English by default.",
         },
         {
           name: "ref",
@@ -193,7 +200,8 @@ export default {
     },
     {
       name: "EditableRow",
-      description: "`{ id: string; [key: string]: string | number | null | undefined }`.",
+      description:
+        "`{ id: string; [key: string]: string | number | null | undefined }`.",
       props: [],
     },
   ],

@@ -14,7 +14,7 @@ export default {
   accessibility: [
     "The search field is labelled from its placeholder, Escape clears it, and the result count is announced in a polite live region after typing stops",
     "Filter and View menus are Kobalte menus: arrow keys move, Space toggles an option without closing the menu, Escape closes it and returns focus",
-    "Filter buttons name their state (\"Status: 2 selected\"); the pager is a `nav` with named buttons and `aria-current=\"page\"` on the current page",
+    'Filter buttons name their state ("Status: 2 selected"); the pager is a `nav` with named buttons and `aria-current="page"` on the current page',
     "Everything Table provides still applies: sortable headers with `aria-sort`, named row checkboxes and neutral selected rows",
   ],
   usage: {
@@ -34,7 +34,8 @@ export default {
     {
       id: "pinned",
       title: "Pinned Columns",
-      description: "Pass `pinStart` to keep selection checkboxes and leading data fixed during horizontal scrolling.",
+      description:
+        "Pass `pinStart` to keep selection checkboxes and leading data fixed during horizontal scrolling.",
     },
     {
       id: "loading",
@@ -89,7 +90,8 @@ export default {
         {
           name: "searchText",
           type: "((row: T) => string) | false",
-          description: "Text the search matches. Default reads every string or number field. Pass `false` to hide search.",
+          description:
+            "Text the search matches. Default reads every string or number field. Pass `false` to hide search.",
         },
         {
           name: "searchPlaceholder",
@@ -100,7 +102,8 @@ export default {
         {
           name: "filters",
           type: "DataTableFilter<T>[]",
-          description: "Faceted multi-select filters, each `{ key, label, options, accessor? }`.",
+          description:
+            "Faceted multi-select filters, each `{ key, label, options, accessor? }`.",
         },
         {
           name: "defaultSort",
@@ -134,7 +137,8 @@ export default {
           name: "swipeSelect",
           type: "boolean",
           default: "true",
-          description: "Drag across checkboxes with Shift held to select a range.",
+          description:
+            "Drag across checkboxes with Shift held to select a range.",
         },
         {
           name: "selectedRowIds / onSelectionChange",
@@ -145,7 +149,8 @@ export default {
           name: "pinStart",
           type: "boolean | readonly string[]",
           default: "false",
-          description: "Pin the first data column (with `true`) or named column keys to the start edge.",
+          description:
+            "Pin the first data column (with `true`) or named column keys to the start edge.",
         },
         {
           name: "loading",
@@ -190,13 +195,14 @@ export default {
           name: "rowHeight",
           type: "number",
           default: "48",
-          description: "Row height in px (defaults to 36 when `size=\"sm\"`).",
+          description: 'Row height in px (defaults to 36 when `size="sm"`).',
         },
         {
           name: "variant",
           type: `"plain" | "surface"`,
           default: `"plain"`,
-          description: "`plain` keeps headers on the card surface; `surface` adds a subtle muted header band.",
+          description:
+            "`plain` keeps headers on the card surface; `surface` adds a subtle muted header band.",
         },
         {
           name: "onRowClick",
@@ -211,7 +217,8 @@ export default {
         {
           name: "labels",
           type: "Partial<DataTableLabels>",
-          description: "Words for the toolbar, empty states and pagination; English by default.",
+          description:
+            "Words for the toolbar, empty states and pagination; English by default.",
         },
         {
           name: "class",

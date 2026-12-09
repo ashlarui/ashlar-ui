@@ -55,12 +55,14 @@ export default {
     {
       id: "compact",
       title: "Compact with Footer",
-      description: "Use `size=\"sm\"` with `SimpleTableFooter` and `SimpleTableCaption` for dense summaries.",
+      description:
+        'Use `size="sm"` with `SimpleTableFooter` and `SimpleTableCaption` for dense summaries.',
     },
     {
       id: "pinned",
       title: "Sticky Header and Pinned Column",
-      description: "Keep the header and leading column visible while scrolling wide data.",
+      description:
+        "Keep the header and leading column visible while scrolling wide data.",
     },
     {
       id: "numbers",
@@ -69,17 +71,20 @@ export default {
     {
       id: "comparison",
       title: "Comparisons",
-      description: "Short values across many columns fit a reading column without scrolling.",
+      description:
+        "Short values across many columns fit a reading column without scrolling.",
     },
     {
       id: "markdown",
       title: "Markdown Tables",
-      description: "Map the table elements in your MDX components so GFM tables render as SimpleTable.",
+      description:
+        "Map the table elements in your MDX components so GFM tables render as SimpleTable.",
     },
     {
       id: "plain",
       title: "Unframed Default",
-      description: "Use `variant=\"default\"` for horizontal row lines without an outer card frame.",
+      description:
+        'Use `variant="default"` for horizontal row lines without an outer card frame.',
     },
   ],
   notes: [
@@ -101,7 +106,8 @@ export default {
           name: "variant",
           type: `"surface" | "default" | "grid"`,
           default: `"surface"`,
-          description: "`surface` frames the table with horizontal row lines and a subtle header band; `default` keeps unframed row lines; `grid` adds column dividers.",
+          description:
+            "`surface` frames the table with horizontal row lines and a subtle header band; `default` keeps unframed row lines; `grid` adds column dividers.",
         },
         {
           name: "size",
@@ -113,13 +119,15 @@ export default {
           name: "wrap",
           type: "boolean",
           default: "true",
-          description: "Allow cell text to wrap onto multiple lines. Pass `false` for single-line scrolling.",
+          description:
+            "Allow cell text to wrap onto multiple lines. Pass `false` for single-line scrolling.",
         },
         {
           name: "stickyHeader",
           type: "boolean",
           default: "false",
-          description: "Stick the header row when the container scrolls vertically.",
+          description:
+            "Stick the header row when the container scrolls vertically.",
         },
         {
           name: "scrollFade",
@@ -136,7 +144,8 @@ export default {
         {
           name: "containerClass",
           type: "string",
-          description: "Class for the outer table frame (pass height caps like `max-h-64` here).",
+          description:
+            "Class for the outer table frame (pass height caps like `max-h-64` here).",
         },
         {
           name: "containerRef",
@@ -159,19 +168,23 @@ export default {
         },
         {
           name: "data-scrolled-start",
-          description: "Present on the scroll container when scrolled away from the start edge.",
+          description:
+            "Present on the scroll container when scrolled away from the start edge.",
         },
         {
           name: "data-scrolled-end",
-          description: "Present on the scroll container while more content remains at the end edge.",
+          description:
+            "Present on the scroll container while more content remains at the end edge.",
         },
         {
           name: "data-scrolled-top",
-          description: "Present on the scroll container when scrolled vertically.",
+          description:
+            "Present on the scroll container when scrolled vertically.",
         },
         {
           name: "data-overflowing",
-          description: "Present on the scroll container when scrolling is active.",
+          description:
+            "Present on the scroll container when scrolling is active.",
         },
       ],
     },
@@ -202,7 +215,8 @@ export default {
         {
           name: "align",
           type: `"start" | "end" | "center" | "left" | "right" | "justify" | "char"`,
-          description: "Logical alignment (`left` maps to start, `right` to end).",
+          description:
+            "Logical alignment (`left` maps to start, `right` to end).",
         },
         {
           name: "pinned",
@@ -212,7 +226,8 @@ export default {
         {
           name: "pinnedEdge",
           type: "boolean",
-          description: "Show a soft edge shadow when content scrolls underneath.",
+          description:
+            "Show a soft edge shadow when content scrolls underneath.",
         },
       ],
     },
@@ -224,7 +239,8 @@ export default {
           name: "variant",
           type: `"default" | "code" | "code-muted" | "type" | "numeric"`,
           default: `"default"`,
-          description: "Formatting preset (`code`, `code-muted`, `type`, or `numeric`).",
+          description:
+            "Formatting preset (`code`, `code-muted`, `type`, or `numeric`).",
         },
         {
           name: "align",
@@ -239,7 +255,8 @@ export default {
         {
           name: "pinnedEdge",
           type: "boolean",
-          description: "Show a soft edge shadow when content scrolls underneath.",
+          description:
+            "Show a soft edge shadow when content scrolls underneath.",
         },
       ],
     },

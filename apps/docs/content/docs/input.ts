@@ -41,7 +41,8 @@ export default {
   api: [
     {
       name: "Input",
-      description: "Text field that takes any native `type`. It adds no props of its own.",
+      description:
+        "Text field that takes any native `type`. It adds no props of its own.",
       extends: "Input",
       extendsHref: "https://kobalte.dev/docs/core/components/input",
       props: [
@@ -49,7 +50,8 @@ export default {
           name: "size",
           type: `"xs" | "sm" | "default" | "lg"`,
           default: `"default"`,
-          description: "Height 24 / 28 / 32 / 36px, the Button heights. Inside a sized `Field` it takes the field's size.",
+          description:
+            "Height 24 / 28 / 32 / 36px, the Button heights. Inside a sized `Field` it takes the field's size.",
         },
         {
           name: "htmlSize",

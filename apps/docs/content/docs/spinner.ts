@@ -17,7 +17,8 @@ export default {
     {
       id: "in-button",
       title: "In a Button",
-      description: "Disable the button and change its label while the action runs.",
+      description:
+        "Disable the button and change its label while the action runs.",
     },
   ],
   api: [
@@ -25,17 +26,23 @@ export default {
       name: "Spinner",
       extends: "svg",
       props: [
-        { name: "size", type: "number", default: "14", description: "Width and height in px." },
+        {
+          name: "size",
+          type: "number",
+          default: "14",
+          description: "Width and height in px.",
+        },
         {
           name: "label",
           type: "string",
-          description: "Announced as a status. Leave it out when text beside the spinner already says what is happening.",
+          description:
+            "Announced as a status. Leave it out when text beside the spinner already says what is happening.",
         },
       ],
     },
   ],
   accessibility: [
-    "With `label` it is a `role=\"status\"` with that name; without it, it is hidden from screen readers",
+    'With `label` it is a `role="status"` with that name; without it, it is hidden from screen readers',
     "Under reduced motion it keeps turning, three times slower, since it is the only sign that work goes on",
   ],
 } satisfies ComponentDoc;

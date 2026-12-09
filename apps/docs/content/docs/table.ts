@@ -12,9 +12,9 @@ export default {
     "Cells people type into: use [Table Editable](/docs/table-editable)",
   ],
   accessibility: [
-    "The viewport has `role=\"table\"` (or `grid`) with `aria-rowcount` and `aria-colcount`, and each virtual row carries `aria-rowindex`, so screen readers know where they are in the full list",
+    'The viewport has `role="table"` (or `grid`) with `aria-rowcount` and `aria-colcount`, and each virtual row carries `aria-rowindex`, so screen readers know where they are in the full list',
     "Sortable headers are buttons with `aria-sort`; each change is announced in a polite live region",
-    "Row checkboxes are named \"Select row n\"; Shift-click selects a range",
+    'Row checkboxes are named "Select row n"; Shift-click selects a range',
     "Resize handles are focusable separators with `aria-valuenow`: ← / → resize, Shift for bigger steps. With `reorderable`, Alt + ← / → moves the focused column",
     "Selected rows darken with a neutral fill, so selection never depends on an accent colour",
   ],
@@ -39,12 +39,14 @@ export default {
     {
       id: "pinned",
       title: "Pinned Columns and Compact Density",
-      description: "Pin leading columns and toggle `size=\"sm\"` for dense operational tables.",
+      description:
+        'Pin leading columns and toggle `size="sm"` for dense operational tables.',
     },
     {
       id: "loading-empty",
       title: "Loading and Empty",
-      description: "Use while the first rows load or when a filter returns nothing.",
+      description:
+        "Use while the first rows load or when a filter returns nothing.",
     },
     {
       id: "row-click",
@@ -58,7 +60,8 @@ export default {
     {
       id: "scroll-to-index",
       title: "Scroll to Row",
-      description: "Use to jump to a search hit or a newly added row in a long list.",
+      description:
+        "Use to jump to a search hit or a newly added row in a long list.",
     },
   ],
   notes: [
@@ -78,7 +81,8 @@ export default {
   api: [
     {
       name: "Table",
-      description: "Virtualized data table rendering horizontal hairline rows with sticky header and optional pinned columns.",
+      description:
+        "Virtualized data table rendering horizontal hairline rows with sticky header and optional pinned columns.",
       props: [
         {
           name: "data",
@@ -95,7 +99,8 @@ export default {
         {
           name: "getRowId",
           type: "(row: T, index: number) => string",
-          description: "Stable id per row; keeps selection and animation correct across sorts. Defaults to the index.",
+          description:
+            "Stable id per row; keeps selection and animation correct across sorts. Defaults to the index.",
         },
         {
           name: "aria-label",
@@ -112,25 +117,29 @@ export default {
           name: "variant",
           type: `"surface" | "plain"`,
           default: `"surface"`,
-          description: "`surface` uses a subtle tinted header band over horizontal row lines; `plain` matches the card surface.",
+          description:
+            "`surface` uses a subtle tinted header band over horizontal row lines; `plain` matches the card surface.",
         },
         {
           name: "size",
           type: `"default" | "sm"`,
           default: `"default"`,
-          description: "Adjusts default row height, header height and cell padding.",
+          description:
+            "Adjusts default row height, header height and cell padding.",
         },
         {
           name: "selectable",
           type: "boolean",
           default: "false",
-          description: "Add a checkbox lane; shift-click or shift-drag selects ranges.",
+          description:
+            "Add a checkbox lane; shift-click or shift-drag selects ranges.",
         },
         {
           name: "swipeSelect",
           type: "boolean",
           default: "true",
-          description: "Allow dragging across checkboxes while holding Shift to select ranges.",
+          description:
+            "Allow dragging across checkboxes while holding Shift to select ranges.",
         },
         {
           name: "selectedRowIds",
@@ -205,13 +214,13 @@ export default {
           name: "rowHeight",
           type: "number",
           default: "44",
-          description: "Row height in px (defaults to 36 when `size=\"sm\"`).",
+          description: 'Row height in px (defaults to 36 when `size="sm"`).',
         },
         {
           name: "headerHeight",
           type: "number",
           default: "40",
-          description: "Header height in px (defaults to 34 when `size=\"sm\"`).",
+          description: 'Header height in px (defaults to 34 when `size="sm"`).',
         },
         {
           name: "height",
@@ -266,7 +275,8 @@ export default {
         {
           name: "renderHeader",
           type: "(ctx: TableHeaderContext<T>) => JSX.Element",
-          description: "Replace a header label; spread `labelProps` onto your element.",
+          description:
+            "Replace a header label; spread `labelProps` onto your element.",
         },
         {
           name: "headerAccessory",
@@ -292,12 +302,14 @@ export default {
           name: "animateLayout",
           type: "boolean",
           default: "true",
-          description: "Slide rows and columns smoothly on change. Off under reduced motion.",
+          description:
+            "Slide rows and columns smoothly on change. Off under reduced motion.",
         },
         {
           name: "labels",
           type: "Partial<TableLabels>",
-          description: "Screen-reader words (row checkboxes, sort announcements, resize handles); English by default.",
+          description:
+            "Screen-reader words (row checkboxes, sort announcements, resize handles); English by default.",
         },
         {
           name: "class",
@@ -307,7 +319,8 @@ export default {
         {
           name: "ref",
           type: "TableHandle | ((handle: TableHandle) => void)",
-          description: "Imperative handle (`scrollToIndex`, `scrollToTop`, `element`).",
+          description:
+            "Imperative handle (`scrollToIndex`, `scrollToTop`, `element`).",
         },
       ],
       dataAttributes: [
@@ -349,7 +362,8 @@ export default {
         },
         {
           name: "data-swipe-selecting",
-          description: "On the scroll viewport while Shift-dragging checkboxes.",
+          description:
+            "On the scroll viewport while Shift-dragging checkboxes.",
         },
       ],
     },
@@ -361,7 +375,8 @@ export default {
           name: "key",
           type: "string",
           required: true,
-          description: "Stable key; also the property read from the row when there is no `accessor`.",
+          description:
+            "Stable key; also the property read from the row when there is no `accessor`.",
         },
         {
           name: "header",
@@ -399,7 +414,8 @@ export default {
         {
           name: "pinned",
           type: `"start"`,
-          description: "Keep this column sticky at the start edge during horizontal scroll.",
+          description:
+            "Keep this column sticky at the start edge during horizontal scroll.",
         },
         {
           name: "resizable",
@@ -414,7 +430,8 @@ export default {
         {
           name: "sortValue",
           type: "(row: T) => string | number | null | undefined",
-          description: "Value used for sorting when it differs from the accessor.",
+          description:
+            "Value used for sorting when it differs from the accessor.",
         },
         {
           name: "cell",
@@ -482,7 +499,8 @@ export default {
     },
     {
       name: "TableSortIndicator",
-      description: "The header sort arrow indicator for custom `renderHeader` labels.",
+      description:
+        "The header sort arrow indicator for custom `renderHeader` labels.",
       props: [
         {
           name: "direction",
@@ -494,7 +512,8 @@ export default {
     },
     {
       name: "createControllableState",
-      description: "`const [value, setValue] = createControllableState(() => props.value, defaultValue, onChange)` gives the table family its controlled-or-uncontrolled state. `tableHeaderLabelClass`, `compareTableValues` and the English `TABLE_LABELS` are exported too.",
+      description:
+        "`const [value, setValue] = createControllableState(() => props.value, defaultValue, onChange)` gives the table family its controlled-or-uncontrolled state. `tableHeaderLabelClass`, `compareTableValues` and the English `TABLE_LABELS` are exported too.",
       props: [],
     },
   ],
