@@ -45,48 +45,61 @@
     </div>
     <div class="stack"><span>SolidJS 2</span><span>Tailwind CSS 4</span><span>Kobalte</span><span>shadcn CLI</span></div>
     <script>
-      // A quarter of the hero's rainbow ring, rising from the bottom-right corner in glazed tiles.
+      // The hero's planet rise: a starfield and the lit limb of a dark planet in the lower right.
       const c = document.getElementById("c");
       const g = c.getContext("2d");
       g.scale(2, 2);
-      let seed = 7;
-      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-      const BANDS = ["#e6383d", "#f77d29", "#fbcc38", "#45b861", "#21a8cc", "#3861e0", "#9452d1"];
-      const size = 24, grout = 2.5;
-      const o = { x: 1200 + 140, y: 630 + 60 };
-      const r0 = 260, bw = 46, rOut = r0 + bw * BANDS.length;
-      const shade = (hex, k) => {
-        const n = parseInt(hex.slice(1), 16);
-        const ch = (v) => Math.max(0, Math.min(255, Math.round(v * k)));
-        return `rgb(${ch(n >> 16)}, ${ch((n >> 8) & 255)}, ${ch(n & 255)})`;
-      };
-      for (let y = 0; y < 630; y += size) {
-        for (let x = 0; x < 1200; x += size) {
-          const cx = x + size / 2, cy = y + size / 2;
-          const d = Math.hypot(cx - o.x, cy - o.y) + (rnd() - 0.5) * bw * 0.35;
-          const k = (rOut - d) / bw;
-          let fill = null;
-          if (k >= 0 && k < BANDS.length) {
-            const pale = rnd() > 0.985;
-            fill = pale ? "#e9e9ee" : shade(BANDS[Math.floor(k)], 0.78 + rnd() * 0.32);
-          } else if (k < 0) {
-            // Loose grey tiles scatter outward and thin out.
-            const out = (d - rOut) / 90;
-            if (out < 1 && rnd() < 0.5 * (1 - out)) fill = shade("#3a3a40", 0.7 + rnd() * 0.5);
-          }
-          if (!fill) continue;
-          g.fillStyle = fill;
-          g.beginPath();
-          g.roundRect(x + grout / 2, y + grout / 2, size - grout, size - grout, 3);
-          g.fill();
-          // Glaze: a soft highlight in the top-left of each tile.
-          const hl = g.createRadialGradient(x + size * 0.3, y + size * 0.28, 0, x + size * 0.3, y + size * 0.28, size * 0.55);
-          hl.addColorStop(0, "rgba(255,255,255,0.22)");
-          hl.addColorStop(1, "rgba(255,255,255,0)");
-          g.fillStyle = hl;
-          g.fill();
-        }
+      let seed = 11;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const P = { x: 1300, y: 2150, r: 1650 };
+      const inPlanet = (x, y) => Math.hypot(x - P.x, y - P.y) < P.r;
+
+      // Nebula haze, very faint, high on the right.
+      const neb = g.createRadialGradient(980, 90, 0, 980, 90, 420);
+      neb.addColorStop(0, "rgba(120,150,220,0.10)");
+      neb.addColorStop(1, "rgba(120,150,220,0)");
+      g.fillStyle = neb;
+      g.fillRect(0, 0, 1200, 630);
+
+      // Stars in three sizes.
+      for (let i = 0; i < 420; i++) {
+        const x = rnd() * 1200, y = rnd() * 630;
+        if (inPlanet(x, y)) continue;
+        const big = rnd();
+        const r = big > 0.97 ? 1.6 : big > 0.85 ? 1.0 : 0.6;
+        g.fillStyle = `rgba(235,240,255,${0.35 + rnd() * 0.6})`;
+        g.beginPath();
+        g.arc(x, y, r, 0, Math.PI * 2);
+        g.fill();
       }
+
+      // Atmosphere halo outside the limb, brightest toward the top.
+      const halo = g.createRadialGradient(P.x, P.y, P.r - 2, P.x, P.y, P.r + 140);
+      halo.addColorStop(0, "rgba(160,190,255,0.55)");
+      halo.addColorStop(0.15, "rgba(130,165,255,0.22)");
+      halo.addColorStop(1, "rgba(130,165,255,0)");
+      g.fillStyle = halo;
+      g.fillRect(0, 0, 1200, 630);
+
+      // The planet's night side.
+      g.fillStyle = "#08090c";
+      g.beginPath();
+      g.arc(P.x, P.y, P.r, 0, Math.PI * 2);
+      g.fill();
+
+      // Inner glow just inside the limb, then the thin bright rim itself.
+      const inner = g.createRadialGradient(P.x, P.y, P.r - 40, P.x, P.y, P.r);
+      inner.addColorStop(0, "rgba(150,180,255,0)");
+      inner.addColorStop(1, "rgba(150,180,255,0.28)");
+      g.fillStyle = inner;
+      g.beginPath();
+      g.arc(P.x, P.y, P.r, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = "rgba(225,235,255,0.95)";
+      g.lineWidth = 1.6;
+      g.beginPath();
+      g.arc(P.x, P.y, P.r, 0, Math.PI * 2);
+      g.stroke();
     </script>
   </body>
 </html>

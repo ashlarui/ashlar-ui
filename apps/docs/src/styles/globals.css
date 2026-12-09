@@ -305,3 +305,9 @@ html:not([data-vt="theme"])::view-transition-new(docs-sidebar) {
     animation: none;
   }
 }
+
+/* Once the GPU backdrop is drawing, the CSS grid and glow behind it (the no-WebGL fallback) step aside. */
+section:has(> .landing-shader-box canvas[data-ready]) > :is(.landing-grid, .landing-glow) {
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-ash);
+}

@@ -2,15 +2,14 @@ import { onSettled, untrack } from "solid-js";
 import { THEME_CHANGE_EVENT } from "@/lib/theme";
 
 /*
- * The landing hero's backdrop: a rainbow ring laid in small glazed mosaic tiles, after the
- * rainbow-tiled station walls of Hong Kong. Seven bands, red outside to violet inside, wrap the
- * copy in a wide oval; the copy sits in its opening on clean ground. Band edges are ragged the way
- * hand-set mosaic is, every tile is fired a shade differently, loose grey tiles scatter outward
- * and thin out, a slow shimmer travels over the arch, and the glaze catches a lamp at the cursor.
+ * The landing hero's backdrop: a planet rising. A deep starfield in three layers twinkles and
+ * shifts with the cursor; faint nebula haze drifts high in the sky; and the curve of a huge dark
+ * planet rises behind the app window, its thin atmosphere lit from above like an eclipse. Now and
+ * then a shooting star crosses. No rainbow: cool white and blue, and an accent, when set, tints
+ * the atmosphere.
  *
- * Plain WebGL with one fragment shader, no library. With an accent set, the accent becomes the
- * innermost band. It stops drawing off screen and in hidden tabs, draws one frame under reduced
- * motion, and leaves the canvas empty without WebGL, so the CSS glow behind it shows instead.
+ * Plain WebGL with one fragment shader, no library. It stops drawing off screen and in hidden
+ * tabs, draws one frame under reduced motion, and leaves the canvas empty without WebGL.
  */
 
 const VERT = `attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
@@ -21,85 +20,98 @@ uniform vec2 uRes;
 uniform float uDpr;
 uniform float uTime;
 uniform vec2 uMouse;     // canvas pixels, y up; far away when the cursor is elsewhere
+uniform vec3 uInk;       // the foreground colour
 uniform vec3 uAccent;
 uniform float uUseAccent;
 uniform float uDark;
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-
-// Rainbow, outermost band first.
-vec3 band(float i) {
-  if (i < 1.0) return vec3(0.90, 0.22, 0.24);  // red
-  if (i < 2.0) return vec3(0.97, 0.49, 0.16);  // orange
-  if (i < 3.0) return vec3(0.98, 0.80, 0.22);  // yellow
-  if (i < 4.0) return vec3(0.27, 0.72, 0.38);  // green
-  if (i < 5.0) return vec3(0.13, 0.66, 0.80);  // cyan
-  if (i < 6.0) return vec3(0.22, 0.38, 0.88);  // blue
-  return mix(vec3(0.58, 0.32, 0.82), uAccent, uUseAccent);  // violet, or the accent
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+}
+float fbm(vec2 p) {
+  float v = 0.0, a = 0.5;
+  for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + 7.1; a *= 0.5; }
+  return v;
 }
 
-float roundBox(vec2 p, vec2 b, float r) {
-  vec2 q = abs(p) - b + r;
-  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+// One layer of stars: a cell grid with at most one star per cell, twinkling.
+float stars(vec2 p, float cell, float density, float t) {
+  vec2 c = floor(p / cell);
+  vec2 f = p / cell - c;
+  float h = hash(c);
+  if (h > density) return 0.0;
+  vec2 pos = vec2(hash(c + 1.3), hash(c + 7.7)) * 0.8 + 0.1;
+  float r = length(f - pos) * cell;
+  float size = 0.6 + 1.4 * hash(c + 3.1);
+  float tw = 0.65 + 0.35 * sin(t * (0.8 + 2.0 * hash(c + 5.0)) + h * 40.0);
+  return exp(-r * r / (size * size)) * tw;
 }
 
 void main() {
   vec2 px = gl_FragCoord.xy;
   float t = uTime;
-  // Smaller tiles on narrower screens, so a full rainbow still fits.
-  float size = clamp(uRes.x / uDpr / 60.0, 13.0, 22.0) * uDpr;
-  float grout = 2.0 * uDpr;
+  float u = uDpr;
+  vec3 atmo = mix(vec3(0.62, 0.76, 1.0), uAccent, uUseAccent * 0.85);
+  vec3 star = mix(uInk, vec3(1.0), 0.15);
 
-  vec2 cell = floor(px / size);
-  vec2 local = mod(px, size) - size * 0.5;
-  vec2 hb = vec2(size * 0.5 - grout);
-  float face = 1.0 - smoothstep(-0.8, 0.8, roundBox(local, hb, 2.5 * uDpr));
-  vec2 centre = (cell + 0.5) * size;
+  // Cursor parallax: deeper layers move less.
+  vec2 m = uMouse.x < -1000.0 ? vec2(0.0) : (uMouse / uRes - 0.5);
 
-  // A wide oval ring around the copy: the opening clears the headline, and the seven bands fill
-  // the rest of the width out to the edges.
-  vec2 o = vec2(uRes.x * 0.5, uRes.y * 0.80);
-  float r0 = uRes.x * 0.30;
-  float bw = uRes.x * 0.03;
-  float rOut = r0 + bw * 7.0;
-  vec2 rel = (centre - o) * vec2(1.0, 1.0 / 0.85);
-  float dist = length(rel);
-  // Ragged, hand-set edges: each tile's radius is nudged a little.
-  float j = (hash(cell) - 0.5) * bw * 0.35;
-  float k = (rOut - (dist + j)) / bw;            // 0 at the outer edge, 7 at the inner
-  float inArch = step(0.0, k) * step(k, 7.0);
+  // The planet: a huge circle whose top edge sits behind the app window.
+  vec2 pc = vec2(uRes.x * 0.5, -uRes.x * 1.55);
+  float pr = uRes.x * 1.55 + uRes.y * 0.335;
+  float dPlanet = distance(px, pc) - pr;          // < 0 inside
+  float inside = 1.0 - smoothstep(-1.0 * u, 1.0 * u, dPlanet);
 
-  float shade = 0.80 + 0.30 * hash(cell + 2.0);
-  vec3 col = band(floor(k)) * shade;
-  // Now and then a pale tile, like a repair.
-  float odd = hash(cell + 5.0);
-  col = odd > 0.985 ? mix(col, vec3(1.0), 0.5) : col;
+  // Stars in three depths, hidden behind the planet.
+  float s = stars(px + m * 6.0 * u, 34.0 * u, 0.32, t)
+          + stars(px + m * 14.0 * u + 17.0, 58.0 * u, 0.30, t * 1.2) * 0.9
+          + stars(px + m * 26.0 * u + 41.0, 110.0 * u, 0.22, t * 0.9) * 1.2;
+  s *= 1.0 - inside;
 
-  // A shimmer travels over the arch from one foot to the other, then rests.
-  float ang = atan(-rel.y, rel.x);                              // 0 right, pi/2 bottom, pi left
-  ang = ang < 0.0 ? ang + 6.28318 : ang;
-  float sweep = fract(t * 0.06) * 7.5 - 0.6;                    // goes round, then rests
-  float shimmer = exp(-pow((ang - sweep) / 0.35, 2.0));
-  col *= 0.78 + 0.55 * shimmer;
+  // Faint nebula haze high in the sky, drifting.
+  vec2 np = px / (uRes.y * 0.55) + vec2(t * 0.006, 0.0);
+  float neb = smoothstep(0.45, 0.95, fbm(np * 1.6)) * smoothstep(0.25, 1.0, px.y / uRes.y);
+  neb *= (1.0 - inside) * 0.16;
 
-  // Loose neutral tiles scatter outward from the arch and thin out; none inside it.
-  float out_ = (dist - rOut) / (uRes.x * 0.12);
-  float loose = step(0.0, out_) * step(hash(cell + 9.0), 0.55 * (1.0 - smoothstep(0.0, 1.0, out_)));
-  vec3 grey = mix(vec3(0.20), vec3(0.80), 1.0 - uDark) * (0.75 + 0.5 * hash(cell + 4.0));
-  // Near the arch the loose tiles borrow its colour.
-  grey = mix(grey, band(0.0) * 0.6, 0.35 * (1.0 - smoothstep(0.0, 0.15, out_)));
+  // Atmosphere: a thin bright rim at the limb, brightest at the top, and a glow fading outward.
+  vec2 dir = normalize(px - pc);
+  float top = pow(max(dir.y, 0.0), 6.0);                         // light comes from above
+  float rim = exp(-pow(max(dPlanet, 0.0) / (2.2 * u), 2.0)) * (1.0 - inside * 0.0);
+  float halo = exp(-max(dPlanet, 0.0) / (130.0 * u)) * (1.0 - inside);
+  float innerRim = exp(-pow(min(dPlanet, 0.0) / (12.0 * u), 2.0)) * inside;
+  float glow = (rim * 1.3 + halo * 0.6 + innerRim * 0.3) * (0.25 + 0.75 * top);
+  // A slow swell in the atmosphere, so it breathes.
+  glow *= 0.9 + 0.1 * sin(t * 0.4);
 
-  float lamp = exp(-pow(distance(px, uMouse) / (160.0 * uDpr), 2.0));
-  vec2 uv = local / hb;
-  float sheen = pow(max(0.0, 1.0 - length(uv - vec2(-0.35, 0.4))), 3.0);
+  // The planet's night side: a faint surface texture lit near the limb.
+  float surface = fbm((px - pc) / (u * 140.0)) * innerRim * 0.12;
 
-  vec3 tile = inArch > 0.5 ? col : grey;
-  float on = max(inArch, loose);
-  tile *= 1.0 + lamp * 0.5;
-  tile += vec3(1.0) * sheen * (0.08 + 0.3 * lamp + 0.15 * shimmer * inArch);
+  // A shooting star every so often, high in the sky.
+  float cycle = t / 9.0;
+  float k = floor(cycle), ph = fract(cycle);
+  vec2 s0 = vec2(hash(vec2(k, 1.0)) * 0.7 + 0.15, 0.78 + hash(vec2(k, 2.0)) * 0.18) * uRes;
+  vec2 sv = normalize(vec2(-0.85, -0.38)) * uRes.x * 0.35;
+  vec2 head = s0 + sv * smoothstep(0.0, 0.12, ph);
+  vec2 rel = px - head;
+  float along = dot(rel, -normalize(sv));
+  float across = abs(dot(rel, vec2(normalize(sv).y, -normalize(sv).x)));
+  float trail = step(0.0, along) * exp(-along / (120.0 * u)) * exp(-across * across / (0.8 * u * u));
+  trail *= step(ph, 0.14) * (1.0 - smoothstep(0.08, 0.14, ph)) * (1.0 - inside);
 
-  float a = face * on * mix(0.9, 1.0, uDark) * (inArch > 0.5 ? 1.0 : mix(0.5, 0.35, uDark) + 0.4 * lamp);
-  gl_FragColor = vec4(tile * a, a);
+  // The cursor lights the dust a little.
+  float lamp = exp(-pow(distance(px, uMouse) / (200.0 * u), 2.0)) * (1.0 - inside) * 0.05;
+
+  vec3 col = star * (s + trail * 0.9) + atmo * (glow + neb + lamp) + atmo * surface;
+  float body = inside * 0.035;                    // the planet's disc, just off the page colour
+  // In light mode, ink the stars and soften the glow so they read on a pale page.
+  col = mix(col * vec3(0.55, 0.62, 0.8), col, uDark);
+  float a = clamp(max(max(col.r, col.g), col.b), 0.0, 1.0);
+  a = max(a, body);
+  gl_FragColor = vec4(col + uInk * body * (1.0 - uDark) * 0.0, a);
 }`;
 
 
@@ -151,6 +163,7 @@ export default function HeroShader(props: { class?: string }) {
     const uDpr = u("uDpr");
     const uTime = u("uTime");
     const uMouse = u("uMouse");
+    const uInk = u("uInk");
     const uAccent = u("uAccent");
     const uUseAccent = u("uUseAccent");
     const uDark = u("uDark");
@@ -185,6 +198,7 @@ export default function HeroShader(props: { class?: string }) {
       gl.uniform1f(uDark, root.classList.contains("dark") ? 1 : 0);
       gl.uniform1f(uUseAccent, root.hasAttribute("data-accent") ? 1 : 0);
       gl.uniform3fv(uAccent, rgb("var(--primary)"));
+      gl.uniform3fv(uInk, rgb("var(--foreground)"));
       redraw();
     };
     const resize = () => {
