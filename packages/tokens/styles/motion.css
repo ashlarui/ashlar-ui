@@ -99,6 +99,16 @@
   background-size: 200% 100%;
 }
 
+/* Exits hold their last frame. A closing part is kept mounted until its exit animation ends
+ * (lib/presence), then removed; without this it springs back to full opacity and size for a
+ * frame or two in between, which reads as a flash, or as closing twice. */
+[data-closed],
+[data-closing],
+[data-closed] > *,
+[data-closing] > * {
+  --tw-animation-fill-mode: forwards;
+}
+
 /* Reduced motion: keep only the change of state, a fade at most. */
 @media (prefers-reduced-motion: reduce) {
   .animate-rise,

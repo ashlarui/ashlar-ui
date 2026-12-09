@@ -1,7 +1,8 @@
-import { Collapsible as KCollapsible } from "@kobalte/core/collapsible";
+import { Collapsible as KCollapsible, useCollapsibleContext } from "@kobalte/core/collapsible";
 import type { JSX } from "@solidjs/web";
-import { Show, omit } from "solid-js";
+import { Show, createEffect, createSignal, omit } from "solid-js";
 import { ChevronDownIcon } from "../icons";
+import { createExitHold } from "../lib/presence";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
 /*
@@ -19,8 +20,28 @@ export type CollapsibleProps = KobalteAttrs<Omit<JSX.HTMLAttributes<HTMLDivEleme
 };
 
 export function Collapsible(props: CollapsibleProps) {
-  const rest = omit(props, "class");
-  return <KCollapsible data-slot="collapsible" class={cn("flex flex-col", props.class)} {...rest} />;
+  const rest = omit(props, "class", "children", "forceMount");
+  const [exiting, setExiting] = createSignal(false, { ownedWrite: true });
+  return (
+    <KCollapsible data-slot="collapsible" class={cn("flex flex-col", props.class)} forceMount={!!props.forceMount || exiting()} {...rest}>
+      <CollapsibleExitHold onExiting={setExiting} />
+      {props.children}
+    </KCollapsible>
+  );
+}
+
+/**
+ * Kobalte drops a closed panel in the frame it closes, before its exit can play. Placed inside a
+ * collapsible root (an Accordion item is one), this reports when the panel is closing so the root
+ * can keep it mounted with `forceMount` until its exit animation finishes.
+ */
+export function CollapsibleExitHold(props: { onExiting: (exiting: boolean) => void }) {
+  const ctx = useCollapsibleContext();
+  const exiting = createExitHold(() => ctx.isOpen());
+  createEffect(exiting, (value) => {
+    props.onExiting(value);
+  });
+  return null;
 }
 
 export type CollapsibleTriggerProps = KobalteAttrs<Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "disabled" | "type" | "tabindex">> & {
@@ -63,7 +84,7 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
     <KCollapsible.Content
       data-slot="collapsible-panel"
       class={cn(
-        "group/collapsible-panel overflow-hidden data-expanded:animate-collapsible-down data-closed:animate-collapsible-up data-expanded:duration-standard data-closed:duration-standard data-expanded:ease-ash data-closed:ease-ash motion-reduce:animate-none",
+        "group/collapsible-panel overflow-hidden data-expanded:animate-collapsible-down data-closed:animate-collapsible-up data-expanded:duration-standard data-closed:duration-standard data-expanded:ease-ash data-closed:ease-exit data-closed:fill-mode-forwards motion-reduce:animate-none",
         props.class,
       )}
       {...rest}
@@ -71,7 +92,7 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
       <div
         data-slot="collapsible-content"
         data-typeset={props.typeset === true ? "" : props.typeset || undefined}
-        class="group-data-expanded/collapsible-panel:animate-in group-data-expanded/collapsible-panel:fade-in-0 group-data-expanded/collapsible-panel:slide-in-from-top-1 group-data-closed/collapsible-panel:animate-out group-data-closed/collapsible-panel:fade-out-0 group-data-closed/collapsible-panel:slide-out-to-top-1 duration-standard motion-reduce:animate-none"
+        class="group-data-expanded/collapsible-panel:animate-in group-data-expanded/collapsible-panel:fade-in-0 group-data-expanded/collapsible-panel:slide-in-from-top-1 group-data-closed/collapsible-panel:animate-out group-data-closed/collapsible-panel:fade-out-0 group-data-closed/collapsible-panel:slide-out-to-top-1 group-data-closed/collapsible-panel:fill-mode-forwards duration-standard motion-reduce:animate-none"
       >
         {props.children}
       </div>

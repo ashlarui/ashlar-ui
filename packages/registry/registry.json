@@ -1592,7 +1592,8 @@
    "registryDependencies": [
     "theme",
     "utils",
-    "icons"
+    "icons",
+    "presence"
    ],
    "files": [
     {
@@ -1615,7 +1616,8 @@
    "registryDependencies": [
     "theme",
     "utils",
-    "icons"
+    "icons",
+    "collapsible"
    ],
    "files": [
     {
@@ -2201,7 +2203,8 @@
     "theme",
     "utils",
     "icons",
-    "button"
+    "button",
+    "presence"
    ],
    "files": [
     {
@@ -2904,7 +2907,8 @@
     "utils",
     "icons",
     "kbd",
-    "locale-provider"
+    "locale-provider",
+    "collapsible"
    ],
    "files": [
     {
@@ -3269,7 +3273,8 @@
     "utils",
     "icons",
     "locale-provider",
-    "tooltip"
+    "tooltip",
+    "presence"
    ],
    "files": [
     {

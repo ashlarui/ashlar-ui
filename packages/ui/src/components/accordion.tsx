@@ -1,7 +1,8 @@
 import { Accordion as KAccordion } from "@kobalte/core/accordion";
 import type { JSX } from "@solidjs/web";
-import { Show, createContext, omit, useContext } from "solid-js";
+import { Show, createContext, createSignal, omit, useContext } from "solid-js";
 import { ChevronDownIcon } from "../icons";
+import { CollapsibleExitHold } from "./collapsible";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
 /*
@@ -50,10 +51,13 @@ export type AccordionItemProps = KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>
 };
 
 export function AccordionItem(props: AccordionItemProps) {
-  const rest = omit(props, "class");
+  const rest = omit(props, "class", "children");
   const variant = useContext(AccordionVariantContext);
+  // Hold a closing panel mounted until its exit has played; see CollapsibleExitHold.
+  const [exiting, setExiting] = createSignal(false, { ownedWrite: true });
   return (
     <KAccordion.Item
+      forceMount={exiting()}
       data-slot="accordion-item"
       class={cn(
         "group/accordion-item",
@@ -63,7 +67,10 @@ export function AccordionItem(props: AccordionItemProps) {
         props.class,
       )}
       {...rest}
-    />
+    >
+      <CollapsibleExitHold onExiting={setExiting} />
+      {props.children}
+    </KAccordion.Item>
   );
 }
 
@@ -121,7 +128,7 @@ export function AccordionPanel(props: AccordionPanelProps) {
     <KAccordion.Content
       data-slot="accordion-panel"
       class={cn(
-        "group/accordion-panel overflow-hidden data-expanded:animate-accordion-down data-expanded:duration-calm data-expanded:ease-ash data-closed:animate-accordion-up data-closed:duration-standard data-closed:ease-exit motion-reduce:animate-none",
+        "group/accordion-panel overflow-hidden data-expanded:animate-accordion-down data-expanded:duration-calm data-expanded:ease-ash data-closed:animate-accordion-up data-closed:duration-standard data-closed:ease-exit data-closed:fill-mode-forwards motion-reduce:animate-none",
         props.class,
       )}
       {...rest}
@@ -131,7 +138,7 @@ export function AccordionPanel(props: AccordionPanelProps) {
         data-typeset={props.typeset === true ? "" : props.typeset || undefined}
         class={cn(
           !props.typeset && "text-ui-sm leading-5 text-muted-foreground",
-          "px-3 pb-3 duration-slow group-data-expanded/accordion-panel:animate-in group-data-expanded/accordion-panel:fade-in-0 group-data-expanded/accordion-panel:slide-in-from-top-1.5 group-data-closed/accordion-panel:animate-out group-data-closed/accordion-panel:fade-out-0 group-data-closed/accordion-panel:slide-out-to-top-1.5 motion-reduce:animate-none",
+          "px-3 pb-3 duration-slow group-data-expanded/accordion-panel:animate-in group-data-expanded/accordion-panel:fade-in-0 group-data-expanded/accordion-panel:slide-in-from-top-1.5 group-data-closed/accordion-panel:animate-out group-data-closed/accordion-panel:fade-out-0 group-data-closed/accordion-panel:slide-out-to-top-1.5 group-data-closed/accordion-panel:fill-mode-forwards motion-reduce:animate-none",
           "group-has-data-[slot=accordion-icon]/accordion-item:ps-9.5",
           props.class,
         )}

@@ -2,6 +2,7 @@ import { Collapsible as KCollapsible } from "@kobalte/core/collapsible";
 import { DropdownMenu as KMenu } from "@kobalte/core/dropdown-menu";
 import type { JSX } from "@solidjs/web";
 import { For, Show, createMemo, createSignal, omit } from "solid-js";
+import { createExitHold } from "../lib/presence";
 import { CheckIcon, ChevronDownIcon } from "../icons";
 import { cn } from "../lib/utils";
 import { Button } from "./button";
@@ -71,6 +72,7 @@ export function SmartRecommendation(props: SmartRecommendationProps) {
   const [chosen, setChosen] = createSignal(0);
   const [accepted, setAccepted] = createSignal<number | null>(null);
   const [open, setOpen] = createSignal(props.defaultOpen ?? true);
+  const exiting = createExitHold(open);
   const at = () => (chosen() < props.options.length ? chosen() : 0);
   const current = createMemo(() => props.options[at()]);
   const done = () => accepted() === at();
@@ -86,7 +88,7 @@ export function SmartRecommendation(props: SmartRecommendationProps) {
           class={cn("@container w-full max-w-120 frame-2xl frame-p-1.5 bg-muted text-foreground shadow-border dark:bg-surface-sunken", props.class)}
           {...rest}
         >
-          <KCollapsible open={open()} onOpenChange={setOpen} class="rounded-inner bg-card shadow-raised">
+          <KCollapsible open={open()} onOpenChange={setOpen} forceMount={exiting()} class="rounded-inner bg-card shadow-raised">
             <KCollapsible.Trigger class="group/head flex w-full cursor-pointer items-center gap-2 rounded-inner px-4 py-3 text-start text-ui font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <span class="text-muted-foreground">
                 <SparkIcon />
@@ -99,7 +101,7 @@ export function SmartRecommendation(props: SmartRecommendationProps) {
               </Show>
               <ChevronDownIcon class="size-4 text-muted-foreground transition-transform duration-standard ease-ash group-data-expanded/head:rotate-180 motion-reduce:transition-none" />
             </KCollapsible.Trigger>
-            <KCollapsible.Content class="overflow-hidden data-closed:animate-collapsible-up data-closed:duration-quick data-closed:ease-exit data-expanded:animate-collapsible-down data-expanded:duration-standard data-expanded:ease-ash">
+            <KCollapsible.Content class="overflow-hidden data-closed:animate-collapsible-up data-closed:duration-quick data-closed:ease-exit data-closed:fill-mode-forwards data-expanded:animate-collapsible-down data-expanded:duration-standard data-expanded:ease-ash">
               <Show when={at() + 1} keyed>
                 <p dir="auto" class="m-0 animate-rise px-4 pb-4 text-ui text-pretty text-muted-foreground">
                   {cur().reason}

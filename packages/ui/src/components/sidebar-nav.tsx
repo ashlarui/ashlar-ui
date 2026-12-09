@@ -1,7 +1,8 @@
 import { Collapsible as KCollapsible } from "@kobalte/core/collapsible";
 import type { JSX, ValidComponent } from "@solidjs/web";
 import { dynamic } from "@solidjs/web";
-import { createMemo, Show, omit, onSettled } from "solid-js";
+import { createMemo, createSignal, Show, omit, onSettled } from "solid-js";
+import { CollapsibleExitHold } from "./collapsible";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ChevronRightIcon, SearchIcon } from "../icons";
 import { cn } from "../lib/utils";
@@ -313,6 +314,7 @@ function SidebarNavFoldSection(props: SidebarNavSectionProps) {
     );
   };
 
+  const [exiting, setExiting] = createSignal(false, { ownedWrite: true });
   return (
     <KCollapsible
       data-slot="sidebar-nav-section"
@@ -321,14 +323,16 @@ function SidebarNavFoldSection(props: SidebarNavSectionProps) {
       open={collapsible() ? props.open : true}
       defaultOpen={collapsible() ? (props.defaultOpen ?? true) : true}
       onOpenChange={props.onOpenChange}
+      forceMount={exiting()}
       class={cn("flex flex-col gap-px", props.class)}
     >
+      <CollapsibleExitHold onExiting={setExiting} />
       {heading()}
       <KCollapsible.Content
         data-slot="sidebar-nav-section-panel"
         class={cn(
           // height folds; the panel reaches into the gutter so the current-row bar is not clipped
-          "overflow-hidden data-expanded:animate-collapsible-down data-closed:animate-collapsible-up data-expanded:duration-standard data-expanded:ease-ash data-closed:duration-quick data-closed:ease-exit motion-reduce:animate-none",
+          "overflow-hidden data-expanded:animate-collapsible-down data-closed:animate-collapsible-up data-expanded:duration-standard data-expanded:ease-ash data-closed:duration-quick data-closed:ease-exit data-closed:fill-mode-forwards motion-reduce:animate-none",
           isGroup()
             ? cn("relative ms-4 ps-1.5 [--sidebar-nav-bar:-0.375rem]", icon() ? "[--sidebar-nav-inset:1.375rem]" : "[--sidebar-nav-inset:0px]")
             : "-ms-2 ps-2",

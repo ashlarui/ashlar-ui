@@ -1,6 +1,7 @@
 import { Collapsible as KCollapsible } from "@kobalte/core/collapsible";
 import { Dialog as KDialog } from "@kobalte/core/dialog";
 import { dynamic, type JSX } from "@solidjs/web";
+import { createExitHold } from "../lib/presence";
 import { children as resolveChildren, createContext, createSignal, createUniqueId, omit, onSettled, Show, useContext } from "solid-js";
 import { ChevronDownIcon, ChevronRightIcon, MenuIcon, SidebarIcon, XIcon } from "../icons";
 import { cn } from "../lib/utils";
@@ -774,13 +775,14 @@ export function AppShellSidebarItem(props: AppShellSidebarItemProps) {
     </div>
   );
 
+  const subExiting = createExitHold(subOpen);
   return (
     <Show when={disclosure()} fallback={row}>
-      <KCollapsible open={subOpen()} onOpenChange={setSubOpen}>
+      <KCollapsible open={subOpen()} onOpenChange={setSubOpen} forceMount={subExiting()}>
         {row}
         <KCollapsible.Content
           id={subId}
-          class="overflow-hidden data-expanded:animate-collapsible-down data-expanded:duration-standard data-expanded:ease-ash data-closed:animate-collapsible-up data-closed:duration-quick data-closed:ease-exit motion-reduce:animate-none"
+          class="overflow-hidden data-expanded:animate-collapsible-down data-expanded:duration-standard data-expanded:ease-ash data-closed:animate-collapsible-up data-closed:duration-quick data-closed:ease-exit data-closed:fill-mode-forwards motion-reduce:animate-none"
         >
           <AppShellSidebarSub>{kids()}</AppShellSidebarSub>
         </KCollapsible.Content>
