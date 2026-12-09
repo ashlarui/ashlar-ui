@@ -2015,6 +2015,31 @@
    "meta": {
     "category": "Navigation"
    }
+  },
+  {
+   "name": "app-shell",
+   "type": "registry:ui",
+   "title": "App Shell",
+   "description": "Application frame: header, collapsible sidebar with icon rail, activity rail and main surface, in floating, inset and split layouts.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "locale-provider",
+    "tooltip"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/app-shell.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
   }
  ]
 }
