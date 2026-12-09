@@ -48,12 +48,15 @@ const files = item ? item.files.map((f) => ({ path: f.path.split("/").pop()!, so
 const install = item ? `pnpm dlx shadcn@latest add ${SITE}/r/${item.name}.json` : "";
 const Content = guide?.default;
 const category = item?.meta?.category ?? "Display";
+const RTL_CATEGORIES = new Set(["Forms", "Navigation", "Overlays", "Data"]);
+const showRtl = !!doc && (doc.rtl ?? RTL_CATEGORIES.has(category));
 const toc = doc
   ? [
       ...(doc.whenToUse || doc.whenNotToUse ? [{ depth: 2, slug: "when-to-use", text: t.whenToUse }] : []),
       ...(doc.examples.length ? [{ depth: 2, slug: "examples", text: t.examples }, ...doc.examples.map((e) => ({ depth: 3, slug: `example-${e.id}`, text: e.title }))] : []),
+      ...(showRtl ? [{ depth: 2, slug: "rtl", text: t.rtl }] : []),
       { depth: 2, slug: "api", text: t.api },
-      ...(doc.accessibility ? [{ depth: 2, slug: "accessibility", text: t.accessibility }] : []),
+      ...(doc.accessibility || doc.keyboard ? [{ depth: 2, slug: "accessibility", text: t.accessibility }] : []),
       ...(doc.notes?.length ? [{ depth: 2, slug: "notes", text: t.notes }] : []),
     ]
   : [];
@@ -155,6 +158,16 @@ const toc = doc
           </section>
         )}
 
+        {showRtl && (
+          <section id="rtl" class="flex scroll-mt-20 flex-col gap-3">
+            <h2 class="text-xl font-semibold tracking-tight">{t.rtl}</h2>
+            <p class="text-ui text-muted-foreground" set:html={inline(t.rtlNote)} />
+            <div dir="rtl" class="flex min-h-40 items-center justify-center rounded-xl bg-card p-8 shadow-raised">
+              <Demo client:visible id={item.name} />
+            </div>
+          </section>
+        )}
+
         {doc && (
           <section id="api" class="flex scroll-mt-20 flex-col gap-6">
             <h2 class="text-xl font-semibold tracking-tight">{t.api}</h2>
@@ -197,10 +210,32 @@ const toc = doc
           </section>
         )}
 
-        {doc?.accessibility && (
+        {(doc?.accessibility || doc?.keyboard) && (
           <section id="accessibility" class="flex scroll-mt-20 flex-col gap-4">
             <h2 class="text-xl font-semibold tracking-tight">{t.accessibility}</h2>
-            <ul class="flex flex-col gap-2 text-ui text-muted-foreground">{doc.accessibility.map((l) => <li class="flex gap-2"><span class="text-fg-tertiary">–</span><span set:html={inline(l)} /></li>)}</ul>
+            {doc.accessibility && <ul class="flex flex-col gap-2 text-ui text-muted-foreground">{doc.accessibility.map((l) => <li class="flex gap-2"><span class="text-fg-tertiary">–</span><span set:html={inline(l)} /></li>)}</ul>}
+            {doc.keyboard && (
+              <div class="overflow-x-auto rounded-xl bg-card shadow-raised">
+                <table class="w-full text-ui">
+                  <thead>
+                    <tr class="border-b border-border text-ui-sm text-muted-foreground">
+                      <th class="w-48 px-4 py-2 text-start font-medium">{t.keys}</th>
+                      <th class="px-4 py-2 text-start font-medium">{t.action}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {doc.keyboard.map((k) => (
+                      <tr class="border-b border-border-subtle align-top last:border-0">
+                        <td class="px-4 py-2.5 whitespace-nowrap">
+                          {k.keys.split(" + ").map((key, i) => <>{i > 0 && <span class="mx-1 text-fg-tertiary">+</span>}<kbd class="rounded-[4px] border border-border bg-secondary px-1.5 py-0.5 font-mono text-ui-xs">{key}</kbd></>)}
+                        </td>
+                        <td class="px-4 py-2.5 text-ui-sm text-muted-foreground" set:html={inline(k.action)} />
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
         )}
 

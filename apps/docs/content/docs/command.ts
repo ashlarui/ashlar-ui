@@ -14,6 +14,13 @@ export default {
     "↑ ↓ (or Ctrl+N / Ctrl+P) move, Enter runs the highlighted item; focus stays in the input.",
     `\`CommandDialog\` has a visually hidden title, "Command palette" by default.`,
   ],
+  keyboard: [
+    { keys: "↓", action: "Moves to the next item; wraps with `loop`." },
+    { keys: "↑", action: "Moves to the previous item." },
+    { keys: "Home", action: "Moves to the first item." },
+    { keys: "End", action: "Moves to the last item." },
+    { keys: "Enter", action: "Runs the highlighted item." },
+  ],
   usage: {
     imports: `import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"`,
     code: `<Command>
@@ -40,6 +47,8 @@ export default {
       title: "Dialog",
       description: "The same list in a centred dialog, opened with ⌘J here.",
     },
+    { id: "own-search", title: "Your own search", description: "Set `shouldFilter={false}` and filter the items yourself, for example from a server." },
+    { id: "on-select", title: "Acting on a choice", description: "`onSelect` runs on click and on Enter. Disabled items are skipped by the arrows." },
   ],
   notes: [
     {

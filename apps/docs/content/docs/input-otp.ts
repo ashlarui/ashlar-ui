@@ -13,6 +13,11 @@ export default {
     "One real input sits over the slots, so paste, the platform's one-time-code autofill and screen readers see a single field.",
     "Name it with `aria-label` or a Field label; the number of slots is its `maxlength`.",
   ],
+  keyboard: [
+    { keys: "0–9", action: "Fills the current slot and moves to the next." },
+    { keys: "Backspace", action: "Clears the last character and steps back." },
+    { keys: "⌘ + V", action: "Pastes a whole code across the slots; one-time-code autofill does the same." },
+  ],
   usage: {
     imports: "import { InputOTP, InputOTPGroup, InputOTPSlot } from \"@/components/ui/input-otp\"",
     code: `<InputOTP maxLength={4}>
@@ -34,6 +39,9 @@ export default {
       title: "Invalid",
       description: "Inside an invalid Field.",
     },
+    { id: "controlled", title: "Controlled", description: "Hold the code with `value` and `onChange`; clear it after a wrong attempt." },
+    { id: "alphanumeric", title: "Letters and digits", description: "`pattern` sets what each slot accepts; here a recovery code with letters." },
+    { id: "sizes", title: "Sizes" },
   ],
   api: [
     {

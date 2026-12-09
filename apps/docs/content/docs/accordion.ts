@@ -13,6 +13,16 @@ export default {
     "Each trigger is a button inside a heading, with `aria-expanded` and `aria-controls`.",
     "Up and Down move between triggers, Home and End jump to the first and last.",
   ],
+  keyboard: [
+    { keys: "Tab", action: "Moves to the next trigger or focusable element." },
+    { keys: "Enter", action: "Opens or closes the focused section." },
+    { keys: "Space", action: "Opens or closes the focused section." },
+    { keys: "↓", action: "Moves to the next trigger." },
+    { keys: "↑", action: "Moves to the previous trigger." },
+    { keys: "Home", action: "Moves to the first trigger." },
+    { keys: "End", action: "Moves to the last trigger." },
+  ],
+  rtl: true,
   usage: {
     imports: `import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "@/components/ui/accordion"`,
     code: `<Accordion collapsible>
@@ -22,7 +32,11 @@ export default {
   </AccordionItem>
 </Accordion>`,
   },
-  examples: [{ id: "multiple", title: "Multiple and ghost" }],
+  examples: [
+    { id: "multiple", title: "Multiple and ghost" },
+    { id: "icons", title: "Separated, with icons", description: "Give each trigger an `icon` and space the items apart for a settings page." },
+    { id: "controlled", title: "Controlled", description: "Hold the open items with `value` and `onChange` to open them from elsewhere." },
+  ],
   api: [
     {
       name: "Accordion",

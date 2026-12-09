@@ -15,11 +15,22 @@ export default {
     "← from the start of the field walks the chips, so Tab still moves straight on to the next control.",
     "Backspace on an empty field marks the last chip, a second press removes it; Escape empties the text.",
   ],
+  keyboard: [
+    { keys: "Enter", action: "Adds what you typed as a tag." },
+    { keys: ",", action: "Adds a tag; pasting a comma list adds each." },
+    { keys: "Tab", action: "Adds what you typed, then moves on." },
+    { keys: "Backspace", action: "In an empty input, marks the last tag; pressed again, removes it." },
+    { keys: "← →", action: "Moves between tags; Backspace or Delete removes the focused one." },
+  ],
   usage: {
     imports: `import { TagInput } from "@/components/ui/tag-input"`,
     code: `<TagInput aria-label="Keywords" value={tags()} onChange={setTags} />`,
   },
-  examples: [{ id: "keywords", title: "Keywords" }],
+  examples: [
+    { id: "keywords", title: "Keywords" },
+    { id: "controlled", title: "Controlled", description: "Hold the tags with `value` and `onChange`, here with suggestions to add in one click." },
+    { id: "limit", title: "A limit", description: "`max` stops adding past a count and says so." },
+  ],
   api: [
     {
       name: "TagInput",

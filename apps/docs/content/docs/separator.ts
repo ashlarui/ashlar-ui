@@ -11,6 +11,8 @@ export default {
       id: "list",
       title: "List",
     },
+    { id: "labelled", title: "With a label", description: "Put text or a control between two separators for a labelled break." },
+    { id: "menu", title: "In a list", description: "Separators split a list into groups without adding headings." },
   ],
   api: [
     {

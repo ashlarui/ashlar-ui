@@ -20,7 +20,11 @@ export default {
   <StatCardValue>$48,210</StatCardValue>
 </StatCard>`,
   },
-  examples: [],
+  examples: [
+    { id: "row", title: "A row of KPIs", description: "Four cards across, the usual top of a dashboard." },
+    { id: "sparkline", title: "Sparkline only", description: "Drop the delta when the trend line says enough." },
+    { id: "live", title: "Your own data", description: "Values are plain props, so a signal or a query result drives them directly." },
+  ],
   api: [
     {
       name: "StatCard",

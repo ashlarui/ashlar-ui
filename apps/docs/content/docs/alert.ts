@@ -23,7 +23,12 @@ export default {
   </AlertContent>
 </Alert>`,
   },
-  examples: [{ id: "variants", title: "Variants" }],
+  examples: [
+    { id: "variants", title: "Variants" },
+    { id: "sizes", title: "Small", description: "`size=\"sm\"` fits inside cards and forms." },
+    { id: "timed", title: "Timed dismissal", description: "Close it from your own code, for example after a few seconds." },
+    { id: "avatar", title: "With an avatar", description: "Swap the icon for an avatar when a person caused the event." },
+  ],
   api: [
     {
       name: "Alert",

@@ -20,7 +20,11 @@ export default {
     imports: `import { TimePicker } from "@/components/ui/time-picker"`,
     code: `<TimePicker aria-label="Start" value={time()} onChange={setTime} step={30} />`,
   },
-  examples: [{ id: "business-hours", title: "Business hours", description: "`min`, `max` and a 24-hour clock." }],
+  examples: [
+    { id: "business-hours", title: "Business hours", description: "`min`, `max` and a 24-hour clock." },
+    { id: "hour-cycle", title: "12 and 24 hour", description: "`hourCycle` overrides the locale's default." },
+    { id: "limits", title: "Limits and steps", description: "`min`, `max` and `step` (in minutes) shape the list and what typing accepts." },
+  ],
   api: [
     {
       name: "TimePicker",

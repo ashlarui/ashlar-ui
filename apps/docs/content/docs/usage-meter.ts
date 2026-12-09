@@ -9,11 +9,16 @@ export default {
   accessibility: [
     "A `meter` with its label, value and limit; past `warnAt` and `dangerAt` the state is spoken, not only coloured.",
   ],
+  rtl: true,
   usage: {
     imports: `import { UsageMeter } from "@/components/ui/usage-meter"`,
     code: `<UsageMeter label="Storage" value={12.4} max={50} unit="GB" />`,
   },
-  examples: [],
+  examples: [
+    { id: "thresholds", title: "Thresholds", description: "`warnAt` and `dangerAt` turn the bar amber and red as usage climbs." },
+    { id: "readouts", title: "Readouts and formatting", description: "Pick the value, a percentage or nothing; `formatOptions` formats it." },
+    { id: "plan", title: "Plan card", description: "Meters inside a billing card, the place they usually live." },
+  ],
   api: [
     {
       name: "UsageMeter",

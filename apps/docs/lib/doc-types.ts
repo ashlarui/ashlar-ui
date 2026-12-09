@@ -39,6 +39,10 @@ export type ComponentDoc = {
   whenNotToUse?: string[];
   /** How it reads to assistive technology and works from the keyboard, one line each. */
   accessibility?: string[];
+  /** Key table shown under Accessibility: keys as written on the keyboard, e.g. "Shift + Tab". */
+  keyboard?: { keys: string; action: string }[];
+  /** Show the default demo again inside `dir="rtl"`. On by default for interactive categories. */
+  rtl?: boolean;
   usage: { imports: string; code: string };
   /** Part tree, e.g. "Tabs\n└── TabsList". */
   composition?: string;

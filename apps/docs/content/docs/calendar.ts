@@ -15,6 +15,16 @@ export default {
     "Today's cell has `aria-current=date`; selected cells are `aria-selected`; ruled-out days are `aria-disabled` and stay in place.",
     "Paging and picking are announced through a polite live region.",
   ],
+  keyboard: [
+    { keys: "← →", action: "Moves one day; mirrored in right-to-left." },
+    { keys: "↑ ↓", action: "Moves one week." },
+    { keys: "Page Up", action: "Moves to the previous month." },
+    { keys: "Page Down", action: "Moves to the next month." },
+    { keys: "Shift + Page Up", action: "Moves back a year." },
+    { keys: "Home", action: "Moves to the start of the week." },
+    { keys: "End", action: "Moves to the end of the week." },
+    { keys: "Enter", action: "Selects the focused day." },
+  ],
   usage: {
     imports: `import { Calendar } from "@/components/ui/calendar"`,
     code: `<Calendar value={date()} onChange={setDate} />`,
@@ -22,6 +32,9 @@ export default {
   examples: [
     { id: "range", title: "Range", description: "Two months, with a preview while choosing the end." },
     { id: "disabled-days", title: "Disabled Days" },
+    { id: "two-months", title: "Two months", description: "`numberOfMonths={2}` for picking ranges that cross a month." },
+    { id: "limits", title: "Limits", description: "`min` and `max` bound the selectable days; the arrows stop at the edges." },
+    { id: "locale", title: "Locale and week start", description: "`locale` sets the month and weekday names; `weekStartsOn` the first column." },
   ],
   api: [
     {

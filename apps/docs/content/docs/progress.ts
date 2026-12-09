@@ -12,6 +12,7 @@ export default {
     "A `progressbar` with its value; the label names it.",
     "The indeterminate sweep becomes a static bar under reduced motion.",
   ],
+  rtl: true,
   usage: {
     imports: `import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress"`,
     code: `<Progress value={40}>
@@ -19,7 +20,12 @@ export default {
   <ProgressValue />
 </Progress>`,
   },
-  examples: [],
+  examples: [
+    { id: "sizes", title: "Sizes" },
+    { id: "tones", title: "Tones", description: "Tone follows meaning: warn near a limit, go red past it." },
+    { id: "value-label", title: "Custom value label", description: "`getValueLabel` sets what screen readers hear; the visible value can say the same." },
+    { id: "steps", title: "Upload list", description: "Several bars in a real list, each with its own state." },
+  ],
   api: [
     {
       name: "Progress",

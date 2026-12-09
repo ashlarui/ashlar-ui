@@ -17,6 +17,14 @@ export default {
     "The clear and open buttons have labels (`clearLabel`, `triggerLabel`) and are reachable by pointer; the keyboard does the same from the input.",
     "Inside a Field the label names the input and the description and error describe it.",
   ],
+  keyboard: [
+    { keys: "↓", action: "Opens the list, or moves to the next option." },
+    { keys: "↑", action: "Moves to the previous option." },
+    { keys: "Enter", action: "Picks the highlighted option and closes the list." },
+    { keys: "Esc", action: "Closes the list." },
+    { keys: "Home", action: "Moves the caret to the start of the input." },
+    { keys: "End", action: "Moves the caret to the end of the input." },
+  ],
   usage: {
     imports: `import { Combobox, ComboboxContent, ComboboxInput } from "@/components/ui/combobox"`,
     code: `<Combobox options={["Apple", "Pear"]} placeholder="Fruit">
@@ -31,6 +39,9 @@ export default {
   examples: [
     { id: "sizes", title: "Sizes" },
     { id: "starts-with", title: "Starts-with filter", description: "`defaultFilter` is `contains` unless you pass `startsWith`, `endsWith` or a function." },
+    { id: "sections", title: "Sections", description: "Group options with `optionGroupChildren` and render each heading with `ComboboxLabel`." },
+    { id: "controlled", title: "Controlled", description: "Hold the value with `value` and `onChange`, here mirrored in a sentence and reset from a button." },
+    { id: "custom-items", title: "Custom rows", description: "`itemComponent` renders each row; keep `ComboboxItem` as the wrapper so selection and focus still work." },
   ],
   api: [
     {

@@ -1,6 +1,11 @@
 import type { ComponentDoc } from "@/lib/doc-types";
 
 export default {
+  keyboard: [
+    { keys: "Esc", action: "Closes the dialog and returns focus to the trigger." },
+    { keys: "Tab", action: "Moves to the next focusable element, staying inside the dialog." },
+    { keys: "Shift + Tab", action: "Moves to the previous focusable element, staying inside." },
+  ],
   usage: {
     imports: `import {
   Dialog,
@@ -51,6 +56,9 @@ export default {
       id: "long-content",
       title: "Long Content",
     },
+    { id: "confirm-typing", title: "Confirm by typing", description: "For actions that can't be undone, ask for the name before enabling the button." },
+    { id: "sizes", title: "Sizes", description: "`size` on `DialogContent`: `sm` for confirmations, `md` for forms, `lg` for previews." },
+    { id: "controlled", title: "Controlled", description: "Hold `open` yourself to open it from code, for example after a save fails." },
   ],
   notes: [
     {

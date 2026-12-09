@@ -17,7 +17,12 @@ export default {
     imports: `import { Avatar, AvatarGroup } from "@/components/ui/avatar"`,
     code: `<Avatar name="Mara Lindqvist" src="/mara.jpg" status="online" />`,
   },
-  examples: [{ id: "sizes", title: "Sizes" }],
+  examples: [
+    { id: "sizes", title: "Sizes" },
+    { id: "tints", title: "Initial tints", description: "Each name gets the same tint every time; pass `seed` to keep it across renames." },
+    { id: "photo", title: "Photo and fallback", description: "Initials show while the picture loads, and stay if it fails." },
+    { id: "shapes", title: "Shapes and presence" },
+  ],
   api: [
     {
       name: "Avatar",

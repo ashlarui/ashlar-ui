@@ -16,6 +16,14 @@ export default {
     "↑ ↓ step, Page Up/Down step by `largeStep`, Home and End jump to min and max.",
     "− and + are labelled buttons (`labels`); at a limit they switch off.",
   ],
+  keyboard: [
+    { keys: "↑", action: "Adds one step." },
+    { keys: "↓", action: "Takes away one step." },
+    { keys: "Page Up", action: "Adds a large step." },
+    { keys: "Page Down", action: "Takes away a large step." },
+    { keys: "Home", action: "Jumps to the minimum." },
+    { keys: "End", action: "Jumps to the maximum." },
+  ],
   usage: {
     imports: `import { NumberInput } from "@/components/ui/number-input"`,
     code: `<NumberInput aria-label="Retries" min={0} max={10} value={retries()} onChange={setRetries} />`,
@@ -23,6 +31,9 @@ export default {
   examples: [
     { id: "sizes", title: "Sizes" },
     { id: "percent", title: "Percent", description: "`formatOptions` formats the value once you leave the field." },
+    { id: "limits", title: "Limits and steps", description: "`min`, `max`, `step` and `largeStep` (Page Up and Down). Out-of-range typing snaps back on blur." },
+    { id: "currency", title: "Currency and units", description: "`formatOptions` passes through to `Intl.NumberFormat`." },
+    { id: "states", title: "States" },
   ],
   api: [
     {

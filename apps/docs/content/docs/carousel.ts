@@ -10,6 +10,7 @@ export default {
     'A `region` with `aria-roledescription="carousel"`; each slide says "slide 2 of 3".',
     "Left and Right step slides; the arrow and dot buttons are labelled.",
   ],
+  rtl: true,
   usage: {
     imports: `import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"`,
     code: `<Carousel>
@@ -19,7 +20,10 @@ export default {
   <CarouselPrevious /> <CarouselNext />
 </Carousel>`,
   },
-  examples: [],
+  examples: [
+    { id: "cards", title: "Several per view", description: "Size items with a basis class to show more than one at a time." },
+    { id: "loop", title: "Looping, with an index", description: "`loop` wraps from the last item to the first; `onIndexChange` reports where you are." },
+  ],
   api: [
     {
       name: "Carousel",
