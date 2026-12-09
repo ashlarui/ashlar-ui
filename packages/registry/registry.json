@@ -2146,6 +2146,126 @@
    "meta": {
     "category": "Forms"
    }
+  },
+  {
+   "name": "rating",
+   "type": "registry:ui",
+   "title": "Rating",
+   "description": "Stars from 1 to max, or thumbs up and down.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/rating.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "tag-input",
+   "type": "registry:ui",
+   "title": "Tag Input",
+   "description": "Free-form values that become removable chips.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/tag-input.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "time-picker",
+   "type": "registry:ui",
+   "title": "Time Picker",
+   "description": "An editable combobox for a time of day.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "combobox",
+    "date-picker",
+    "field",
+    "select"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/time-picker.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "number-input",
+   "type": "registry:ui",
+   "title": "Number Input",
+   "description": "A number field with step buttons, bounds, prefix and unit.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/number-input.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "filter-menu",
+   "type": "registry:ui",
+   "title": "Filter Menu",
+   "description": "Groups of filter options with the picks shown as chips.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/filter-menu.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
   }
  ]
 }
