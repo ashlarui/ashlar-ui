@@ -1918,6 +1918,32 @@
    "meta": {
     "category": "Foundations"
    }
+  },
+  {
+   "name": "outline",
+   "type": "registry:ui",
+   "title": "Outline",
+   "description": "The page's headings beside the article, with a track that lights the section being read.",
+   "dependencies": [
+    "@kobalte/core",
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "button",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/outline.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
   }
  ]
 }
