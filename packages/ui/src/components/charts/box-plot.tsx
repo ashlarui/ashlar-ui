@@ -2,7 +2,7 @@ import { createMemo, For } from "solid-js";
 import { quantileSorted } from "d3-array";
 import { chartVars, isFiniteNumber, num, useChart, useChartHover, type Row } from "./chart";
 
-export interface BoxPlotStats {
+export type BoxPlotStats = {
   min: number;
   q1: number;
   median: number;
