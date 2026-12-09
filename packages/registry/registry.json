@@ -1491,6 +1491,57 @@
    "meta": {
     "category": "Charts"
    }
+  },
+  {
+   "name": "particle-line",
+   "type": "registry:ui",
+   "title": "Particle Line",
+   "description": "A line that draws itself in with particles, for a headline series.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart",
+    "line-chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/particle-line.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/particle-line.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "choropleth-chart",
+   "type": "registry:ui",
+   "title": "Choropleth Chart",
+   "description": "Shades regions on a map by a value, with optional markers and zoom.",
+   "dependencies": [
+    "d3-geo"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/choropleth-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/choropleth-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
   }
  ]
 }

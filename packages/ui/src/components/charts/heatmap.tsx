@@ -90,12 +90,14 @@ export function Heatmap(props: HeatmapProps) {
   const extent = createMemo(() => {
     let maxAbs = 0;
     let max = 0;
+    let min = 0;
     for (const d of days()) {
       if (d.value == null) continue;
       maxAbs = Math.max(maxAbs, Math.abs(d.value));
       max = Math.max(max, d.value);
+      min = Math.min(min, d.value);
     }
-    return { maxAbs, max };
+    return { maxAbs, max, min };
   });
   const levels = () => props.levels ?? 4;
   const shade = (color: string, level: number) => `color-mix(in oklab, ${color} ${Math.round((level / levels()) * 85 + 15)}%, transparent)`;
@@ -156,11 +158,11 @@ export function Heatmap(props: HeatmapProps) {
     if (props.showLegend === false) return [];
     const f = (v: number) => fmt(Math.round(v));
     if (props.scale === "diverging") {
-      const m = extent().maxAbs;
+      const { min, max } = extent();
       return [
-        { key: "loss", label: `Loss to ${f(-m)}`, color: shade(props.negativeColor ?? chartVars.negative, levels()) },
+        { key: "loss", label: `Loss to ${f(min)}`, color: shade(props.negativeColor ?? chartVars.negative, levels()) },
         { key: "none", label: "None", color: "var(--fill-active)" },
-        { key: "gain", label: `Gain to ${f(m)}`, color: shade(props.positiveColor ?? chartVars.positive, levels()) },
+        { key: "gain", label: `Gain to ${f(max)}`, color: shade(props.positiveColor ?? chartVars.positive, levels()) },
       ];
     }
     return [
