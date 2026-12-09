@@ -2217,7 +2217,31 @@
     }
    ],
    "meta": {
-    "category": "Display"
+    "category": "Agents"
+   }
+  },
+  {
+   "name": "agent-log",
+   "type": "registry:ui",
+   "title": "Agent Log",
+   "description": "A log of agent steps that draws itself down the page as they arrive.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion",
+    "icons",
+    "text-shimmer",
+    "thinking-loader"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/agent-log.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Agents"
    }
   },
   {

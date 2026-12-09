@@ -12,6 +12,7 @@ export const CATEGORIES = [
   "Motion",
   "Data",
   "Charts",
+  "Agents",
   "Blocks",
 ] as const;
 
