@@ -67,6 +67,8 @@ export function optionText<O>(option: O, key?: OptionKey<O>): string {
 }
 
 const SelectTextContext = createContext<(option: unknown) => string>((o) => optionText(o));
+// Kobalte names the trigger only from an aria-label on the trigger itself, so the root hands its label down.
+const SelectLabelContext = createContext<() => string | undefined>(() => undefined);
 
 // Kobalte's root props are a union over single and multiple selection; keep them as is.
 export type SelectProps<Option, OptGroup = never> = SelectRootProps<Option, OptGroup> & {
@@ -75,18 +77,21 @@ export type SelectProps<Option, OptGroup = never> = SelectRootProps<Option, OptG
   size?: ControlSize;
   /** Marks the trigger invalid (destructive ring). Inside an invalid Field this is on already. */
   invalid?: boolean;
+  /** Accessible name when there is no visible label. Goes on the trigger, followed by the current value. */
+  "aria-label"?: string;
 };
 
 export function Select<Option, OptGroup = never>(props: SelectProps<Option, NoInfer<OptGroup>>) {
   const outer = useContext(ControlSizeContext);
   const field = useField();
   const text = (o: unknown) => optionText(o, props.optionTextValue as OptionKey<unknown>);
-  const rest = omit(props as SelectProps<Option, OptGroup> & { itemComponent?: unknown }, "size", "invalid", "itemComponent", "gutter", "sameWidth");
+  const rest = omit(props as SelectProps<Option, OptGroup> & { itemComponent?: unknown }, "size", "invalid", "itemComponent", "gutter", "sameWidth", "aria-label");
   const ItemComponent = (p: { item: { rawValue: Option; textValue: string } & object }) =>
     (props.itemComponent as ((p: unknown) => JSX.Element) | undefined)?.(p) ?? <SelectItem item={p.item}>{p.item.textValue}</SelectItem>;
   return (
     <ControlSizeContext value={props.size ?? outer}>
       <SelectTextContext value={text}>
+        <SelectLabelContext value={() => props["aria-label"]}>
         <KSelect
           gutter={props.gutter ?? 6}
           sameWidth={props.sameWidth ?? true}
@@ -97,6 +102,7 @@ export function Select<Option, OptGroup = never>(props: SelectProps<Option, NoIn
           itemComponent={ItemComponent as any}
           {...(rest as any)}
         />
+        </SelectLabelContext>
       </SelectTextContext>
     </ControlSizeContext>
   );
@@ -107,10 +113,12 @@ export type SelectTriggerProps = KobalteAttrs<JSX.ButtonHTMLAttributes<HTMLButto
 export function SelectTrigger(props: SelectTriggerProps) {
   const size = useControlSize(() => props.size);
   const field = useFieldControl();
+  const label = useContext(SelectLabelContext);
   const rest = omit(props, "class", "size", "children");
   return (
     <KSelect.Trigger
       data-slot="select-trigger"
+      aria-label={label()}
       data-size={size()}
       id={field.id}
       aria-describedby={field["aria-describedby"]}
