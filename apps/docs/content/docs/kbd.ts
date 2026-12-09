@@ -20,7 +20,8 @@ export default {
     {
       id: "keys",
       title: "Named keys",
-      description: "`keys` draws modifiers for the reader's platform and spells them out for screen readers.",
+      description:
+        "`keys` draws modifiers for the reader's platform and spells them out for screen readers.",
     },
   ],
   notes: [
@@ -44,12 +45,13 @@ export default {
           name: "keys",
           type: "string | string[]",
           description:
-            "Named keys such as `[\"mod\", \"K\"]`. `mod` is ⌘ on a Mac and Ctrl elsewhere; screen readers hear the spelled-out names.",
+            'Named keys such as `["mod", "K"]`. `mod` is ⌘ on a Mac and Ctrl elsewhere; screen readers hear the spelled-out names.',
         },
         {
           name: "platform",
           type: `"mac" | "other"`,
-          description: "Draw the keys for a Mac or for Windows and Linux. Detected when left out.",
+          description:
+            "Draw the keys for a Mac or for Windows and Linux. Detected when left out.",
         },
       ],
     },

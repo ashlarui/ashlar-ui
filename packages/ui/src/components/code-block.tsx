@@ -79,13 +79,14 @@ export function CodeCopyButton(props: CodeCopyButtonProps) {
         props.class,
       )}
     >
-      <Show when={copied()} keyed>
-        {(on) => {
+      {/* Keyed on a truthy string so the icon remounts (and animates) on every change, false included. */}
+      <Show when={copied() ? "copied" : "idle"} keyed>
+        {(state) => {
           const skip = first;
           first = false;
           return (
             <span ref={skip ? undefined : swapIn()} class="grid place-items-center">
-              {on ? <CheckIcon class="size-3.5" /> : <CopyIcon class="size-3.5" />}
+              {state === "copied" ? <CheckIcon class="size-3.5" /> : <CopyIcon class="size-3.5" />}
             </span>
           );
         }}

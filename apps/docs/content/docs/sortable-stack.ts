@@ -9,7 +9,7 @@ export default {
     "Moving items between columns: use a board.",
   ],
   accessibility: [
-    "Handles are buttons: Space picks up, arrows move, Space drops, Escape cancels.",
+    "Handles are buttons named after their row and position; Up and Down move the row, Home and End send it to the ends, and focus stays on it.",
     "Each move is announced to screen readers; Undo restores the last order.",
   ],
   usage: {

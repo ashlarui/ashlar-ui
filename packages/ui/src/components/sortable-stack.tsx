@@ -225,13 +225,13 @@ export function SortableStackItem(props: JSX.HTMLAttributes<HTMLLIElement> & { i
   const stack = useStack("SortableStackItem");
   const [dragging, setDragging] = createSignal(false);
   let el!: HTMLLIElement;
+  onCleanup(() => el && stack.unregister(props.id, el));
   return (
     <ItemContext value={{ id: props.id, dragging, start: (e) => stack.drag(props.id, el, e, setDragging) }}>
       <li
         ref={(node) => {
           el = node;
           stack.register(props.id, node);
-          onCleanup(() => stack.unregister(props.id, node));
         }}
         data-slot="sortable-stack-item"
         data-dragging={dragging() ? "" : undefined}

@@ -146,34 +146,38 @@ export function NumberTicker(props: NumberTickerProps) {
     },
   );
 
-  const Column = (p: { key: string }) => (
-    <span
-      data-slot="number-ticker-digit"
-      class={cn(
-        "inline-block h-[1.15em] overflow-hidden [mask-image:linear-gradient(transparent,black_14%,black_86%,transparent)]",
-        props.digitClass,
-      )}
-      ref={(el: HTMLSpanElement) => {
-        // A column that shows up later (9,999 → 10,000) drops in.
-        if (mounted && !reducedMotion())
-          el.animate([{ opacity: 0, transform: "translateY(-35%)" }, { opacity: 1, transform: "none" }], {
-            duration: DURATION.slow * 1000,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-          });
-      }}
-    >
+  const Column = (p: { key: string }) => {
+    let stack: HTMLSpanElement | undefined;
+    onCleanup(() => stack && stacks.get(p.key) === stack && stacks.delete(p.key));
+    return (
       <span
-        class="flex flex-col will-change-transform"
+        data-slot="number-ticker-digit"
+        class={cn(
+          "inline-block h-[1.15em] overflow-hidden [mask-image:linear-gradient(transparent,black_14%,black_86%,transparent)]",
+          props.digitClass,
+        )}
         ref={(el: HTMLSpanElement) => {
-          stacks.set(p.key, el);
-          place(el, rolls.get(p.key)?.pos ?? 0);
-          onCleanup(() => stacks.get(p.key) === el && stacks.delete(p.key));
+          // A column that shows up later (9,999 → 10,000) drops in.
+          if (mounted && !reducedMotion())
+            el.animate([{ opacity: 0, transform: "translateY(-35%)" }, { opacity: 1, transform: "none" }], {
+              duration: DURATION.slow * 1000,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            });
         }}
       >
-        <For each={CELLS}>{(n) => <span class="block h-[1.15em] text-center">{n}</span>}</For>
+        <span
+          class="flex flex-col will-change-transform"
+          ref={(el: HTMLSpanElement) => {
+            stack = el;
+            stacks.set(p.key, el);
+            place(el, rolls.get(p.key)?.pos ?? 0);
+          }}
+        >
+          <For each={CELLS}>{(n) => <span class="block h-[1.15em] text-center">{n}</span>}</For>
+        </span>
       </span>
-    </span>
-  );
+    );
+  };
 
   return (
     <span

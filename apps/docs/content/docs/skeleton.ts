@@ -13,7 +13,8 @@ export default {
     {
       id: "sheen",
       title: "Sheen and SkeletonGroup",
-      description: "Every sheen skeleton on the page sweeps in step; the group announces loading once.",
+      description:
+        "Every sheen skeleton on the page sweeps in step; the group announces loading once.",
     },
   ],
   notes: [
@@ -38,7 +39,8 @@ export default {
         {
           name: "animation",
           type: `"pulse" | "sheen" | "none"`,
-          description: "Pulse fades the fill; sheen sweeps a band of light across it. Both stop under reduced motion.",
+          description:
+            "Pulse fades the fill; sheen sweeps a band of light across it. Both stop under reduced motion.",
           default: `"pulse"`,
         },
         {
@@ -51,7 +53,8 @@ export default {
     },
     {
       name: "SkeletonGroup",
-      description: "A `status` region around skeletons that names what is loading and fades them in after a short delay.",
+      description:
+        "A `status` region around skeletons that names what is loading and fades them in after a short delay.",
       extends: "div",
       props: [
         {
