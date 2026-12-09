@@ -20,15 +20,6 @@ importers:
 
   apps/docs:
     dependencies:
-      '@astrojs/markdown-remark':
-        specifier: ^7.3.10
-        version: 7.3.10
-      '@astrojs/mdx':
-        specifier: ^8.1.6
-        version: 8.1.6(@astrojs/markdown-remark@7.3.10)(@astrojs/markdown-satteri@0.4.10)(astro@7.4.14(@astrojs/markdown-remark@7.3.10)(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      '@astrojs/solid-js':
-        specifier: ^8.0.0
-        version: 8.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(solid-js@2.0.5)(yaml@2.9.1)
       '@ashlar-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -38,6 +29,15 @@ importers:
       '@ashlar-ui/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@astrojs/markdown-remark':
+        specifier: ^7.3.10
+        version: 7.3.10
+      '@astrojs/mdx':
+        specifier: ^8.1.6
+        version: 8.1.6(@astrojs/markdown-remark@7.3.10)(@astrojs/markdown-satteri@0.4.10)(astro@7.4.14(@astrojs/markdown-remark@7.3.10)(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@astrojs/solid-js':
+        specifier: ^8.0.0
+        version: 8.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(solid-js@2.0.5)(yaml@2.9.1)
       '@solidjs/web':
         specifier: ^2.0.5
         version: 2.0.5(solid-js@2.0.5)
@@ -78,9 +78,6 @@ importers:
 
   packages/tokens:
     dependencies:
-      '@fontsource-variable/jetbrains-mono':
-        specifier: ^5.3.0
-        version: 5.3.1
       '@fontsource-variable/newsreader':
         specifier: ^5.3.0
         version: 5.3.1
@@ -90,6 +87,9 @@ importers:
       '@fontsource-variable/source-serif-4':
         specifier: ^5.3.1
         version: 5.3.2
+      '@fontsource/maple-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
       tailwindcss:
         specifier: ^4.1.0
         version: 4.3.5
@@ -99,12 +99,12 @@ importers:
 
   packages/ui:
     dependencies:
-      '@kobalte/core':
-        specifier: ^2.1.0
-        version: 2.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@ashlar-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@kobalte/core':
+        specifier: ^2.1.0
+        version: 2.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
       '@tanstack/table-core':
         specifier: ^9.3.1
         version: 9.3.1
@@ -638,9 +638,6 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource-variable/jetbrains-mono@5.3.1':
-    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
-
   '@fontsource-variable/newsreader@5.3.1':
     resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
 
@@ -649,6 +646,9 @@ packages:
 
   '@fontsource-variable/source-serif-4@5.3.2':
     resolution: {integrity: sha512-Ln8jJcT7PsLnzDs2t3VdebJxi6VLGaRdHSpeuKq5rAj3i4hBLloJtC66t087eMi3SolETmmXKEh8XsmdmLopAg==}
+
+  '@fontsource/maple-mono@5.3.1':
+    resolution: {integrity: sha512-gbUpD7d6uPjwp/yoMRNsKZKTK9MLmt1kNvJGdKmlgT3fdzBZ01oDzCaps4suvgXj2HhIChdocD3ZXgXTDeePHQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3370,13 +3370,13 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource-variable/jetbrains-mono@5.3.1': {}
-
   '@fontsource-variable/newsreader@5.3.1': {}
 
   '@fontsource-variable/noto-serif-sc@5.3.2': {}
 
   '@fontsource-variable/source-serif-4@5.3.2': {}
+
+  '@fontsource/maple-mono@5.3.1': {}
 
   '@img/colour@1.1.0':
     optional: true
