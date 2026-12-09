@@ -1546,6 +1546,504 @@
    }
   },
   {
+   "name": "tabs",
+   "type": "registry:ui",
+   "title": "Tabs",
+   "description": "Switches between panels of related content in one place.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/tabs.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "breadcrumb",
+   "type": "registry:ui",
+   "title": "Breadcrumb",
+   "description": "Shows where the current page sits in a hierarchy, folding long trails into a menu.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/breadcrumb.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "nav-menu",
+   "type": "registry:lib",
+   "title": "Navigation menu parts",
+   "description": "Styled dropdown-menu parts shared by navigation components.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/lib/nav-menu.tsx",
+     "type": "registry:lib",
+     "target": "components/ui/nav-menu.tsx"
+    }
+   ]
+  },
+  {
+   "name": "locale-provider",
+   "type": "registry:ui",
+   "title": "Locale Provider",
+   "description": "Sets the language of every built-in component label, with per-key overrides.",
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/locale-provider.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Foundations"
+   }
+  },
+  {
+   "name": "pagination",
+   "type": "registry:ui",
+   "title": "Pagination",
+   "description": "Moves through pages of a list or table, with a range summary and rows-per-page choice.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "button",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/pagination.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "sidebar-nav",
+   "type": "registry:ui",
+   "title": "Sidebar Nav",
+   "description": "Compact text navigation with search, collapsible sections, groups and page rows.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "kbd",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/sidebar-nav.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "search-button",
+   "type": "registry:ui",
+   "title": "Search Button",
+   "description": "A field-shaped button that opens your search or command palette.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "kbd",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/search-button.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "tab-bar",
+   "type": "registry:ui",
+   "title": "Tab Bar",
+   "description": "Bottom navigation for phones: icons above labels, with badges.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/tab-bar.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "toolbar",
+   "type": "registry:ui",
+   "title": "Toolbar",
+   "description": "A roving-focus row of actions and toggles.",
+   "dependencies": [
+    "@kobalte/core",
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/toolbar.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "menubar",
+   "type": "registry:ui",
+   "title": "Menubar",
+   "description": "A row of menus, as in a desktop app's title bar.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/menubar.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "navigation-menu",
+   "type": "registry:ui",
+   "title": "Navigation Menu",
+   "description": "Site navigation with panels of links that open from a header.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/navigation-menu.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "user-menu",
+   "type": "registry:ui",
+   "title": "User Menu",
+   "description": "The signed-in user's avatar and name, opening the account menu with optional setup progress.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/user-menu.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "workspace-switcher",
+   "type": "registry:ui",
+   "title": "Workspace Switcher",
+   "description": "The current workspace's mark and name at the top of a sidebar, opening a menu of the others.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/workspace-switcher.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "version-switcher",
+   "type": "registry:ui",
+   "title": "Version Switcher",
+   "description": "A docs version picker whose options link to the same page in each release.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu",
+    "locale-provider",
+    "badge",
+    "button"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/version-switcher.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "locale-switcher",
+   "type": "registry:ui",
+   "title": "Locale Switcher",
+   "description": "A header control listing the site's languages, each a link labelled in its own language.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu",
+    "locale-provider",
+    "button"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/locale-switcher.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Foundations"
+   }
+  },
+  {
+   "name": "brand-icon",
+   "type": "registry:ui",
+   "title": "Brand Icon",
+   "description": "A third-party logo at icon size, in its own colours or the current text colour, with light and dark pairs.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/brand-icon.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Foundations"
+   }
+  },
+  {
+   "name": "outline",
+   "type": "registry:ui",
+   "title": "Outline",
+   "description": "The page's headings beside the article, with a track that lights the section being read.",
+   "dependencies": [
+    "@kobalte/core",
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "button",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/outline.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "file-tree",
+   "type": "registry:ui",
+   "title": "File Tree",
+   "description": "Files and folders like an editor's explorer, with guides, typeahead and tree keyboard navigation.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/file-tree.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "preview-rail",
+   "type": "registry:ui",
+   "title": "Preview Rail",
+   "description": "A rail of ticks that grow into a pyramid under the pointer, with a preview card gliding alongside.",
+   "dependencies": [
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/preview-rail.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "tab-strip",
+   "type": "registry:ui",
+   "title": "Tab Strip",
+   "description": "A document tab bar: closable, reorderable tabs that scroll sideways with faded edges.",
+   "dependencies": [
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/tab-strip.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
+   "name": "app-shell",
+   "type": "registry:ui",
+   "title": "App Shell",
+   "description": "Application frame: header, collapsible sidebar with icon rail, activity rail and main surface, in floating, inset and split layouts.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "locale-provider",
+    "tooltip"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/app-shell.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
+  },
+  {
    "name": "popover",
    "type": "registry:ui",
    "title": "Popover",

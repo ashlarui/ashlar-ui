@@ -5,6 +5,7 @@
   "license": "MIT",
   "exports": {
     "./icons": "./src/icons/index.tsx",
+    "./lib/nav-menu": "./src/lib/nav-menu.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./components/*": "./src/components/*.tsx"
   },
