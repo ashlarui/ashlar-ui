@@ -12,7 +12,7 @@ export default {
     "Long-running progress with details: use a progress panel.",
   ],
   accessibility: [
-    `Toasts sit in a labelled region ("Notifications"); F8 moves focus to them.`,
+    `Toasts sit in a labelled region ("Notifications"); Alt+T moves focus to the newest.`,
     "Each toast is announced politely; errors are announced with high priority.",
     "Timers pause while the pointer is over the region or focus is inside it.",
     "Esc closes the focused toast; each toast has a labelled close button.",
@@ -48,7 +48,7 @@ toast.success("Saved", { description: "Your changes are live." })`,
   notes: [
     {
       title: "Motion",
-      body: "Toasts rise into place, swipe away toward the edge they sit on, and fade on close. With reduced motion they only appear and disappear.",
+      body: "Toasts pile up with the newest in front and two older ones peeking out behind, smaller. Hover or focus the pile and it fans out into a list, pausing every timer. A new toast rises from the edge; a closing one sinks and fades where it stands while the rest close the gap; a swipe follows the pointer and flings it off past the edge. When a loading toast settles, its new icon pops in. With reduced motion toasts only fade.",
     },
     {
       title: "One region",
@@ -75,7 +75,13 @@ toast.success("Saved", { description: "Your changes are live." })`,
           name: "limit",
           type: "number",
           default: "3",
-          description: "Toasts visible at once; others wait.",
+          description: "Toasts shown at once; older ones wait out of sight.",
+        },
+        {
+          name: "expand",
+          type: "boolean",
+          default: "false",
+          description: "Keep the pile fanned out as a list.",
         },
         {
           name: "label",
@@ -85,7 +91,8 @@ toast.success("Saved", { description: "Your changes are live." })`,
         {
           name: "hotkey",
           type: "string[]",
-          default: `["F8"]`,
+          default: `["altKey", "KeyT"]`,
+          description: "Modifier keys and a key code that move focus to the toasts.",
         },
       ],
     },

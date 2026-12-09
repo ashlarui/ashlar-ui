@@ -3365,12 +3365,10 @@
    "type": "registry:ui",
    "title": "Toast",
    "description": "Short notifications from anywhere, with types, actions and promises.",
-   "dependencies": [
-    "@kobalte/core"
-   ],
    "registryDependencies": [
     "utils",
-    "icons"
+    "icons",
+    "motion"
    ],
    "files": [
     {
