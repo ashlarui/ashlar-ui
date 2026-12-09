@@ -4306,6 +4306,102 @@
    "meta": {
     "category": "Forms"
    }
+  },
+  {
+   "name": "close-button",
+   "type": "registry:ui",
+   "title": "Close Button",
+   "description": "The small × that closes a dialog, panel, tab or notice.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/close-button.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "search-field",
+   "type": "registry:ui",
+   "title": "Search Field",
+   "description": "A search input with a clear button, a loading state and Escape to clear.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "field",
+    "locale-provider",
+    "spinner"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/search-field.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "tag-group",
+   "type": "registry:ui",
+   "title": "Tag Group",
+   "description": "A row of tags to filter by, pick from or remove, with arrow-key navigation.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/tag-group.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "file-upload",
+   "type": "registry:ui",
+   "title": "File Upload",
+   "description": "A drop zone and file list that checks type, size and count.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/file-upload.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
   }
  ]
 }
