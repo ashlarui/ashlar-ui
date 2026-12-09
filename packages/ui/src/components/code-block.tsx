@@ -18,7 +18,7 @@ import { ScrollArea } from "./scroll-area";
 export function useCopy(timeout = 1600) {
   const [copied, setCopied] = createSignal(false);
   let timer: number | undefined;
-  onCleanup(() => window.clearTimeout(timer));
+  onCleanup(() => clearTimeout(timer));
   async function copy(text: string) {
     try {
       await navigator.clipboard?.writeText(text);

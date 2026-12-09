@@ -1,6 +1,6 @@
 import { Dialog as KDialog } from "@kobalte/core/dialog";
 import type { JSX } from "@solidjs/web";
-import { Show, createEffect, createSignal, untrack, createUniqueId, onCleanup, onSettled, omit } from "solid-js";
+import { Show, createEffect, createSignal, untrack, createUniqueId, onSettled, omit } from "solid-js";
 import { animate } from "motion";
 import { MinusIcon, PlusIcon, XIcon } from "../icons";
 import { DURATION, EASE_OUT, reducedMotion } from "../lib/motion";
@@ -419,7 +419,7 @@ export function ImageZoom(props: ImageZoomProps) {
     if (mounted() && !stage()) setStage(measure());
     const onResize = () => stage() && setStage({ ...stage()!, box: measure().box });
     window.addEventListener("resize", onResize);
-    onCleanup(() => window.removeEventListener("resize", onResize));
+    return () => window.removeEventListener("resize", onResize);
   });
 
   const enter = (el: HTMLDivElement) => {
