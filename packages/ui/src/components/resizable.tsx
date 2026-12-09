@@ -98,8 +98,8 @@ export function ResizablePanel(props: ResizablePanelProps) {
       panelId={props.id}
       data-slot="resizable-panel"
       initialSize={toKobalte(props.defaultSize)}
-      minSize={toKobalte(props.minSize)}
-      maxSize={toKobalte(props.maxSize)}
+      minSize={toKobalte(props.minSize) ?? 0}
+      maxSize={toKobalte(props.maxSize) ?? 1}
       collapsible={props.collapsible}
       collapsedSize={toKobalte(props.collapsedSize)}
       onCollapse={() => props.onCollapsedChange?.(true)}

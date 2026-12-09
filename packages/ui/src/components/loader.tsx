@@ -20,22 +20,26 @@ type Reduce = "keep" | "fade" | "hide";
 
 /** Starts one looping part once it is in the DOM; `phase` (0–1) is how far into the loop it starts late. */
 function loop(frames: Keyframe[], duration: number, easing: string, phase = 0, reduce: Reduce = "fade") {
-  return (el: Element) => {
-    onSettled(() => {
-      const reduced = reducedMotion();
-      if (reduced && reduce === "hide") {
-        (el as HTMLElement).style.display = "none";
-        return;
-      }
-      const fade = reduced && reduce === "fade";
-      const a = el.animate(fade ? [{ opacity: 1 }, { opacity: 0.35 }, { opacity: 1 }] : frames, {
-        duration: (fade ? Math.max(duration, 1.4) : duration) * 1000,
-        easing: fade ? IN_OUT : easing,
-        iterations: Infinity,
-        delay: phase ? -(1 - phase) * duration * 1000 : 0,
-      });
-      return () => a.cancel();
+  // Created here, in the render that asks for the ref: a ref callback cannot create effects.
+  let el: Element | undefined;
+  onSettled(() => {
+    if (!el) return;
+    const reduced = reducedMotion();
+    if (reduced && reduce === "hide") {
+      (el as HTMLElement).style.display = "none";
+      return;
+    }
+    const fade = reduced && reduce === "fade";
+    const a = el.animate(fade ? [{ opacity: 1 }, { opacity: 0.35 }, { opacity: 1 }] : frames, {
+      duration: (fade ? Math.max(duration, 1.4) : duration) * 1000,
+      easing: fade ? IN_OUT : easing,
+      iterations: Infinity,
+      delay: phase ? -(1 - phase) * duration * 1000 : 0,
     });
+    return () => a.cancel();
+  });
+  return (node: Element) => {
+    el = node;
   };
 }
 

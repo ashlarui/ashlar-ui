@@ -37,14 +37,25 @@ export function TextShimmer(props: TextShimmerProps) {
   let el!: HTMLElement;
   const geometry = () => bandGeometry(props.spread ?? 14);
   const at = (offset: number) => `${(50 + offset).toFixed(2)}%`;
+  /* A moving alpha mask rather than background-clip: text, so the band also lights children that
+     sit on their own layers (rolling letters, icons). */
+  const dim = "rgb(0 0 0 / var(--shimmer-dim))";
+  const mask = () =>
+    `linear-gradient(100deg, ${dim} ${at(-geometry().edge)}, rgb(0 0 0) ${at(-geometry().core)}, rgb(0 0 0) ${at(geometry().core)}, ${dim} ${at(geometry().edge)})`;
 
   onSettled(() => {
     if (reducedMotion()) return;
-    const sweep = el.animate([{ backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0" }], {
+    const sweep = el.animate(
+      [
+        { maskPosition: "100% 0", webkitMaskPosition: "100% 0" },
+        { maskPosition: "0% 0", webkitMaskPosition: "0% 0" },
+      ],
+      {
       duration: (props.duration ?? 2.2) * 1000,
-      easing: "cubic-bezier(0.4, 0.1, 0.6, 0.9)",
-      iterations: Infinity,
-    });
+        easing: "cubic-bezier(0.4, 0.1, 0.6, 0.9)",
+        iterations: Infinity,
+      },
+    );
     return () => sweep.cancel();
   });
 
@@ -56,14 +67,19 @@ export function TextShimmer(props: TextShimmerProps) {
       }}
       data-slot="text-shimmer"
       class={cn(
-        "inline-block bg-clip-text bg-no-repeat text-transparent [-webkit-background-clip:text]",
-        "[--shimmer-base:color-mix(in_oklch,var(--muted-foreground)_78%,transparent)] [--shimmer-highlight:var(--foreground)]",
+        "inline-block text-foreground [--shimmer-dim:0.5]",
+        "motion-reduce:text-muted-foreground motion-reduce:[mask-image:none]! motion-reduce:[-webkit-mask-image:none]!",
         props.class,
       )}
       style={{
-        "background-image": `linear-gradient(100deg, var(--shimmer-base) ${at(-geometry().edge)}, var(--shimmer-highlight) ${at(-geometry().core)}, var(--shimmer-highlight) ${at(geometry().core)}, var(--shimmer-base) ${at(geometry().edge)})`,
-        "background-size": `${geometry().size.toFixed(1)}% 100%`,
-        "background-position": "50% 0",
+        "mask-image": mask(),
+        "-webkit-mask-image": mask(),
+        "mask-size": `${geometry().size.toFixed(1)}% 100%`,
+        "-webkit-mask-size": `${geometry().size.toFixed(1)}% 100%`,
+        "mask-repeat": "no-repeat",
+        "-webkit-mask-repeat": "no-repeat",
+        "mask-position": "50% 0",
+        "-webkit-mask-position": "50% 0",
         ...(typeof props.style === "object" ? props.style : {}),
       }}
       {...rest}

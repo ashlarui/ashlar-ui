@@ -165,14 +165,22 @@ function originOf(event: MouseEvent) {
   return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
 }
 
-/** The icon turns and blurs into the next one; a plain fade under reduced motion. */
-function iconIn(el: HTMLElement) {
+/**
+ * The icon turns and blurs into the next one; a plain fade under reduced motion.
+ * Returns the ref; call it while rendering, since a ref callback cannot create effects.
+ */
+function iconIn() {
+  let el: HTMLElement | undefined;
   onSettled(() => {
+    if (!el) return;
     const a = reducedMotion()
       ? animate(el, { opacity: [0, 1] }, FADE_REDUCED)
       : animate(el, { opacity: [0, 1], rotate: [-90, 0], scale: [0.25, 1], filter: ["blur(4px)", "blur(0px)"] }, { duration: DURATION.standard, ease: EASE_OUT });
     return () => a.stop();
   });
+  return (node: HTMLElement) => {
+    el = node;
+  };
 }
 
 export type ThemeToggleProps = Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "children" | "onClick"> &
@@ -224,7 +232,7 @@ export function ThemeToggle(props: ThemeToggleProps) {
           const skip = first;
           first = false;
           return (
-            <span ref={skip ? undefined : iconIn} class="flex items-center justify-center">
+            <span ref={skip ? undefined : iconIn()} class="flex items-center justify-center">
               {s === "system" ? <MonitorIcon size={props.iconSize ?? 16} /> : s === "dark" ? <MoonIcon size={props.iconSize ?? 16} /> : <SunIcon size={props.iconSize ?? 16} />}
             </span>
           );

@@ -34,8 +34,11 @@ export type ProgressProps = KobalteAttrs<Omit<JSX.HTMLAttributes<HTMLDivElement>
   };
 
 /** The indeterminate bar slides across the track; under reduced motion it pulses in place. */
-function indeterminate(el: HTMLElement) {
+/** Returns the sweeping fill's ref. Call it while rendering: a ref callback cannot create effects. */
+function indeterminate() {
+  let el: HTMLElement | undefined;
   onSettled(() => {
+    if (!el) return;
     const reduced = reducedMotion();
     const a = el.animate(
       reduced ? [{ opacity: 0.4 }, { opacity: 1 }, { opacity: 0.4 }] : [{ transform: "translateX(-100%)" }, { transform: "translateX(250%)" }],
@@ -43,6 +46,9 @@ function indeterminate(el: HTMLElement) {
     );
     return () => a.cancel();
   });
+  return (node: HTMLElement) => {
+    el = node;
+  };
 }
 
 /** A determinate bar, or an indeterminate one when `value` is `null`. */
@@ -69,7 +75,7 @@ export function Progress(props: ProgressProps) {
           fallback={<KProgress.Fill data-slot="progress-indicator" class={cn(indicatorVariants({ tone: props.tone }), "w-(--kb-progress-fill-width)")} />}
         >
           <KProgress.Fill
-            ref={indeterminate}
+            ref={indeterminate()}
             data-slot="progress-indicator"
             class={cn(indicatorVariants({ tone: props.tone }), "w-2/5 motion-reduce:w-full")}
           />

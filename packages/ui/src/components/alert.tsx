@@ -115,29 +115,30 @@ export function Alert(props: AlertProps) {
     return () => a.stop();
   });
 
-  /** Animate in when shown after the first render (not on page load). */
-  function enter(node: HTMLDivElement) {
-    el = node;
-    if (!settled) return;
-    onSettled(() => {
-      const a = reducedMotion()
-        ? animate(node, { opacity: [0, 1] }, FADE_REDUCED)
-        : animate(
-            node,
-            { opacity: [0, 1], height: ["0px", `${node.scrollHeight}px`], scale: [0.96, 1], filter: ["blur(2px)", "blur(0px)"] },
-            SHOWN_TRANSITION,
-          );
-      void a.then(() => (node.style.height = ""));
-      return () => a.stop();
-    });
-  }
+  /* Animate in when shown after the first render (not on page load). An effect here rather than in
+     the ref, since a ref callback cannot create effects. */
+  createEffect(mounted, (shown) => {
+    const node = el;
+    if (!shown || !settled || !node) return;
+    const a = reducedMotion()
+      ? animate(node, { opacity: [0, 1] }, FADE_REDUCED)
+      : animate(
+          node,
+          { opacity: [0, 1], height: ["0px", `${node.scrollHeight}px`], scale: [0.96, 1], filter: ["blur(2px)", "blur(0px)"] },
+          SHOWN_TRANSITION,
+        );
+    void a.then(() => (node.style.height = ""));
+    return () => a.stop();
+  });
 
   const ctx: AlertContextValue = { open, variant, size, setOpen, dismiss: () => setOpen(false) };
   return (
     <AlertContext value={ctx}>
       <Show when={mounted()}>
         <div
-          ref={enter}
+          ref={(node: HTMLDivElement) => {
+            el = node;
+          }}
           data-slot="alert"
           data-variant={variant()}
           data-size={size()}

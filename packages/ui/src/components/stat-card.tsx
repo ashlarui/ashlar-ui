@@ -70,7 +70,9 @@ export function StatCardDelta(props: StatCardDeltaProps) {
   const rest = omit(props, "class", "value", "unit", "invert", "precision", "aria-label");
   const { setTone } = useContext(StatCardContext);
   const tone = (): Tone => (props.value === 0 ? "neutral" : props.value > 0 !== !!props.invert ? "positive" : "negative");
-  createEffect(tone, (t) => setTone(t));
+  createEffect(tone, (t) => {
+    setTone(t);
+  });
   const text = () => `${Math.abs(props.value).toFixed(props.precision ?? 1)}${props.unit ?? "%"}`;
   return (
     <Badge

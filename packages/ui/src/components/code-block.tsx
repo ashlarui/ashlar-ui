@@ -33,14 +33,22 @@ export function useCopy(timeout = 1600) {
   return { copied, copy };
 }
 
-/** Swaps one glyph for another with a short blur; a plain fade under reduced motion. */
-function swapIn(el: HTMLElement) {
+/**
+ * Swaps one glyph for another with a short blur; a plain fade under reduced motion.
+ * Returns the ref; call it while rendering, since a ref callback cannot create effects.
+ */
+function swapIn() {
+  let el: HTMLElement | undefined;
   onSettled(() => {
+    if (!el) return;
     const a = reducedMotion()
       ? animate(el, { opacity: [0, 1] }, FADE_REDUCED)
       : animate(el, { opacity: [0, 1], scale: [0.25, 1], filter: ["blur(4px)", "blur(0px)"] }, { duration: DURATION.quick, ease: EASE_OUT });
     return () => a.stop();
   });
+  return (node: HTMLElement) => {
+    el = node;
+  };
 }
 
 export type CodeCopyButtonProps = {
@@ -76,7 +84,7 @@ export function CodeCopyButton(props: CodeCopyButtonProps) {
           const skip = first;
           first = false;
           return (
-            <span ref={skip ? undefined : swapIn} class="grid place-items-center">
+            <span ref={skip ? undefined : swapIn()} class="grid place-items-center">
               {on ? <CheckIcon class="size-3.5" /> : <CopyIcon class="size-3.5" />}
             </span>
           );
