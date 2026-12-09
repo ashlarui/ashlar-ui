@@ -1968,6 +1968,29 @@
    "meta": {
     "category": "Navigation"
    }
+  },
+  {
+   "name": "preview-rail",
+   "type": "registry:ui",
+   "title": "Preview Rail",
+   "description": "A rail of ticks that grow into a pyramid under the pointer, with a preview card gliding alongside.",
+   "dependencies": [
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/preview-rail.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
   }
  ]
 }
