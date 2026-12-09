@@ -10,5 +10,6 @@ Each item can be checked mechanically. Cite the decision a finding breaks.
 - [ ] PR targets `dev`, and the title and commits are scoped Conventional Commits (`D-006`).
 - [ ] Focus, dismiss and listbox behaviour come from a Kobalte primitive where one exists (`D-007`).
 - [ ] One component per name, styled with tokens: no `*-clean` duplicates, injected CSS or hex colours (`D-008`).
+- [ ] No new Kobalte props (`as`, Kobalte names or types) in a public API, and `aria-label` reaches the trigger or input (`D-009`).
 - [ ] New components have a registry item, a demo, a `content/docs/<name>.ts` page, and keyboard support.
 - [ ] `pnpm typecheck && pnpm build` pass; visual changes come with light and dark screenshots.

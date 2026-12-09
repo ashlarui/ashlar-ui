@@ -51,6 +51,7 @@ Take the first option that works: does it need to exist â†’ is it already here â
 | --- | --- |
 | Starting a change | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md): branches (`dev`), commits, verification |
 | Any UI change | [`docs/DESIGN.md`](docs/DESIGN.md): tokens, density, radius, motion |
+| Writing or changing a component | [`skills/ashlar-ui/SKILL.md`](skills/ashlar-ui/SKILL.md): prop contracts, tokens, motion, Solid 2, the Kobalte boundary |
 | Before merging | [`docs/REVIEW.md`](docs/REVIEW.md): checkable review criteria |
 | Settled choices | [`docs/DECISIONS.md`](docs/DECISIONS.md): append-only, never reverse without the owner |
 | Past failures | [`docs/POSTMORTEMS.md`](docs/POSTMORTEMS.md): search by module or symptom |
