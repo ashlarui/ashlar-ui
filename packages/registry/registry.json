@@ -2265,6 +2265,72 @@
    }
   },
   {
+   "name": "chat-message",
+   "type": "registry:ui",
+   "title": "Chat Message",
+   "description": "One turn of a chat: a question bubble or a reply that streams in line by line.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/chat-message.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Agents"
+   }
+  },
+  {
+   "name": "chat-composer",
+   "type": "registry:ui",
+   "title": "Chat Composer",
+   "description": "A message field that grows with the text, with send, stop and a light while the agent works.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "glow-border"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/chat-composer.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Agents"
+   }
+  },
+  {
+   "name": "chat-history",
+   "type": "registry:ui",
+   "title": "Chat History",
+   "description": "A rail of past chats with unread marks, ages and a menu per row.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "menu"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/chat-history.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Agents"
+   }
+  },
+  {
    "name": "grid-background",
    "type": "registry:ui",
    "title": "Grid Background",
