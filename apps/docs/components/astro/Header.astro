@@ -23,7 +23,7 @@ const headerLink =
   "flex h-7 items-center rounded-md px-2.5 text-ui font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:text-foreground";
 ---
 
-<header class="sticky top-0 z-40 flex h-12 shrink-0 items-center gap-2 border-b border-shell-border bg-shell/95 px-3 backdrop-blur lg:px-4">
+<header data-site-header class="sticky top-0 z-40 flex h-12 shrink-0 items-center gap-2 border-b border-transparent bg-shell/70 px-3 backdrop-blur-xl backdrop-saturate-150 transition-[border-color,background-color] duration-200 data-scrolled:border-shell-border data-scrolled:bg-shell/85 lg:px-4">
   <MobileNav client:idle groups={groups} pathname={Astro.url.pathname} />
   <a
     href={withBase("/")}
@@ -52,3 +52,13 @@ const headerLink =
     <ThemeSwitch client:idle class="ms-1" />
   </div>
 </header>
+
+<script>
+  /* The header gains its hairline once the page scrolls under it. */
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  if (header) {
+    const update = () => header.toggleAttribute("data-scrolled", scrollY > 4);
+    update();
+    addEventListener("scroll", update, { passive: true });
+  }
+</script>

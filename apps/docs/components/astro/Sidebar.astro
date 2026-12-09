@@ -13,8 +13,8 @@ const summary =
 const chevron = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="ms-auto size-3.5 text-muted-foreground transition-transform duration-150 group-open:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 ---
 
-<aside class="sticky top-12 hidden h-[calc(100svh-3rem)] w-64 shrink-0 flex-col border-e border-shell-border bg-shell lg:flex">
-  <nav aria-label="Docs" class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 py-4 [scrollbar-width:thin]">
+<aside data-docs-sidebar class="sticky top-12 hidden h-[calc(100svh-3rem)] w-64 shrink-0 flex-col border-e border-shell-border bg-shell lg:flex">
+  <nav aria-label="Docs" data-sidebar-scroll class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-3 py-4 [scrollbar-width:thin]">
     <details open class="group flex flex-col">
       <summary class={summary}>Getting started<Fragment set:html={chevron} /></summary>
       <div class="flex flex-col pt-0.5">
@@ -39,7 +39,10 @@ const chevron = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
             </summary>
             <div class="ms-3.5 flex flex-col border-s border-border ps-1.5">
               {c.links.map((l) => (
-                <a href={withBase(l.href)} aria-current={path === l.href ? "page" : undefined} class={link}>{l.title}</a>
+                <a href={withBase(l.href)} aria-current={path === l.href ? "page" : undefined} class={link}>
+                  {l.title}
+                  {l.isNew && <span class="ms-auto rounded-full bg-secondary px-1.5 text-[10px] leading-4 font-medium text-muted-foreground">New</span>}
+                </a>
               ))}
             </div>
           </details>
@@ -51,3 +54,18 @@ const chevron = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
     <a href={withBase(CHANGELOG_HREF)} aria-current={path === CHANGELOG_HREF ? "page" : undefined} class={link}>Changelog</a>
   </div>
 </aside>
+
+<script>
+  /* Keep the sidebar's scroll position from page to page, and bring the current link into view. */
+  const nav = document.querySelector<HTMLElement>("[data-sidebar-scroll]");
+  if (nav) {
+    const saved = Number(sessionStorage.getItem("sidebar-scroll"));
+    if (saved) nav.scrollTop = saved;
+    const current = nav.querySelector<HTMLElement>("[aria-current=page]");
+    if (current) {
+      const n = nav.getBoundingClientRect(), c = current.getBoundingClientRect();
+      if (c.top < n.top || c.bottom > n.bottom) current.scrollIntoView({ block: "center" });
+    }
+    addEventListener("pagehide", () => sessionStorage.setItem("sidebar-scroll", String(nav.scrollTop)));
+  }
+</script>
