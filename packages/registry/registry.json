@@ -1991,6 +1991,30 @@
    "meta": {
     "category": "Navigation"
    }
+  },
+  {
+   "name": "tab-strip",
+   "type": "registry:ui",
+   "title": "Tab Strip",
+   "description": "A document tab bar: closable, reorderable tabs that scroll sideways with faded edges.",
+   "dependencies": [
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/tab-strip.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
   }
  ]
 }
