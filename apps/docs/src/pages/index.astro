@@ -2,41 +2,187 @@
 import Base from "@/src/layouts/Base.astro";
 import Header from "@/components/astro/Header.astro";
 import { Demo } from "@/components/docs/demo";
-import { COMPONENTS_HREF, REPO_URL } from "@/lib/pages";
+import HeroApp from "@/components/site/hero-app";
+import HeroShader from "@/components/site/hero-shader";
+import PmCommand from "@/components/site/pm-command";
+import { AccentPicker, ThemeSwitch } from "@/components/site/theme-controls";
+import { AshlarMark } from "@/components/site/logo";
+import { ArrowRightIcon } from "@ashlar-ui/ui/icons";
+import { getGroups, getItems } from "@/lib/docs";
+import { CHANGELOG_HREF, COMPONENTS_HREF, REPO_URL } from "@/lib/pages";
 import { withBase } from "@/lib/url";
 
-const showcase = [
-  { id: "segmented-control/sizes", title: "Segmented Control" },
-  { id: "button/sizes", title: "Button" },
-  { id: "segmented-control/tones", title: "Tones" },
-  { id: "button/with-icon", title: "With icon" },
+const count = getItems().length;
+const categories = getGroups().length;
+
+/* Live demos for the bento: `span` widens a tile on large screens. */
+const tiles = [
+  { id: "calendar", name: "calendar", title: "Calendar", category: "Forms", span: "lg:row-span-2" },
+  { id: "chat-history", name: "chat-history", title: "Chat History", category: "Agents" },
+  { id: "toast/types", name: "toast", title: "Toast", category: "Overlays" },
+  { id: "switch/settings-row", name: "switch", title: "Switch", category: "Forms" },
+  { id: "area-chart", name: "area-chart", title: "Area Chart", category: "Charts", span: "sm:col-span-2" },
+  { id: "thinking-loader", name: "thinking-loader", title: "Thinking Loader", category: "Agents" },
+  { id: "segmented-control/sizes", name: "segmented-control", title: "Segmented Control", category: "Navigation" },
+  { id: "glow-border", name: "glow-border", title: "Glow Border", category: "Motion", span: "sm:col-span-2 lg:col-span-3" },
 ];
+
+const principles = [
+  { title: "Desktop density", body: "28px controls, 13px text and a tight rhythm, so working screens fit the data instead of the padding." },
+  { title: "Keyboard first", body: "Built on Kobalte: focus, arrow keys, typeahead and screen reader names come with every part." },
+  { title: "Tokens, not overrides", body: "Colour, radius, motion and type are CSS variables. Change the theme once and every part follows." },
+  { title: "Yours to edit", body: "Copy the source in with the shadcn CLI. No wrapper package to fight when your design moves on." },
+];
+
+const btn =
+  "inline-flex h-9 items-center gap-1.5 rounded-control px-3.5 text-ui-lg font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring";
 ---
 
 <Base>
   <Header />
-  <main class="mx-auto flex w-full max-w-6xl flex-col gap-16 px-5 py-16 sm:px-8 lg:py-24">
-    <section class="flex max-w-2xl flex-col gap-5">
-      <span class="w-fit rounded-control-sm bg-fill-hover px-2 py-0.5 text-ui-sm text-muted-foreground">SolidJS 2.0 · Tailwind CSS 4</span>
-      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Dense, calm components for SolidJS.</h1>
-      <p class="text-ui-lg text-muted-foreground">
-        Accessible controls at native desktop density, themed entirely by tokens. Copy them into your app and make them yours.
-      </p>
-      <div class="flex flex-wrap gap-2">
-        <a href={withBase("/docs/installation/")} class="inline-flex h-9 items-center rounded-control bg-primary px-3.5 text-ui-lg font-medium text-primary-foreground shadow-primary hover:bg-primary-hover">Get started</a>
-        <a href={withBase(COMPONENTS_HREF)} class="inline-flex h-9 items-center rounded-control bg-secondary px-3.5 text-ui-lg font-medium hover:bg-foreground/6">Browse components</a>
-        <a href={REPO_URL} class="inline-flex h-9 items-center rounded-control px-3.5 text-ui-lg font-medium hover:bg-secondary">GitHub</a>
+  <main class="relative overflow-x-clip">
+    {/* Hero */}
+    <section class="relative isolate">
+      <div aria-hidden="true" class="landing-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem]"></div>
+      <div aria-hidden="true" class="landing-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem]"></div>
+      <div aria-hidden="true" class="landing-shader-box pointer-events-none absolute inset-x-0 top-0 -z-10 h-[48rem]"><HeroShader client:idle class="landing-shader block" /></div>
+      <div class="mx-auto flex max-w-6xl flex-col items-center px-5 pt-16 text-center sm:px-8 lg:pt-24">
+        <a
+          href={withBase(CHANGELOG_HREF)}
+          style="--i:0"
+          class="landing-in group inline-flex h-7 items-center gap-2 rounded-full border border-border bg-background/70 ps-1 pe-3 text-ui-sm text-muted-foreground backdrop-blur outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <span class="rounded-full bg-secondary px-2 py-0.5 font-medium text-foreground">New</span>
+          Agent parts: chat, logs and loaders
+          <ArrowRightIcon class="size-3 transition-transform group-hover:translate-x-0.5" />
+        </a>
+        <h1 style="--i:1" class="landing-in mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+          Calm, dense components for SolidJS apps.
+        </h1>
+        <p style="--i:2" class="landing-in mt-5 max-w-xl text-ui-lg text-pretty text-muted-foreground sm:text-lg">
+          {count} accessible parts at native desktop density, themed entirely by tokens. Copy them in, then make them yours.
+        </p>
+        <div style="--i:3" class="landing-in mt-8 flex flex-wrap justify-center gap-2">
+          <a href={withBase("/docs/installation/")} class={btn + " bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover"}>
+            Get started <ArrowRightIcon class="size-3.5" />
+          </a>
+          <a href={withBase(COMPONENTS_HREF)} class={btn + " bg-secondary hover:bg-foreground/8"}>Browse components</a>
+          <a href={REPO_URL} class={btn + " hover:bg-secondary"}>GitHub</a>
+        </div>
+      </div>
+      <div style="--i:5" class="landing-in landing-hero mx-auto mt-14 max-w-6xl px-3 sm:px-8 lg:mt-20">
+        <HeroApp client:load />
       </div>
     </section>
-    <section aria-label="Showcase" class="grid gap-4 sm:grid-cols-2">
-      {showcase.map((s) => (
-        <article class="flex flex-col overflow-hidden rounded-xl bg-card shadow-raised">
-          <div class="flex min-h-52 flex-1 items-center justify-center p-6">
-            <Demo client:visible id={s.id} />
+
+    {/* Numbers */}
+    <section aria-label="At a glance" class="mx-auto mt-20 max-w-6xl px-5 sm:px-8">
+      <dl class="reveal grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
+        {[
+          [String(count), "components and blocks"],
+          [String(categories), "categories"],
+          ["2", "themes, 6 accents"],
+          ["MIT", "licence, free forever"],
+        ].map(([n, label]) => (
+          <div class="flex flex-col gap-1 bg-background px-5 py-5">
+            <dt class="order-2 text-ui-sm text-muted-foreground">{label}</dt>
+            <dd class="text-2xl font-semibold tracking-tight tabular-nums">{n}</dd>
           </div>
-          <div class="border-t border-border px-4 py-2.5 text-ui-sm text-muted-foreground">{s.title}</div>
-        </article>
-      ))}
+        ))}
+      </dl>
+    </section>
+
+    {/* Live bento */}
+    <section aria-labelledby="live" class="mx-auto mt-28 max-w-6xl px-5 sm:px-8">
+      <div class="reveal flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div class="flex max-w-xl flex-col gap-3">
+          <h2 id="live" class="text-3xl font-semibold tracking-tight">Every tile is the real thing.</h2>
+          <p class="text-ui-lg text-muted-foreground">Click, type and tab through them. They are the same parts you copy into your app.</p>
+        </div>
+        <a href={withBase(COMPONENTS_HREF)} class="group inline-flex items-center gap-1 text-ui font-medium text-muted-foreground hover:text-foreground">
+          All {count} components <ArrowRightIcon class="size-3.5 transition-transform group-hover:translate-x-0.5" />
+        </a>
+      </div>
+      <div class="mt-10 grid auto-rows-[minmax(15rem,auto)] grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {tiles.map((t, i) => (
+          <article style={`--i:${i % 4}`} class={"reveal group/tile flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-raised " + (t.span ?? "")}>
+            <div class="flex min-h-0 flex-1 items-center justify-center p-5">
+              <Demo client:visible id={t.id} />
+            </div>
+            <a
+              href={withBase(`/docs/${t.name}/`)}
+              class="flex items-center gap-2 border-t border-border px-4 py-2.5 text-ui-sm outline-none hover:bg-fill-hover focus-visible:bg-fill-hover"
+            >
+              <span class="font-medium">{t.title}</span>
+              <span class="text-muted-foreground">{t.category}</span>
+              <ArrowRightIcon class="ms-auto size-3.5 text-muted-foreground opacity-0 transition group-hover/tile:translate-x-0.5 group-hover/tile:opacity-100" />
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {/* Principles */}
+    <section aria-labelledby="why" class="mx-auto mt-28 max-w-6xl px-5 sm:px-8">
+      <h2 id="why" class="reveal max-w-xl text-3xl font-semibold tracking-tight">Made for tools people use all day.</h2>
+      <div class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {principles.map((p, i) => (
+          <div style={`--i:${i}`} class="reveal flex flex-col gap-2 border-t border-border pt-5">
+            <h3 class="text-ui-lg font-semibold">{p.title}</h3>
+            <p class="text-ui text-muted-foreground">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {/* Theming */}
+    <section aria-labelledby="theme" class="mx-auto mt-28 max-w-6xl px-5 sm:px-8">
+      <div class="reveal grid items-center gap-10 overflow-hidden rounded-3xl border border-border bg-shell p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div class="flex flex-col gap-5">
+          <h2 id="theme" class="text-3xl font-semibold tracking-tight">One set of tokens. Every colour follows.</h2>
+          <p class="text-ui-lg text-muted-foreground">
+            Pick an accent or switch the theme: this whole page re-colours, because every part reads the same CSS variables.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <AccentPicker client:idle size="lg" />
+            <ThemeSwitch client:idle />
+          </div>
+          <a href={withBase("/docs/theming/")} class="group inline-flex w-fit items-center gap-1 text-ui font-medium text-muted-foreground hover:text-foreground">
+            How theming works <ArrowRightIcon class="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          </a>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="flex min-h-40 items-center justify-center rounded-2xl bg-background p-5 shadow-raised"><Demo client:visible id="button" /></div>
+          <div class="flex min-h-40 items-center justify-center rounded-2xl bg-background p-5 shadow-raised"><Demo client:visible id="slider" /></div>
+          <div class="flex min-h-40 items-center justify-center rounded-2xl bg-background p-5 shadow-raised sm:col-span-2"><Demo client:visible id="stat-card" /></div>
+        </div>
+      </div>
+    </section>
+
+    {/* Install */}
+    <section aria-labelledby="start" class="mx-auto mt-28 mb-24 flex max-w-3xl flex-col items-center px-5 text-center sm:px-8">
+      <AshlarMark size={36} class="reveal text-foreground" />
+      <h2 id="start" class="reveal mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">Start with the theme.</h2>
+      <p class="reveal mt-3 text-ui-lg text-muted-foreground">Add the tokens once, then pull in components as you need them.</p>
+      <div class="reveal mt-8 w-full max-w-xl text-start">
+        <PmCommand client:visible command="pnpm dlx shadcn@latest add https://sinhong2011.github.io/r/theme.json" />
+      </div>
+      <a href={withBase("/docs/installation/")} class={"reveal mt-6 " + btn + " bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover"}>
+        Read the installation guide <ArrowRightIcon class="size-3.5" />
+      </a>
     </section>
   </main>
+
+  <footer class="border-t border-border">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-6 text-ui-sm text-muted-foreground sm:px-8">
+      <span class="flex items-center gap-2 font-medium text-foreground"><AshlarMark size={16} /> AshlarUI</span>
+      <span>MIT licensed.</span>
+      <nav aria-label="Footer" class="ms-auto flex gap-4">
+        <a class="hover:text-foreground" href={withBase("/docs/")}>Docs</a>
+        <a class="hover:text-foreground" href={withBase(COMPONENTS_HREF)}>Components</a>
+        <a class="hover:text-foreground" href={withBase(CHANGELOG_HREF)}>Changelog</a>
+        <a class="hover:text-foreground" href={REPO_URL}>GitHub</a>
+      </nav>
+    </div>
+  </footer>
 </Base>

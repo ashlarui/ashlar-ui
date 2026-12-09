@@ -10,15 +10,16 @@
     "typecheck": "astro sync && tsc --noEmit -p ."
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.10",
-    "@astrojs/mdx": "^8.1.6",
-    "@astrojs/solid-js": "^8.0.0",
     "@ashlar-ui/core": "workspace:*",
     "@ashlar-ui/tokens": "workspace:*",
     "@ashlar-ui/ui": "workspace:*",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/solid-js": "^8.0.0",
     "@solidjs/web": "^2.0.5",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^7.4.0",
+    "shaders": "^5.0.1",
     "shiki": "^3.0.0",
     "solid-js": "^2.0.5",
     "tailwindcss": "^4.1.0"

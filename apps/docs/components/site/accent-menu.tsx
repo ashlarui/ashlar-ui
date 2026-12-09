@@ -2,7 +2,7 @@ import { createSignal, For, onSettled } from "solid-js";
 import { Button } from "@ashlar-ui/ui/components/button";
 import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@ashlar-ui/ui/components/menu";
 import { cn } from "@ashlar-ui/ui/lib/utils";
-import { ACCENTS, applyAccent, storedAccent, type Accent } from "@/lib/theme";
+import { ACCENTS, applyAccent, storedAccent, onThemeChange, type Accent } from "@/lib/theme";
 
 export const SWATCH: Record<Accent, string> = {
   neutral: "bg-foreground",
@@ -18,7 +18,9 @@ const label = (a: Accent) => a[0]!.toUpperCase() + a.slice(1);
 export default function AccentMenu() {
   const [accent, setAccent] = createSignal<Accent>("neutral");
   onSettled(() => {
-    setAccent(storedAccent());
+    const sync = () => setAccent(storedAccent());
+    sync();
+    return onThemeChange(sync);
   });
   return (
     <Menu align="end">

@@ -1,7 +1,7 @@
 import { createSignal, For, onSettled } from "solid-js";
 import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
 import { cn } from "@ashlar-ui/ui/lib/utils";
-import { ACCENTS, applyAccent, applyTheme, storedAccent, storedTheme, type Accent, type ThemeMode } from "@/lib/theme";
+import { ACCENTS, applyAccent, applyTheme, storedAccent, storedTheme, onThemeChange, type Accent, type ThemeMode } from "@/lib/theme";
 import { MonitorIcon, MoonIcon, SunIcon } from "@ashlar-ui/ui/icons";
 
 /** Swatch colour per accent preset; neutral shows the foreground ink. */
@@ -18,7 +18,9 @@ const SWATCH: Record<Accent, string> = {
 export function ThemeSwitch(props: { class?: string }) {
   const [mode, setMode] = createSignal<ThemeMode>("system");
   onSettled(() => {
-    setMode(storedTheme());
+    const sync = () => setMode(storedTheme());
+    sync();
+    return onThemeChange(sync);
   });
   return (
     <SegmentedControl
@@ -43,7 +45,9 @@ export function ThemeSwitch(props: { class?: string }) {
 export function AccentPicker(props: { class?: string; size?: "sm" | "lg" }) {
   const [accent, setAccent] = createSignal<Accent>("neutral");
   onSettled(() => {
-    setAccent(storedAccent());
+    const sync = () => setAccent(storedAccent());
+    sync();
+    return onThemeChange(sync);
   });
   const pick = (a: Accent) => {
     setAccent(a);
