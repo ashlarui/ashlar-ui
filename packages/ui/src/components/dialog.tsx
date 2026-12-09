@@ -4,7 +4,16 @@ import { Show, omit } from "solid-js";
 import { XIcon } from "../icons";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
-export const Dialog = KDialog;
+function DialogRoot(props: { children: JSX.Element; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; modal?: boolean }) {
+  // Close parts take their names from their text, not a generic "Dismiss".
+  return (
+    <KDialog translations={{ dismiss: "" }} open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange} modal={props.modal}>
+      {props.children}
+    </KDialog>
+  );
+}
+/** Root. Also carries the primitive parts (`Dialog.Portal`, `Dialog.Content`…) for custom layouts. */
+export const Dialog = Object.assign(DialogRoot, KDialog);
 export const DialogTrigger = KDialog.Trigger;
 export const DialogClose = KDialog.CloseButton;
 
@@ -13,10 +22,14 @@ export type DialogContentProps = KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>
   showClose?: boolean;
   /** Accessible name of the close button. Default "Close". */
   closeLabel?: string;
+  /** Width: `sm` 24rem, `md` 28rem, `lg` 45rem, never wider than the window. Default "md". */
+  size?: "sm" | "md" | "lg";
+  /** A press on the backdrop closes it. Default true. */
+  closeOnBackdrop?: boolean;
 };
 
 export function DialogContent(props: DialogContentProps) {
-  const rest = omit(props, "class", "children", "showClose", "closeLabel");
+  const rest = omit(props, "class", "children", "showClose", "closeLabel", "size", "closeOnBackdrop");
   return (
     <KDialog.Portal>
       <KDialog.Overlay
@@ -26,10 +39,14 @@ export function DialogContent(props: DialogContentProps) {
       <div data-slot="dialog-viewport" class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
         <KDialog.Content
           data-slot="dialog-content"
+          data-size={props.size ?? "md"}
+          onPointerDownOutside={(e: Event) => props.closeOnBackdrop === false && e.preventDefault()}
           class={cn(
             "pointer-events-auto relative flex max-h-full w-full max-w-md flex-col gap-3 overflow-y-auto overscroll-contain rounded-3xl bg-popover p-5 text-popover-foreground shadow-xl outline-none",
             "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:slide-in-from-bottom-2 data-expanded:duration-250 data-expanded:ease-[cubic-bezier(0.22,1,0.36,1)]",
             "data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-150 motion-reduce:animate-none",
+            props.size === "sm" && "max-w-sm",
+            props.size === "lg" && "max-w-[45rem]",
             props.class,
           )}
           {...rest}
