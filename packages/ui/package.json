@@ -13,8 +13,9 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@kobalte/core": "^2.1.0",
     "@ashlar-ui/core": "workspace:*",
+    "@kobalte/core": "^2.1.0",
+    "@sinhong2011/solid-drawer": "^0.1.4",
     "@tanstack/table-core": "^9.3.1",
     "@tanstack/virtual-core": "^3.19.17",
     "blobatar": "^2.7.0",

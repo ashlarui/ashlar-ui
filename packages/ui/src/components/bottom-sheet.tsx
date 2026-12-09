@@ -1,14 +1,13 @@
-import { Drawer as KDrawer } from "@kobalte/core/drawer";
+import { Drawer as D, useDrawer } from "@sinhong2011/solid-drawer";
 import type { JSX } from "@solidjs/web";
-import { Show, createContext, createEffect, createMemo, createSignal, omit, useContext } from "solid-js";
-import { DURATION } from "../lib/motion";
-import { cn, type KobalteAttrs } from "../lib/utils";
+import { Show, createContext, createMemo, createSignal, omit, useContext } from "solid-js";
+import { drawerHandleClass, drawerMotion, drawerScrimClass, type Polymorphic } from "../lib/drawer-motion";
+import { cn } from "../lib/utils";
 
 type SheetContextValue = {
   snapPoints: () => number[];
   snap: () => number;
   setSnap: (index: number) => void;
-  dismissible: () => boolean;
 };
 
 const SheetContext = createContext<SheetContextValue>();
@@ -33,68 +32,60 @@ export type BottomSheetProps = {
   onSnapChange?: (index: number) => void;
   /** Allow drag-down, Esc and backdrop press to close. Default true. */
   dismissible?: boolean;
+  /** Index from which the scrim is fully dark; below it the scrim fades with the sheet. Default 0: dark at every height. */
+  fadeFromIndex?: number;
+  /** Draw the element marked `data-drawer-wrapper` back behind the sheet, as phones do. */
+  scaleBackground?: boolean;
 };
 
-/** A panel that rises from the bottom edge and rests at one or more heights. */
+/**
+ * A panel that rises from the bottom edge and rests at one or more heights. It follows the finger,
+ * rubber-bands past its tallest height, and a flick carries it to the next height or away.
+ */
 export function BottomSheet(props: BottomSheetProps) {
   const sorted = createMemo(() => [...(props.snapPoints ?? [0.5, 0.92])].sort((a, b) => a - b));
-  const max = () => sorted()[sorted().length - 1];
-  const [own, setOwn] = createSignal(props.defaultSnap ?? 0);
+  const [own, setOwn] = createSignal(props.defaultSnap ?? 0, { ownedWrite: true });
   const snap = () => props.snap ?? own();
-  // The sheet is as tall as its highest snap; the primitive's snap points are fractions of that height.
-  const fractions = () => sorted().map((s) => s / max());
-  // The primitive's own position, 0 while closed. It must be free to reach 0, or a close stalls.
-  const [active, setActive] = createSignal(0);
   const setSnap = (i: number) => {
     if (props.snap === undefined) setOwn(i);
-    if (active() !== 0) setActive(fractions()[i]);
     props.onSnapChange?.(i);
   };
-  createEffect(
-    () => props.snap,
-    (i) => {
-      if (i !== undefined && active() !== 0) setActive(fractions()[i]);
-    },
-  );
-  let returnTo: HTMLElement | null = null;
-  const kSnaps = () => (props.dismissible === false ? fractions() : [0, ...fractions()]);
+  const motion = drawerMotion();
   return (
-    <SheetContext value={{ snapPoints: sorted, snap, setSnap, dismissible: () => props.dismissible !== false }}>
-      <KDrawer
-        side="bottom"
-        translations={{ dismiss: "" }}
+    <SheetContext value={{ snapPoints: sorted, snap, setSnap }}>
+      <D.Root
+        direction="bottom"
         open={props.open}
         defaultOpen={props.defaultOpen}
         onOpenChange={(o) => {
           if (o && props.snap === undefined) setOwn(props.defaultSnap ?? 0);
-          if (o) returnTo = document.activeElement as HTMLElement | null;
-          // The primitive's focus trap skips its final focus when the sheet closes through
-          // its snap points, so return focus once the slide-out ends, unless it moved on.
-          else
-            setTimeout(() => {
-              if (document.activeElement === document.body) returnTo?.focus({ preventScroll: true });
-            }, DURATION.calm * 1000);
           props.onOpenChange?.(o);
         }}
-        snapPoints={kSnaps()}
-        defaultSnapPoint={fractions()[snap()]}
-        activeSnapPoint={active()}
+        dismissible={props.dismissible}
+        snapPoints={sorted()}
+        activeSnapPoint={sorted()[snap()] ?? sorted()[0]}
         onActiveSnapPointChange={(p) => {
-          setActive(p as number);
-          const i = fractions().indexOf(p as number);
+          if (p === null) return;
+          const i = sorted().indexOf(p as number);
           if (i >= 0 && i !== snap()) setSnap(i);
         }}
+        fadeFromIndex={props.fadeFromIndex ?? 0}
+        shouldScaleBackground={props.scaleBackground}
+        setBackgroundColorOnScale={false}
+        transitionDuration={motion.transitionDuration}
+        transitionEasing={motion.transitionEasing}
       >
         {props.children}
-      </KDrawer>
+      </D.Root>
     </SheetContext>
   );
 }
 
-export const BottomSheetTrigger = KDrawer.Trigger;
-export const BottomSheetClose = KDrawer.CloseButton;
+export const BottomSheetTrigger = D.Trigger as Polymorphic;
+export const BottomSheetClose = D.Close as Polymorphic;
 
-export type BottomSheetContentProps = KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>> & {
+export type BottomSheetContentProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, "ref" | "style"> & {
+  ref?: (el: HTMLDivElement) => void;
   /** Show the grip at the top. Default true. */
   showHandle?: boolean;
 };
@@ -102,20 +93,17 @@ export type BottomSheetContentProps = KobalteAttrs<JSX.HTMLAttributes<HTMLDivEle
 export function BottomSheetContent(props: BottomSheetContentProps) {
   const sheet = useSheet();
   const rest = omit(props, "class", "children", "showHandle");
-  const block = (e: Event) => !sheet.dismissible() && e.preventDefault();
+  const tallest = () => sheet.snapPoints()[sheet.snapPoints().length - 1];
   return (
-    <KDrawer.Portal>
-      <KDrawer.Overlay data-slot="bottom-sheet-backdrop" class="fixed inset-0 z-50 bg-black/30 transition-opacity duration-calm ease-ash" />
-      <KDrawer.Content
+    <D.Portal>
+      <D.Overlay data-slot="bottom-sheet-backdrop" class={drawerScrimClass} />
+      <D.Content
         data-slot="bottom-sheet-content"
-        onEscapeKeyDown={block}
-        onPointerDownOutside={block}
-        style={{ height: `${sheet.snapPoints()[sheet.snapPoints().length - 1] * 100}dvh` }}
+        style={{ height: `${tallest() * 100}dvh` }}
         class={cn(
           "fixed inset-x-0 bottom-0 z-50 mx-auto flex w-full max-w-xl flex-col rounded-t-[min(calc(var(--radius)*2.8),var(--radius-max))] bg-popover text-popover-foreground shadow-xl outline-none",
-          // Extends below the viewport so an upward overdrag never shows a gap.
-          "after:absolute after:inset-x-0 after:top-full after:h-[50vh] after:bg-popover",
-          "transition-transform duration-calm ease-ash data-closing:duration-standard data-closing:ease-exit motion-reduce:transition-none",
+          // Runs on below the viewport, so a pull past the tallest height shows sheet, not page.
+          "after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-[50vh] after:bg-popover",
           props.class,
         )}
         {...rest}
@@ -124,31 +112,54 @@ export function BottomSheetContent(props: BottomSheetContentProps) {
           <BottomSheetHandle />
         </Show>
         <div class="flex min-h-0 flex-1 flex-col">{props.children}</div>
-      </KDrawer.Content>
-    </KDrawer.Portal>
+      </D.Content>
+    </D.Portal>
   );
 }
 
-/** Grip at the top of the sheet: drag to resize or dismiss, or press to cycle snap points. */
-export function BottomSheetHandle(props: JSX.ButtonHTMLAttributes<HTMLButtonElement>) {
+/**
+ * Grip at the top of the sheet: drag it to resize or dismiss. A tap, Enter or Space steps up to the
+ * next height and from the tallest back down to the first; a sheet with one height closes instead.
+ */
+export function BottomSheetHandle(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const sheet = useSheet();
+  const drawer = useDrawer();
   const rest = omit(props, "class", "aria-label");
   const multiple = () => sheet.snapPoints().length > 1;
   const top = () => sheet.snap() === sheet.snapPoints().length - 1;
+  const step = () => {
+    if (!multiple()) drawer.close();
+    else sheet.setSnap(top() ? 0 : sheet.snap() + 1);
+  };
+  // A press that neither moved nor lingered is a tap; anything else was a drag.
+  let downAt = 0;
+  let downX = 0;
+  let downY = 0;
   return (
-    <button
-      type="button"
-      data-slot="bottom-sheet-handle"
-      onClick={() => multiple() && sheet.setSnap(top() ? 0 : sheet.snap() + 1)}
-      class={cn(
-        "group/handle flex h-7 w-full shrink-0 cursor-grab touch-none items-center justify-center rounded-t-[min(calc(var(--radius)*2.8),var(--radius-max))] outline-none active:cursor-grabbing",
-        props.class,
-      )}
-      aria-label={(props["aria-label"] as string | undefined) ?? (multiple() ? (top() ? "Collapse sheet" : "Expand sheet") : "Drag to close")}
-      {...rest}
-    >
-      <span class="h-1.5 w-10 rounded-full bg-muted shadow-well transition-[width,background-color] duration-standard ease-ash group-hover/handle:w-12 group-focus-visible/handle:bg-foreground/40 group-active/handle:w-14" />
-    </button>
+    <div data-slot="bottom-sheet-handle" class={cn("flex h-7 w-full shrink-0 items-center justify-center", props.class)}>
+      <D.Handle
+        preventCycle
+        role="button"
+        tabindex={0}
+        aria-label={(props["aria-label"] as string | undefined) ?? (multiple() ? (top() ? "Collapse sheet" : "Expand sheet") : "Close sheet")}
+        class={cn(drawerHandleClass, "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-popover")}
+        onPointerDown={(e: PointerEvent) => {
+          downAt = performance.now();
+          downX = e.clientX;
+          downY = e.clientY;
+        }}
+        onClick={(e: MouseEvent) => {
+          if (performance.now() - downAt > 400 || Math.hypot(e.clientX - downX, e.clientY - downY) > 4) return;
+          step();
+        }}
+        onKeyDown={(e: KeyboardEvent) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          step();
+        }}
+        {...rest}
+      />
+    </div>
   );
 }
 
@@ -157,9 +168,10 @@ export function BottomSheetHeader(props: JSX.HTMLAttributes<HTMLDivElement>) {
   return <div data-slot="bottom-sheet-header" class={cn("flex shrink-0 flex-col gap-1 px-6 pt-1 pb-4", props.class)} {...rest} />;
 }
 
+/** The scrolling middle. It takes vertical touches back from the sheet, which claims drags. */
 export function BottomSheetBody(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class");
-  return <div data-slot="bottom-sheet-body" class={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 text-ui", props.class)} {...rest} />;
+  return <div data-slot="bottom-sheet-body" class={cn("min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-6 pb-6 text-ui", props.class)} {...rest} />;
 }
 
 export function BottomSheetFooter(props: JSX.HTMLAttributes<HTMLDivElement>) {
@@ -173,12 +185,12 @@ export function BottomSheetFooter(props: JSX.HTMLAttributes<HTMLDivElement>) {
   );
 }
 
-export function BottomSheetTitle(props: KobalteAttrs<JSX.HTMLAttributes<HTMLHeadingElement>>) {
+export function BottomSheetTitle(props: JSX.HTMLAttributes<HTMLHeadingElement>) {
   const rest = omit(props, "class");
-  return <KDrawer.Title data-slot="bottom-sheet-title" class={cn("font-heading text-lg leading-snug font-semibold icon-bold", props.class)} {...rest} />;
+  return <D.Title data-slot="bottom-sheet-title" class={cn("font-heading text-lg leading-snug font-semibold icon-bold", props.class)} {...rest} />;
 }
 
-export function BottomSheetDescription(props: KobalteAttrs<JSX.HTMLAttributes<HTMLParagraphElement>>) {
+export function BottomSheetDescription(props: JSX.HTMLAttributes<HTMLParagraphElement>) {
   const rest = omit(props, "class");
-  return <KDrawer.Description data-slot="bottom-sheet-description" class={cn("text-ui leading-relaxed text-muted-foreground", props.class)} {...rest} />;
+  return <D.Description data-slot="bottom-sheet-description" class={cn("text-ui leading-relaxed text-muted-foreground", props.class)} {...rest} />;
 }

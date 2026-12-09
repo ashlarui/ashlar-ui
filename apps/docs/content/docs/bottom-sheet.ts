@@ -57,7 +57,7 @@ export default {
   notes: [
     {
       title: "Motion",
-      body: "The sheet rises from the bottom edge and settles at a snap height; a flick can skip heights. The backdrop fades with the sheet's position.",
+      body: "The sheet rises from the bottom edge and settles at a snap height on the system curve. It follows the finger, rubber-bands past its tallest height, and a flick carries it to the next height or away. The handle steps up a height per tap or Enter, and from the tallest back to the first.",
     },
   ],
   api: [
@@ -65,7 +65,7 @@ export default {
       name: "BottomSheet",
       description: "Root.",
       extends: "Drawer.Root",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [
         {
           name: "open",
@@ -108,19 +108,31 @@ export default {
           type: "boolean",
           default: "true",
         },
+        {
+          name: "fadeFromIndex",
+          type: "number",
+          default: "0",
+          description: "Snap index from which the backdrop is fully dark; below it the backdrop fades with the sheet.",
+        },
+        {
+          name: "scaleBackground",
+          type: "boolean",
+          default: "false",
+          description: "Draw the element marked `data-drawer-wrapper` back behind the sheet, as phones do.",
+        },
       ],
     },
     {
       name: "BottomSheetTrigger",
       extends: "Drawer.Trigger",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [],
     },
     {
       name: "BottomSheetContent",
       description: "Portal, backdrop and sheet up to 36rem wide.",
       extends: "Drawer.Content",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [
         {
           name: "showHandle",
@@ -153,19 +165,19 @@ export default {
     {
       name: "BottomSheetTitle",
       extends: "Drawer.Title",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [],
     },
     {
       name: "BottomSheetDescription",
       extends: "Drawer.Description",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [],
     },
     {
       name: "BottomSheetClose",
-      extends: "Drawer.CloseButton",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extends: "Drawer.Close",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [],
     },
   ],

@@ -85,6 +85,20 @@
    ]
   },
   {
+   "name": "drawer-motion",
+   "type": "registry:lib",
+   "title": "Drawer motion",
+   "files": [
+    {
+     "path": "packages/ui/src/lib/drawer-motion.ts",
+     "type": "registry:lib"
+    }
+   ],
+   "registryDependencies": [
+    "motion"
+   ]
+  },
+  {
    "name": "control-size",
    "type": "registry:lib",
    "title": "Control size",
@@ -3409,11 +3423,12 @@
    "title": "Drawer",
    "description": "A side panel over the page that slides in from an edge.",
    "dependencies": [
-    "@kobalte/core"
+    "@sinhong2011/solid-drawer"
    ],
    "registryDependencies": [
     "utils",
-    "icons"
+    "icons",
+    "drawer-motion"
    ],
    "files": [
     {
@@ -3431,11 +3446,11 @@
    "title": "Bottom Sheet",
    "description": "A panel that rises from the bottom and rests at snap heights.",
    "dependencies": [
-    "@kobalte/core"
+    "@sinhong2011/solid-drawer"
    ],
    "registryDependencies": [
     "utils",
-    "motion"
+    "drawer-motion"
    ],
    "files": [
     {

@@ -53,11 +53,19 @@ export default {
       id: "scrolling",
       title: "Scrolling Body",
     },
+    {
+      id: "edges",
+      title: "Any Edge",
+    },
+    {
+      id: "nested",
+      title: "Nested",
+    },
   ],
   notes: [
     {
       title: "Motion",
-      body: "The panel slides in from its edge and follows the pointer while dragged; the backdrop fades with it. With reduced motion it appears at once.",
+      body: "The panel slides in from its edge on the system curve and follows the pointer while dragged, rubber-banding past open. Let go past a quarter of the way, or flick it, and it closes; otherwise it springs back. The backdrop darkens and lightens with its position. With reduced motion it cuts in and out.",
     },
   ],
   api: [
@@ -65,7 +73,7 @@ export default {
       name: "Drawer",
       description: "Root.",
       extends: "Drawer.Root",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [
         {
           name: "open",
@@ -85,22 +93,45 @@ export default {
         },
         {
           name: "side",
-          type: `"left" | "right"`,
+          type: `"left" | "right" | "top" | "bottom"`,
           default: `"right"`,
+        },
+        {
+          name: "modal",
+          type: "boolean",
+          default: "true",
+          description: "Backdrop, focus held inside and the page pinned. `false` leaves the page usable.",
+        },
+        {
+          name: "dismissible",
+          type: "boolean",
+          default: "true",
+          description: "Allow a drag, Esc or a press outside to close it. `DrawerClose` always can.",
+        },
+        {
+          name: "scaleBackground",
+          type: "boolean",
+          default: "false",
+          description: "Draw the element marked `data-drawer-wrapper` back behind the drawer.",
         },
       ],
     },
     {
+      name: "DrawerNested",
+      description: "A drawer opened from inside another. Same props as `Drawer`; the outer drawer draws back while it is open.",
+      props: [],
+    },
+    {
       name: "DrawerTrigger",
       extends: "Drawer.Trigger",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [],
     },
     {
       name: "DrawerContent",
       description: "Portal, backdrop and an inset panel up to 24rem wide.",
       extends: "Drawer.Content",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [
         {
           name: "showClose",
@@ -115,16 +146,20 @@ export default {
       ],
       dataAttributes: [
         {
-          name: "data-side",
-          description: "The edge it comes from.",
+          name: "data-drawer-direction",
+          description: "The edge it comes from, on the moving strip (`data-slot=drawer`).",
         },
         {
-          name: "data-opening",
-          description: "Present while opening.",
+          name: "data-state",
+          description: "`open` or `closed`; stays mounted through the slide out.",
         },
         {
-          name: "data-closing",
-          description: "Present while closing.",
+          name: "data-transition-state",
+          description: "`opening`, `closing`, `snapping` or `resizing` while it moves.",
+        },
+        {
+          name: "data-dragging",
+          description: "Present while it follows the pointer.",
         },
       ],
     },
@@ -147,19 +182,19 @@ export default {
     {
       name: "DrawerTitle",
       extends: "Drawer.Title",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [],
     },
     {
       name: "DrawerDescription",
       extends: "Drawer.Description",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [],
     },
     {
       name: "DrawerClose",
-      extends: "Drawer.CloseButton",
-      extendsHref: "https://kobalte.dev/docs/core/components/drawer",
+      extends: "Drawer.Close",
+      extendsHref: "https://github.com/sinhong2011/solid-drawer",
       props: [],
     },
   ],
