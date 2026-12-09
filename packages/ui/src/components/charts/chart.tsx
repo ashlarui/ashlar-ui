@@ -22,6 +22,7 @@ import {
   chartColor,
   decimateTimeSeries,
   formatLongDate,
+  formatShortDate,
   formatNumber,
   isFiniteNumber,
   maxRenderPointsForWidth,
@@ -147,6 +148,7 @@ export interface ChartContextValue {
   /** False under reduced motion or `animate={false}`. */
   animated: Accessor<boolean>;
   formatX: (value: unknown) => string;
+  formatXShort: (value: unknown) => string;
   formatValue: (value: number, series?: ResolvedSeries, row?: Row) => string;
   container: Accessor<HTMLDivElement | undefined>;
 }
@@ -264,6 +266,8 @@ export interface CartesianChartProps extends ChartFrameProps {
   animate?: boolean;
   /** Formats x values in the tooltip and announcements. */
   formatX?: (value: unknown) => string;
+  /** Formats the short date pill under the crosshair. Default: `formatX`, or "Mar 3". */
+  formatXShort?: (value: unknown) => string;
   /** Formats values in the tooltip and announcements. */
   formatValue?: (value: number) => string;
   children?: JSX.Element;
@@ -383,7 +387,7 @@ export function CartesianChart(props: CartesianChartProps & { options: Cartesian
         }
       }
       if (!Number.isFinite(lo)) [lo, hi] = [0, 1];
-      return scaleLinear().domain([lo, hi]).nice().range([0, innerWidth()]);
+      return scaleLinear().domain([lo, hi]).nice(6).range([0, innerWidth()]);
     }
     let lo = Number.POSITIVE_INFINITY;
     let hi = Number.NEGATIVE_INFINITY;
@@ -470,7 +474,7 @@ export function CartesianChart(props: CartesianChartProps & { options: Cartesian
       const override = props.yDomains?.[axisId] ?? (axisId === axisIds()[0] ? props.yDomain : undefined);
       const domain: YDomain = applyYDomainOverride(auto, override);
       const scale = scaleLinear().domain(domain).range([innerHeight(), 0]);
-      if (!override) scale.nice();
+      if (!override) scale.nice(5);
       out.set(axisId, scale);
     }
     return out;
@@ -518,6 +522,11 @@ export function CartesianChart(props: CartesianChartProps & { options: Cartesian
     if (v instanceof Date) return formatLongDate(v);
     return String(v);
   };
+  const formatXShort = (v: unknown) => {
+    if (props.formatXShort) return props.formatXShort(v);
+    if (props.formatX) return props.formatX(v);
+    return v instanceof Date ? formatShortDate(v) : String(v);
+  };
   const formatValue = (v: number, s?: ResolvedSeries, row?: Row) => {
     if (s?.formatValue && row) return s.formatValue(v, row);
     return props.formatValue ? props.formatValue(v) : formatNumber(v);
@@ -553,6 +562,7 @@ export function CartesianChart(props: CartesianChartProps & { options: Cartesian
     reveal,
     animated,
     formatX,
+    formatXShort,
     formatValue,
     container: containerEl,
   };
@@ -626,6 +636,26 @@ function ChartSurface(props: {
     hover.setPointer({ x: px, y: py });
     const xs = ctx.xs();
     if (!xs.length) return;
+    if (ctx.xKind === "linear") {
+      // Scatter: nearest point in two dimensions, across every point series.
+      const rows = ctx.data();
+      let best = -1;
+      let bestD = Number.POSITIVE_INFINITY;
+      for (const s of ctx.visibleSeries()) {
+        const y = ctx.yScale(s.yAxisId);
+        rows.forEach((row, i) => {
+          const v = num(row[s.dataKey]);
+          if (!isFiniteNumber(v)) return;
+          const d = (xs[i] - px) ** 2 + (y(v) - py) ** 2;
+          if (d < bestD) {
+            bestD = d;
+            best = i;
+          }
+        });
+      }
+      hover.setIndex(best >= 0 && bestD < 40 ** 2 ? best : null, "pointer");
+      return;
+    }
     hover.setIndex(nearestIndex(xs, px), "pointer");
   }
   function onPointerLeave() {

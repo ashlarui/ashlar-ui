@@ -4,7 +4,7 @@ import { animate } from "motion";
 import type { ScaleBand } from "d3-scale";
 import { cn } from "../../lib/utils";
 import { SPRING_PANEL } from "../../lib/motion";
-import { chartVars, formatShortDate, isFiniteNumber, num, useChart, useChartHover, type ResolvedSeries, type Row } from "./chart";
+import { chartVars, isFiniteNumber, num, useChart, useChartHover, type ResolvedSeries, type Row } from "./chart";
 
 export interface TooltipRow {
   label: string;
@@ -196,7 +196,7 @@ export function ChartTooltip(props: ChartTooltipProps) {
               transform: `translate(calc(${chart.margin().left + a().x}px - 50%), calc(${chart.margin().top + chart.innerHeight() + 20}px - 50%))`,
             }}
           >
-            {formatShortDate(chart.xValue(a().row) as Date)}
+            {chart.formatXShort(chart.xValue(a().row))}
           </div>
         )}
       </Show>

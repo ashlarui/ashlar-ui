@@ -901,6 +901,11 @@
      "path": "packages/ui/src/components/charts/legend.tsx",
      "type": "registry:lib",
      "target": "components/ui/charts/legend.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/charts/frame.tsx",
+     "type": "registry:lib",
+     "target": "components/ui/charts/frame.tsx"
     }
    ]
   },
@@ -1134,6 +1139,353 @@
      "path": "packages/ui/src/components/charts/heatmap.tsx",
      "type": "registry:ui",
      "target": "components/ui/charts/heatmap.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "waterfall-chart",
+   "type": "registry:ui",
+   "title": "Waterfall Chart",
+   "description": "Walks from a starting value to a total through gains and losses.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart",
+    "bar-chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/waterfall.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/waterfall.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "pie-chart",
+   "type": "registry:ui",
+   "title": "Pie Chart",
+   "description": "Shows parts of a whole as slices or a donut with the total in the middle.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/pie-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/pie-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "ring-chart",
+   "type": "registry:ui",
+   "title": "Ring Chart",
+   "description": "Shows progress toward several targets as concentric rings.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/ring-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/ring-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "gauge",
+   "type": "registry:ui",
+   "title": "Gauge",
+   "description": "Shows one value on a dial, with optional coloured ranges.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/gauge.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/gauge.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "live-line-chart",
+   "type": "registry:ui",
+   "title": "Live Line Chart",
+   "description": "Streams a time series through a moving window that scrolls with the clock.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart",
+    "line-chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/live-line-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/live-line-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "scatter-chart",
+   "type": "registry:ui",
+   "title": "Scatter Chart",
+   "description": "Plots two numbers per row as points, optionally sized by a third.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/scatter.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/scatter.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/charts/scatter-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/scatter-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "radar-chart",
+   "type": "registry:ui",
+   "title": "Radar Chart",
+   "description": "Compares several measures per series on spokes around a circle.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/radar-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/radar-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "radial-chart",
+   "type": "registry:ui",
+   "title": "Radial Chart",
+   "description": "Arranges bars around a circle for cyclic categories like hours or months.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/radial-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/radial-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "box-plot",
+   "type": "registry:ui",
+   "title": "Box Plot",
+   "description": "Summarises distributions per category as boxes, whiskers and outliers.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart",
+    "bar-chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/box-plot.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/box-plot.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "funnel-chart",
+   "type": "registry:ui",
+   "title": "Funnel Chart",
+   "description": "Shows how many items survive each stage of a process.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/funnel-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/funnel-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "sankey-chart",
+   "type": "registry:ui",
+   "title": "Sankey Chart",
+   "description": "Shows flows between stages as bands sized by amount.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array",
+    "d3-sankey"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/sankey-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/sankey-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "sunburst-chart",
+   "type": "registry:ui",
+   "title": "Sunburst Chart",
+   "description": "Shows a hierarchy as nested rings, each segment sized by its share.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/sunburst-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/sunburst-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "gantt-chart",
+   "type": "registry:ui",
+   "title": "Gantt Chart",
+   "description": "Lays tasks out as bars along a timeline, with progress and milestones.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/gantt-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/gantt-chart.tsx"
     }
    ],
    "meta": {
