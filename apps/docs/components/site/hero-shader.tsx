@@ -100,6 +100,14 @@ void main() {
   col += vec3(1.0) * sheen * (0.10 + 0.35 * lamp + 0.25 * train);
   col *= 1.0 - bevel * 0.35;
 
+  // Behind the copy the tiles go quiet: dimmed per tile (measured at the tile's centre, so each
+  // stays one flat shade with crisp edges) rather than faded per pixel, which reads as blur.
+  vec2 centre = (cell + 0.5) * size - vec2(t * 8.0 * uDpr, 0.0);
+  vec2 q = (centre - vec2(uRes.x * 0.5, uRes.y * 0.56)) / vec2(uRes.x * 0.36, uRes.y * 0.30);
+  float quiet = 1.0 - smoothstep(0.55, 1.25, length(q));
+  quiet = floor(quiet * 5.0 + hash(cell + 11.0) * 0.999) / 5.0;   // stepped, with mosaic dither
+  col *= mix(1.0, 0.12, quiet);
+
   // On a light page the tiles stay true but a touch softer.
   col = mix(col * 0.92, col, uDark);
   float a = face * mix(0.85, 1.0, uDark);
