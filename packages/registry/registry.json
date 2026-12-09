@@ -1994,6 +1994,85 @@
    "meta": {
     "category": "Forms"
    }
+  },
+  {
+   "name": "date-picker",
+   "type": "registry:ui",
+   "title": "Date Picker",
+   "description": "A trigger that opens a calendar for one day.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "calendar",
+    "field",
+    "select"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/date-picker.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "date-range-picker",
+   "type": "registry:ui",
+   "title": "Date Range Picker",
+   "description": "Pick a start and end day, with optional presets.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "calendar",
+    "date-picker",
+    "field",
+    "select"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/date-range-picker.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
+   "name": "color-picker",
+   "type": "registry:ui",
+   "title": "Color Picker",
+   "description": "A colour chip that opens an area, hue and opacity sliders, hex field and presets.",
+   "dependencies": [
+    "@kobalte/core"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "date-picker",
+    "field"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/color-picker.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
   }
  ]
 }
