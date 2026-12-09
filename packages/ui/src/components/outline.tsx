@@ -13,6 +13,7 @@ import { useLocale } from "./locale-provider";
  * and lights up beside the section being read.
  *
  *   <Outline items={[{ id: "usage", title: "Usage", depth: 2 }, …]} />      sticky rail beside the article
+ *   <Outline items={items} track="line" />                                  one straight rail; nesting by indent only
  *   <OutlinePopover items={items} />                                         one button on narrow screens
  *   const active = useActiveHeading(() => ["usage", "api"], { line: 112 })
  *
@@ -23,11 +24,13 @@ import { useLocale } from "./locale-provider";
  * switch to the shared Popover and ScrollArea components once they land.
  */
 
-export type OutlineItem = { id: string; title: string; depth: 2 | 3 };
+export type OutlineItem = { id: string; title: string; depth: 2 | 3 | 4 };
 export type OutlineVariant = "section" | "range" | "progress";
+/** `stepped` moves the track in for nested headings; `line` keeps one straight rail and indents only the text. */
+export type OutlineTrack = "stepped" | "line";
 
 /** Track x per depth (px from the list's start edge) and the length of the step between depths. */
-const TRACK_X = { 2: 1, 3: 13 } as const;
+const TRACK_X = { 2: 1, 3: 13, 4: 13 } as const;
 const STEP = 8;
 const DEFAULT_LINE = 112;
 /** Px a heading has to travel past the line before the current section changes back. */
@@ -75,11 +78,16 @@ function createHeadingState(ids: Accessor<readonly string[]>, line: Accessor<num
       let frame = 0;
       const update = () => {
         frame = 0;
-        if (!els.length) return;
         const root = document.documentElement;
         // clientHeight stays put while a phone's toolbar slides; the clamp ignores overscroll.
         const view = root.clientHeight;
         const maxScroll = Math.max(0, root.scrollHeight - view);
+        // The page position doesn't depend on the headings, so it updates even before they exist.
+        if (track) {
+          const fraction = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+          setPosition(Math.round(fraction * 1000) / 1000);
+        }
+        if (!els.length) return;
         const remaining = maxScroll - Math.min(Math.max(window.scrollY, 0), maxScroll);
         // Over the last screen of scroll the line slides down to the bottom edge, so the short
         // sections at the end take their turn in order instead of the last one jumping in.
@@ -96,10 +104,6 @@ function createHeadingState(ids: Accessor<readonly string[]>, line: Accessor<num
         let shown = next;
         for (let i = 0; i < tops.length; i++) if (tops[i]! < view) shown = i;
         setLastVisible(els[Math.max(shown, next)]!.id);
-        if (track) {
-          const fraction = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-          setPosition(Math.round(fraction * 1000) / 1000);
-        }
       };
       afterSettle = () => {
         const id = active();
@@ -156,7 +160,14 @@ function createScrolledPast(threshold: number) {
 type Track = { d: string; height: number; width: number; active?: { top: number; bottom: number } };
 
 /** One path down the list's start edge, built from the links' offsets; a depth change is a short diagonal. */
-function buildTrack(list: HTMLElement, mode: OutlineVariant, activeId: string | undefined, lastId: string | undefined, position: number): Track | null {
+function buildTrack(
+  list: HTMLElement,
+  mode: OutlineVariant,
+  shape: OutlineTrack,
+  activeId: string | undefined,
+  lastId: string | undefined,
+  position: number,
+): Track | null {
   const links = [...list.querySelectorAll<HTMLElement>("[data-outline-id]")];
   if (links.length === 0) return null;
   let d = "";
@@ -166,7 +177,8 @@ function buildTrack(list: HTMLElement, mode: OutlineVariant, activeId: string | 
   let firstTop: number | undefined;
   let lastBottom = 0;
   links.forEach((link, i) => {
-    const x = TRACK_X[link.dataset.depth === "3" ? 3 : 2];
+    const depth = Number(link.dataset.depth) as 2 | 3 | 4;
+    const x = shape === "line" ? TRACK_X[2] : (TRACK_X[depth] ?? TRACK_X[2]);
     const top = link.offsetTop;
     const bottom = top + link.offsetHeight;
     const stepped = i > 0 && x !== prevX;
@@ -181,7 +193,7 @@ function buildTrack(list: HTMLElement, mode: OutlineVariant, activeId: string | 
     if (link.dataset.outlineId === activeId) current = range;
     if (link.dataset.outlineId === lastId) last = range;
   });
-  const base = { d, height: list.scrollHeight, width: TRACK_X[3] + 2 };
+  const base = { d, height: list.scrollHeight, width: (shape === "line" ? TRACK_X[2] : TRACK_X[3]) + 2 };
   if (mode === "progress") {
     // The reader's place in the page's scroll range, drawn straight down the track.
     const from = firstTop ?? 0;
@@ -198,6 +210,7 @@ function buildTrack(list: HTMLElement, mode: OutlineVariant, activeId: string | 
 function OutlineList(props: {
   items: readonly OutlineItem[];
   mode: OutlineVariant;
+  shape: OutlineTrack;
   state: HeadingState;
   onSelect: (id: string) => void;
   ref?: (el: HTMLUListElement) => void;
@@ -215,7 +228,7 @@ function OutlineList(props: {
     if (indicator) indicator.style.clipPath = `inset(${edges.top}px -2px ${Math.max(0, height - edges.bottom)}px -2px)`;
   };
 
-  const place = () => setTrack(buildTrack(list, props.mode, props.state.active(), props.state.lastVisible(), props.state.position()));
+  const place = () => setTrack(buildTrack(list, props.mode, props.shape, props.state.active(), props.state.lastVisible(), props.state.position()));
 
   onSettled(() => {
     place();
@@ -225,7 +238,7 @@ function OutlineList(props: {
   });
 
   createEffect(
-    () => [props.mode, props.state.active(), props.state.lastVisible(), props.state.position(), props.items] as const,
+    () => [props.mode, props.shape, props.state.active(), props.state.lastVisible(), props.state.position(), props.items] as const,
     () => {
       if (list) place();
     },
@@ -288,6 +301,7 @@ function OutlineList(props: {
               class={cn(
                 "block rounded-sm py-1 ps-3.5 text-muted-foreground transition-colors duration-instant outline-none hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current=location]:text-foreground",
                 item.depth === 3 && "ps-6.5 text-ui-sm",
+                item.depth === 4 && "ps-9.5 text-ui-sm",
               )}
             >
               <span class="block break-words">{item.title}</span>
@@ -347,6 +361,8 @@ export type OutlineProps = Omit<JSX.HTMLAttributes<HTMLElement>, "title" | "chil
   maxHeight?: string;
   /** What the track lights: `section` the entry being read, `range` the entries on screen, `progress` how far the page is read. */
   variant?: OutlineVariant;
+  /** The track's shape: `stepped` moves in for nested headings, `line` stays one straight rail. Default "stepped". */
+  track?: OutlineTrack;
 };
 
 /**
@@ -355,7 +371,7 @@ export type OutlineProps = Omit<JSX.HTMLAttributes<HTMLElement>, "title" | "chil
  */
 export function Outline(props: OutlineProps) {
   const locale = useLocale();
-  const rest = omit(props, "items", "title", "activeLine", "backToTop", "maxHeight", "variant", "class", "style", "aria-label");
+  const rest = omit(props, "items", "title", "activeLine", "backToTop", "maxHeight", "variant", "track", "class", "style", "aria-label");
   const title = () => (props.title === undefined ? locale.labels.onThisPage : props.title);
   const variant = () => props.variant ?? "section";
   const ids = createMemo(() => props.items.map((i) => i.id));
@@ -378,7 +394,7 @@ export function Outline(props: OutlineProps) {
         <p class="shrink-0 font-medium text-foreground">{title()}</p>
       </Show>
       <div ref={setBox} class="-ms-1 min-h-0 flex-1 overflow-y-auto overscroll-contain ps-1 pe-3 scrollbar-thin scroll-fade-y">
-        <OutlineList items={props.items} mode={variant()} state={state} onSelect={state.select} ref={setList} />
+        <OutlineList items={props.items} mode={variant()} shape={props.track ?? "stepped"} state={state} onSelect={state.select} ref={setList} />
       </div>
       <Show when={props.backToTop ?? true}>
         {/* The divider belongs to the link: both fade in together, and the row keeps its space. */}
@@ -405,11 +421,12 @@ export type OutlinePopoverProps = Omit<OutlineProps, "maxHeight" | "style">;
  */
 export function OutlinePopover(props: OutlinePopoverProps) {
   const locale = useLocale();
-  const rest = omit(props, "items", "title", "activeLine", "backToTop", "variant", "class", "aria-label");
+  const rest = omit(props, "items", "title", "activeLine", "backToTop", "variant", "track", "class", "aria-label");
   const title = () => (props.title === undefined ? locale.labels.onThisPage : props.title);
   const variant = () => props.variant ?? "section";
   const ids = createMemo(() => props.items.map((i) => i.id));
-  const state = createHeadingState(ids, () => props.activeLine ?? DEFAULT_LINE, () => variant() === "progress");
+  // Always tracks the scroll position: the trigger shows it as a ring.
+  const state = createHeadingState(ids, () => props.activeLine ?? DEFAULT_LINE, () => true);
   const [open, setOpen] = createSignal(false);
   const [box, setBox] = createSignal<HTMLDivElement>();
   const [list, setList] = createSignal<HTMLUListElement>();
@@ -422,6 +439,7 @@ export function OutlinePopover(props: OutlinePopoverProps) {
       <KPopover open={open()} onOpenChange={setOpen} placement="bottom-start" gutter={6} sameWidth>
         <KPopover.Trigger class={cn(buttonVariants({ variant: "secondary" }), "group/trigger w-full")}>
           <span class="flex min-w-0 flex-1 items-center gap-2 text-start">
+            <ProgressRing value={state.position()} />
             <span class="shrink-0 text-foreground">{title() ?? locale.labels.onThisPage}</span>
             <Show when={scrolled() && current()}>
               {(c) => (
@@ -448,6 +466,7 @@ export function OutlinePopover(props: OutlinePopoverProps) {
               <OutlineList
                 items={props.items}
                 mode={variant()}
+                shape={props.track ?? "stepped"}
                 state={state}
                 ref={setList}
                 onSelect={(id) => {
@@ -471,5 +490,25 @@ export function OutlinePopover(props: OutlinePopoverProps) {
         </KPopover.Portal>
       </KPopover>
     </nav>
+  );
+}
+
+/** How far the page has been read, as a small ring. Decorative: the current section is in the label. */
+function ProgressRing(props: { value: number }) {
+  return (
+    <svg data-slot="outline-progress" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" class="shrink-0 -rotate-90">
+      <circle cx="7" cy="7" r="5.5" class="stroke-border" stroke-width="2" />
+      <circle
+        cx="7"
+        cy="7"
+        r="5.5"
+        class="stroke-foreground transition-[stroke-dashoffset] duration-quick ease-ash motion-reduce:transition-none"
+        stroke-width="2"
+        stroke-linecap="round"
+        pathLength={1}
+        stroke-dasharray="1"
+        style={{ "stroke-dashoffset": String(1 - Math.max(0, Math.min(1, props.value))) }}
+      />
+    </svg>
   );
 }
