@@ -2,16 +2,15 @@ import { onSettled, untrack } from "solid-js";
 import { THEME_CHANGE_EVENT } from "@/lib/theme";
 
 /*
- * The landing hero's backdrop: a wall of small glazed mosaic tiles, after the rainbow-tiled
- * walls of underground stations. Bands of colour in rainbow order lean and sway along the wall and
- * dissolve into each other tile by tile;
- * every tile is fired a shade differently, a darker band runs every few courses, the glaze catches
- * a lamp that follows the cursor, and now and then a light passes along it like a train.
+ * The landing hero's backdrop: a rainbow ring laid in small glazed mosaic tiles, after the
+ * rainbow-tiled station walls of Hong Kong. Seven bands, red outside to violet inside, wrap the
+ * copy in a wide oval; the copy sits in its opening on clean ground. Band edges are ragged the way
+ * hand-set mosaic is, every tile is fired a shade differently, loose grey tiles scatter outward
+ * and thin out, a slow shimmer travels over the arch, and the glaze catches a lamp at the cursor.
  *
- * Plain WebGL with one fragment shader, no library. With an accent set, the accent joins the
- * palette. It stops drawing off
- * screen and in hidden tabs, draws one frame under reduced motion, and leaves the canvas empty
- * without WebGL, so the CSS glow behind it shows instead.
+ * Plain WebGL with one fragment shader, no library. With an accent set, the accent becomes the
+ * innermost band. It stops drawing off screen and in hidden tabs, draws one frame under reduced
+ * motion, and leaves the canvas empty without WebGL, so the CSS glow behind it shows instead.
  */
 
 const VERT = `attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
@@ -22,22 +21,21 @@ uniform vec2 uRes;
 uniform float uDpr;
 uniform float uTime;
 uniform vec2 uMouse;     // canvas pixels, y up; far away when the cursor is elsewhere
-uniform vec3 uAccent;    // joins the palette when an accent is set
+uniform vec3 uAccent;
 uniform float uUseAccent;
 uniform float uDark;
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 
-// Glazed tiles in rainbow order, one colour per band along the wall.
-vec3 zone(float i) {
-  i = mod(i, 7.0);
-  if (i < 1.0) return vec3(0.88, 0.20, 0.22);  // red
-  if (i < 2.0) return vec3(0.96, 0.47, 0.14);  // orange
-  if (i < 3.0) return vec3(0.98, 0.78, 0.20);  // yellow
-  if (i < 4.0) return vec3(0.26, 0.70, 0.36);  // green
-  if (i < 5.0) return vec3(0.12, 0.64, 0.78);  // cyan
-  if (i < 6.0) return vec3(0.20, 0.36, 0.86);  // blue
-  return vec3(0.56, 0.30, 0.80);               // violet
+// Rainbow, outermost band first.
+vec3 band(float i) {
+  if (i < 1.0) return vec3(0.90, 0.22, 0.24);  // red
+  if (i < 2.0) return vec3(0.97, 0.49, 0.16);  // orange
+  if (i < 3.0) return vec3(0.98, 0.80, 0.22);  // yellow
+  if (i < 4.0) return vec3(0.27, 0.72, 0.38);  // green
+  if (i < 5.0) return vec3(0.13, 0.66, 0.80);  // cyan
+  if (i < 6.0) return vec3(0.22, 0.38, 0.88);  // blue
+  return mix(vec3(0.58, 0.32, 0.82), uAccent, uUseAccent);  // violet, or the accent
 }
 
 float roundBox(vec2 p, vec2 b, float r) {
@@ -47,72 +45,63 @@ float roundBox(vec2 p, vec2 b, float r) {
 
 void main() {
   vec2 px = gl_FragCoord.xy;
-  float size = 24.0 * uDpr;
-  float grout = 2.0 * uDpr;
   float t = uTime;
+  // Smaller tiles on narrower screens, so a full rainbow still fits.
+  float size = clamp(uRes.x / uDpr / 60.0, 13.0, 22.0) * uDpr;
+  float grout = 2.0 * uDpr;
 
-  // The wall slides slowly, like the view from a carriage pulling in.
-  vec2 wp = px + vec2(t * 8.0 * uDpr, 0.0);
-  vec2 cell = floor(wp / size);
-  vec2 local = mod(wp, size) - size * 0.5;
+  vec2 cell = floor(px / size);
+  vec2 local = mod(px, size) - size * 0.5;
   vec2 hb = vec2(size * 0.5 - grout);
-  float d = roundBox(local, hb, 2.5 * uDpr);
-  float face = 1.0 - smoothstep(-0.8, 0.8, d);
+  float face = 1.0 - smoothstep(-0.8, 0.8, roundBox(local, hb, 2.5 * uDpr));
+  vec2 centre = (cell + 0.5) * size;
 
-  // Zones run along the wall, with a ragged mosaic edge: near a boundary, tiles pick the
-  // neighbouring colour at random, so one colour dissolves into the next.
-  // Bands lean and sway like a ribbon, so the rainbow flows rather than standing in columns.
-  float zoneW = 11.0;                                   // tiles per band
-  float zx = cell.x / zoneW + cell.y * 0.06 + 0.45 * sin(cell.y * 0.22 + t * 0.25) + 0.2 * sin(cell.x * 0.05 - t * 0.15);
-  float zi = floor(zx);
-  float f = fract(zx);
-  float r1 = hash(cell);
-  float spill = smoothstep(0.5, 1.0, f);
-  float zid = r1 < spill ? zi + 1.0 : zi;
-  vec3 base = zone(zid);
-  base = mix(base, uAccent, uUseAccent * step(0.5, hash(vec2(zid, 9.0))) * 0.9);
+  // A wide oval ring around the copy: the opening clears the headline, and the seven bands fill
+  // the rest of the width out to the edges.
+  vec2 o = vec2(uRes.x * 0.5, uRes.y * 0.80);
+  float r0 = uRes.x * 0.30;
+  float bw = uRes.x * 0.03;
+  float rOut = r0 + bw * 7.0;
+  vec2 rel = (centre - o) * vec2(1.0, 1.0 / 0.85);
+  float dist = length(rel);
+  // Ragged, hand-set edges: each tile's radius is nudged a little.
+  float j = (hash(cell) - 0.5) * bw * 0.35;
+  float k = (rOut - (dist + j)) / bw;            // 0 at the outer edge, 7 at the inner
+  float inArch = step(0.0, k) * step(k, 7.0);
 
-  // Every tile is fired a little differently: shade and a touch of hue drift.
-  float shade = 0.78 + 0.34 * hash(cell + 2.0);
-  base *= shade;
-  // A few odd tiles: paler or darker, the way repaired walls look.
+  float shade = 0.80 + 0.30 * hash(cell + 2.0);
+  vec3 col = band(floor(k)) * shade;
+  // Now and then a pale tile, like a repair.
   float odd = hash(cell + 5.0);
-  base = odd > 0.965 ? mix(base, vec3(0.95), 0.55) : odd < 0.03 ? base * 0.55 : base;
+  col = odd > 0.985 ? mix(col, vec3(1.0), 0.5) : col;
 
-  // A station band: a darker course every so often.
-  float band = step(mod(cell.y, 13.0), 0.5);
-  base *= mix(1.0, 0.55, band);
+  // A shimmer travels over the arch from one foot to the other, then rests.
+  float ang = atan(-rel.y, rel.x);                              // 0 right, pi/2 bottom, pi left
+  ang = ang < 0.0 ? ang + 6.28318 : ang;
+  float sweep = fract(t * 0.06) * 7.5 - 0.6;                    // goes round, then rests
+  float shimmer = exp(-pow((ang - sweep) / 0.35, 2.0));
+  col *= 0.78 + 0.55 * shimmer;
 
-  // Glaze: a soft overhead light, a sheen down each tile, and a lamp at the cursor.
-  float over = 0.55 + 0.45 * smoothstep(0.0, uRes.y, px.y);
-  float lamp = exp(-pow(distance(px, uMouse) / (180.0 * uDpr), 2.0));
+  // Loose neutral tiles scatter outward from the arch and thin out; none inside it.
+  float out_ = (dist - rOut) / (uRes.x * 0.12);
+  float loose = step(0.0, out_) * step(hash(cell + 9.0), 0.55 * (1.0 - smoothstep(0.0, 1.0, out_)));
+  vec3 grey = mix(vec3(0.20), vec3(0.80), 1.0 - uDark) * (0.75 + 0.5 * hash(cell + 4.0));
+  // Near the arch the loose tiles borrow its colour.
+  grey = mix(grey, band(0.0) * 0.6, 0.35 * (1.0 - smoothstep(0.0, 0.15, out_)));
+
+  float lamp = exp(-pow(distance(px, uMouse) / (160.0 * uDpr), 2.0));
   vec2 uv = local / hb;
   float sheen = pow(max(0.0, 1.0 - length(uv - vec2(-0.35, 0.4))), 3.0);
-  float bevel = smoothstep(-3.0 * uDpr, 0.0, d);
 
-  // A light passes along the wall now and then, like a train's windows going by.
-  float pass = fract(t * 0.05);
-  float trainX = (pass * 1.8 - 0.4) * uRes.x;
-  float train = exp(-pow((px.x - trainX) / (uRes.x * 0.12), 2.0)) * smoothstep(0.0, 0.1, pass) * (1.0 - smoothstep(0.75, 0.9, pass));
-  float flicker = 0.6 + 0.4 * step(0.5, fract(px.x / (90.0 * uDpr) + t * 2.0));
+  vec3 tile = inArch > 0.5 ? col : grey;
+  float on = max(inArch, loose);
+  tile *= 1.0 + lamp * 0.5;
+  tile += vec3(1.0) * sheen * (0.08 + 0.3 * lamp + 0.15 * shimmer * inArch);
 
-  vec3 col = base * (over * 0.85 + lamp * 0.6 + train * 0.5 * flicker);
-  col += vec3(1.0) * sheen * (0.10 + 0.35 * lamp + 0.25 * train);
-  col *= 1.0 - bevel * 0.35;
-
-  // Behind the copy the tiles go quiet: dimmed per tile (measured at the tile's centre, so each
-  // stays one flat shade with crisp edges) rather than faded per pixel, which reads as blur.
-  vec2 centre = (cell + 0.5) * size - vec2(t * 8.0 * uDpr, 0.0);
-  vec2 q = (centre - vec2(uRes.x * 0.5, uRes.y * 0.56)) / vec2(uRes.x * 0.36, uRes.y * 0.30);
-  float quiet = 1.0 - smoothstep(0.55, 1.25, length(q));
-  quiet = floor(quiet * 5.0 + hash(cell + 11.0) * 0.999) / 5.0;   // stepped, with mosaic dither
-  col *= mix(1.0, 0.12, quiet);
-
-  // On a light page the tiles stay true but a touch softer.
-  col = mix(col * 0.92, col, uDark);
-  float a = face * mix(0.85, 1.0, uDark);
-  gl_FragColor = vec4(col * a, a);
+  float a = face * on * mix(0.9, 1.0, uDark) * (inArch > 0.5 ? 1.0 : mix(0.5, 0.35, uDark) + 0.4 * lamp);
+  gl_FragColor = vec4(tile * a, a);
 }`;
+
 
 /** Any CSS colour as 0..1 RGB, resolved through the computed style and a 1px canvas. */
 function rgb(expr: string): [number, number, number] {
