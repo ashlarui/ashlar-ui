@@ -10,13 +10,20 @@ export default {
   ],
   accessibility: [
     '`role="status"` announces each phase once, not every letter change.',
-    "Under reduced motion phases swap without the roll and the shimmer stops.",
+    "Under reduced motion phases swap without the roll, the shimmer stops and every indicator holds a still frame.",
+    "The running timer is hidden from screen readers; the done label says how long it took.",
   ],
   usage: {
     imports: `import { ThinkingLoader } from "@/components/ui/thinking-loader"`,
     code: `<ThinkingLoader done={finished()} />`,
   },
-  examples: [],
+  examples: [
+    {
+      id: "indicators",
+      title: "Indicators",
+      description: "Five marks for the working state, each with the elapsed time.",
+    },
+  ],
   api: [
     {
       name: "ThinkingLoader",
@@ -59,6 +66,17 @@ export default {
         {
           name: "size",
           type: '"sm" | "md"',
+        },
+        {
+          name: "indicator",
+          type: '"rays" | "wave" | "spin" | "stars" | "infinity"',
+          default: '"rays"',
+          description: "The mark beside the label. Every one turns into the check when done.",
+        },
+        {
+          name: "timer",
+          type: "boolean",
+          description: "Count the seconds after the label while it works.",
         },
         {
           name: "variant",
