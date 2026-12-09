@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { TimePicker } from "@solid-ashlar/ui/components/time-picker";
+import { Field, FieldDescription, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { TimePicker } from "@ashlar-ui/ui/components/time-picker";
 
 export default function TimePickerDemo() {
   return (

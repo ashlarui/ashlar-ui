@@ -1,5 +1,5 @@
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Kbd } from "@solid-ashlar/ui/components/kbd"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Kbd } from "@ashlar-ui/ui/components/kbd"
 
 export default function KbdInButton() {
   return (

@@ -1,7 +1,7 @@
 import { NumberField as KNumberField } from "@kobalte/core/number-field";
 import type { JSX } from "@solidjs/web";
 import { Show, createUniqueId, untrack } from "solid-js";
-import { useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { MinusIcon, PlusIcon } from "../icons";
 import { cn } from "../lib/utils";
 import { useField, useFieldControl } from "./field";

@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { ActionSwapRollText } from "@solid-ashlar/ui/components/action-swap-roll";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { ActionSwapRollText } from "@ashlar-ui/ui/components/action-swap-roll";
 
 const steps = ["Queued", "Building", "Deploying", "Live"];
 

@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { FilterMenu, type FilterValue } from "@solid-ashlar/ui/components/filter-menu";
+import { FilterMenu, type FilterValue } from "@ashlar-ui/ui/components/filter-menu";
 
 const groups = [
   { id: "status", label: "Status", options: [{ id: "open", label: "Open" }, { id: "closed", label: "Closed" }] },

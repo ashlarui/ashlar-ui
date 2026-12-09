@@ -1,4 +1,4 @@
-import { Combobox, ComboboxContent, ComboboxInput } from "@solid-ashlar/ui/components/combobox";
+import { Combobox, ComboboxContent, ComboboxInput } from "@ashlar-ui/ui/components/combobox";
 
 const fruits = ["Apple", "Apricot", "Banana", "Cherry", "Grape", "Mango", "Pear"];
 

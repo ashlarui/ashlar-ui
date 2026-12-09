@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js"
-import { BellIcon, ChevronRightIcon, LockIcon, UserIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Switch } from "@solid-ashlar/ui/components/switch"
-import { Label } from "@solid-ashlar/ui/components/label"
+import { BellIcon, ChevronRightIcon, LockIcon, UserIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Switch } from "@ashlar-ui/ui/components/switch"
+import { Label } from "@ashlar-ui/ui/components/label"
 import {
   MorphingModal,
   MorphingModalContent,
@@ -12,7 +12,7 @@ import {
   MorphingModalTitle,
   MorphingModalTrigger,
   MorphingModalView,
-} from "@solid-ashlar/ui/components/morphing-modal"
+} from "@ashlar-ui/ui/components/morphing-modal"
 
 export default function MorphingModalViewChange() {
   const [view, setView] = createSignal("main")

@@ -1,4 +1,4 @@
-import { DateRangePicker } from "@solid-ashlar/ui/components/date-range-picker";
+import { DateRangePicker } from "@ashlar-ui/ui/components/date-range-picker";
 
 const daysAgo = (n: number) => new Date(Date.now() - n * 864e5);
 

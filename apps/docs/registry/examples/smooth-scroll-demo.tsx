@@ -1,6 +1,6 @@
 import { For } from "solid-js";
-import { ScrollProgress } from "@solid-ashlar/ui/components/scroll-progress";
-import { SmoothScroll } from "@solid-ashlar/ui/components/smooth-scroll";
+import { ScrollProgress } from "@ashlar-ui/ui/components/scroll-progress";
+import { SmoothScroll } from "@ashlar-ui/ui/components/smooth-scroll";
 
 export default function SmoothScrollDemo() {
   return (

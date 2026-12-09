@@ -1,4 +1,4 @@
-import { Sparkline } from "@solid-ashlar/ui/components/charts/sparkline";
+import { Sparkline } from "@ashlar-ui/ui/components/charts/sparkline";
 
 function rng(seed: number) {
   let s = seed;

@@ -1,7 +1,7 @@
 import { For } from "solid-js";
-import { Field, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { Input } from "@solid-ashlar/ui/components/input";
-import { Select, SelectContent, SelectTrigger, SelectValue } from "@solid-ashlar/ui/components/select";
+import { Field, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { Input } from "@ashlar-ui/ui/components/input";
+import { Select, SelectContent, SelectTrigger, SelectValue } from "@ashlar-ui/ui/components/select";
 
 const regions = ["Hong Kong", "Singapore", "Tokyo"];
 

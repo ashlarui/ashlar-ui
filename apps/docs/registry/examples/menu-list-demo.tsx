@@ -1,6 +1,6 @@
 import { For, Show, createSignal } from "solid-js"
-import { AlignLeftIcon, ImageIcon, ListTodoIcon, QuoteIcon, TableIcon, TypeIcon } from "@solid-ashlar/ui/icons"
-import { Input } from "@solid-ashlar/ui/components/input"
+import { AlignLeftIcon, ImageIcon, ListTodoIcon, QuoteIcon, TableIcon, TypeIcon } from "@ashlar-ui/ui/icons"
+import { Input } from "@ashlar-ui/ui/components/input"
 import {
   MenuList,
   MenuListEmpty,
@@ -10,7 +10,7 @@ import {
   MenuListLabel,
   MenuListShortcut,
   type MenuListHandle,
-} from "@solid-ashlar/ui/components/menu-list"
+} from "@ashlar-ui/ui/components/menu-list"
 
 const blocks = [
   { id: "text", title: "Text", description: "Plain paragraph", Icon: AlignLeftIcon },

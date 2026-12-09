@@ -1,6 +1,6 @@
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@solid-ashlar/ui/components/input-group";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@ashlar-ui/ui/components/input-group";
 import { createSignal } from "solid-js";
-import { SendIcon } from "@solid-ashlar/ui/icons";
+import { SendIcon } from "@ashlar-ui/ui/icons";
 
 export default function InputGroupTextareaExample() {
   const [text, setText] = createSignal("");

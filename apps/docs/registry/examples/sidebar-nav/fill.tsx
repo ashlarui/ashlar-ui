@@ -1,6 +1,6 @@
 import { For } from "solid-js"
-import { CalendarDaysIcon, ChartIcon, HomeIcon, InboxIcon, SettingsIcon } from "@solid-ashlar/ui/icons"
-import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@solid-ashlar/ui/components/sidebar-nav"
+import { CalendarDaysIcon, ChartIcon, HomeIcon, InboxIcon, SettingsIcon } from "@ashlar-ui/ui/icons"
+import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@ashlar-ui/ui/components/sidebar-nav"
 
 const pages = [
   { label: "Overview", icon: HomeIcon },

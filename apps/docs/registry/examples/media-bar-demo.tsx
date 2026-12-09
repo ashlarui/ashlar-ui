@@ -1,8 +1,8 @@
 import { For, Show, createEffect, createSignal, onCleanup } from "solid-js"
-import { BottomStack } from "@solid-ashlar/ui/components/bottom-stack"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { MediaBar, markSpeaking } from "@solid-ashlar/ui/components/media-bar"
-import { HeadphonesIcon } from "@solid-ashlar/ui/icons"
+import { BottomStack } from "@ashlar-ui/ui/components/bottom-stack"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { MediaBar, markSpeaking } from "@ashlar-ui/ui/components/media-bar"
+import { HeadphonesIcon } from "@ashlar-ui/ui/icons"
 
 const BLOCKS = [
   "Release notes",

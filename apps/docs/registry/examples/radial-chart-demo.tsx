@@ -1,4 +1,4 @@
-import { RadialChart } from "@solid-ashlar/ui/components/charts/radial-chart";
+import { RadialChart } from "@ashlar-ui/ui/components/charts/radial-chart";
 
 const hours = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17].map((h, i) => ({
   name: `${h}:00`,

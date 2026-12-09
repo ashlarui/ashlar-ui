@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { ColorPickerPanel } from "@solid-ashlar/ui/components/color-picker";
+import { ColorPickerPanel } from "@ashlar-ui/ui/components/color-picker";
 
 export default function ColorPickerInline() {
   const [colour, setColour] = createSignal("#be123c");

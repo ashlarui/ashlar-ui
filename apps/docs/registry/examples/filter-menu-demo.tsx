@@ -1,4 +1,4 @@
-import { FilterMenu } from "@solid-ashlar/ui/components/filter-menu";
+import { FilterMenu } from "@ashlar-ui/ui/components/filter-menu";
 
 const groups = [
   { id: "stage", label: "Stage", options: [{ id: "new", label: "New lead" }, { id: "qualified", label: "Qualified" }, { id: "won", label: "Won" }, { id: "lost", label: "Lost" }] },

@@ -1,6 +1,6 @@
 import { For } from "solid-js";
-import { ACCENT_LABELS, ACCENTS, useAccent } from "@solid-ashlar/ui/components/accent-picker";
-import { NativeSelect, NativeSelectOption } from "@solid-ashlar/ui/components/native-select";
+import { ACCENT_LABELS, ACCENTS, useAccent } from "@ashlar-ui/ui/components/accent-picker";
+import { NativeSelect, NativeSelectOption } from "@ashlar-ui/ui/components/native-select";
 
 export default function AccentPickerCustom() {
   const [accent, setAccent] = useAccent();

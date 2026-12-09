@@ -1,4 +1,4 @@
-import { Kbd, KbdGroup } from "@solid-ashlar/ui/components/kbd"
+import { Kbd, KbdGroup } from "@ashlar-ui/ui/components/kbd"
 
 export default function KbdDemo() {
   return (

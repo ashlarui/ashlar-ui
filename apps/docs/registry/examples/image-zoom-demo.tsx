@@ -1,4 +1,4 @@
-import { ImageZoom } from "@solid-ashlar/ui/components/image-zoom";
+import { ImageZoom } from "@ashlar-ui/ui/components/image-zoom";
 
 export default function ImageZoomDemo() {
   return (

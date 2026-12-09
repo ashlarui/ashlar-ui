@@ -1,4 +1,4 @@
-import { ChangeSummary } from "@solid-ashlar/ui/components/change-summary";
+import { ChangeSummary } from "@ashlar-ui/ui/components/change-summary";
 
 export default function ChangeSummaryDemo() {
   return (

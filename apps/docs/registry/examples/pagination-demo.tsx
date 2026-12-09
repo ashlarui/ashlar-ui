@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js"
-import { Pagination, PaginationPageSize, PaginationSummary } from "@solid-ashlar/ui/components/pagination"
+import { Pagination, PaginationPageSize, PaginationSummary } from "@ashlar-ui/ui/components/pagination"
 
 export default function PaginationDemo() {
   const [page, setPage] = createSignal(4)

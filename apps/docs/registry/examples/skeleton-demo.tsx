@@ -1,4 +1,4 @@
-import { Skeleton } from "@solid-ashlar/ui/components/skeleton"
+import { Skeleton } from "@ashlar-ui/ui/components/skeleton"
 
 export default function SkeletonDemo() {
   return (

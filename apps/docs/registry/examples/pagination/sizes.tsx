@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js"
-import { Pagination } from "@solid-ashlar/ui/components/pagination"
+import { Pagination } from "@ashlar-ui/ui/components/pagination"
 
 export default function PaginationSizes() {
   const [page, setPage] = createSignal(4)

@@ -1,4 +1,4 @@
-import { Radio, RadioGroup } from "@solid-ashlar/ui/components/radio";
+import { Radio, RadioGroup } from "@ashlar-ui/ui/components/radio";
 
 export default function RadioDemo() {
   return (

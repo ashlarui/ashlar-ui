@@ -1,4 +1,4 @@
-import { Button } from "@solid-ashlar/ui/components/button";
+import { Button } from "@ashlar-ui/ui/components/button";
 
 const Plus = () => (
   <svg data-icon="inline-start" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">

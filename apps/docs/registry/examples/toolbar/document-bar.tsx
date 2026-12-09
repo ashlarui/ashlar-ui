@@ -1,5 +1,5 @@
-import { DownloadIcon, UndoIcon, UploadIcon } from "@solid-ashlar/ui/icons"
-import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "@solid-ashlar/ui/components/toolbar"
+import { DownloadIcon, UndoIcon, UploadIcon } from "@ashlar-ui/ui/icons"
+import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "@ashlar-ui/ui/components/toolbar"
 
 export default function ToolbarDocumentBar() {
   return (

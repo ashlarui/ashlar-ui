@@ -1,5 +1,5 @@
-import { Label } from "@solid-ashlar/ui/components/label"
-import { Textarea } from "@solid-ashlar/ui/components/textarea"
+import { Label } from "@ashlar-ui/ui/components/label"
+import { Textarea } from "@ashlar-ui/ui/components/textarea"
 
 export default function TextareaInvalid() {
   return (

@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { ScrollArea } from "@solid-ashlar/ui/components/scroll-area";
+import { ScrollArea } from "@ashlar-ui/ui/components/scroll-area";
 
 /** A sideways strip; `type="always"` keeps the bar showing. */
 export default function ScrollAreaHorizontal() {

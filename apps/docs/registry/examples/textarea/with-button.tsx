@@ -1,6 +1,6 @@
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Label } from "@solid-ashlar/ui/components/label"
-import { Textarea } from "@solid-ashlar/ui/components/textarea"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Label } from "@ashlar-ui/ui/components/label"
+import { Textarea } from "@ashlar-ui/ui/components/textarea"
 
 export default function TextareaWithButton() {
   return (

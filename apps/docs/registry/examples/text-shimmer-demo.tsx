@@ -1,4 +1,4 @@
-import { TextShimmer } from "@solid-ashlar/ui/components/text-shimmer";
+import { TextShimmer } from "@ashlar-ui/ui/components/text-shimmer";
 
 export default function TextShimmerDemo() {
   return (

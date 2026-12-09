@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardPanel, CardTitle } from "@solid-ashlar/ui/components/card"
+import { Card, CardContent, CardDescription, CardHeader, CardPanel, CardTitle } from "@ashlar-ui/ui/components/card"
 
 const variants = ["default", "outline", "ghost"] as const
 

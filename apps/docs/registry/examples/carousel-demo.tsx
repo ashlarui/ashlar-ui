@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@solid-ashlar/ui/components/carousel";
+import { Carousel, CarouselContent, CarouselDots, CarouselItem, CarouselNext, CarouselPrevious } from "@ashlar-ui/ui/components/carousel";
 
 const SLIDES = [
   { src: "/examples/dusk.svg", alt: "Hills at dusk" },

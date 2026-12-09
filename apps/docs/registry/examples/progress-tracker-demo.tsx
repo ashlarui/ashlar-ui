@@ -1,4 +1,4 @@
-import { ProgressTracker } from "@solid-ashlar/ui/components/progress-tracker";
+import { ProgressTracker } from "@ashlar-ui/ui/components/progress-tracker";
 
 export default function ProgressTrackerDemo() {
   return (

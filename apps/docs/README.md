@@ -1,6 +1,6 @@
 # Docs site
 
-Static documentation site: Astro with `@astrojs/solid-js`. Pages are `.astro`; interactive parts are Solid islands built from `@solid-ashlar/ui` (see `D-005`).
+Static documentation site: Astro with `@astrojs/solid-js`. Pages are `.astro`; interactive parts are Solid islands built from `@ashlar-ui/ui` (see `D-005`).
 
 ## Layout
 

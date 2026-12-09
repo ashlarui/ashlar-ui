@@ -1,5 +1,5 @@
-import { MoreHorizontalIcon } from "@solid-ashlar/ui/icons";
-import { Button } from "@solid-ashlar/ui/components/button";
+import { MoreHorizontalIcon } from "@ashlar-ui/ui/icons";
+import { Button } from "@ashlar-ui/ui/components/button";
 import {
   Card,
   CardAction,
@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardPanel,
   CardTitle,
-} from "@solid-ashlar/ui/components/card";
+} from "@ashlar-ui/ui/components/card";
 
 export default function CardDemo() {
   return (

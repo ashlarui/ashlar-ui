@@ -1,4 +1,4 @@
-import { ZoomPan, createZoomPan } from "@solid-ashlar/ui/components/image-zoom";
+import { ZoomPan, createZoomPan } from "@ashlar-ui/ui/components/image-zoom";
 
 /** Pan and zoom inside a box, without the full-screen viewer. */
 export default function ImageZoomPan() {

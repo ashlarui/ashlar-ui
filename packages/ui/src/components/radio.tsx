@@ -2,7 +2,7 @@ import { RadioGroup as KRadioGroup } from "@kobalte/core/radio-group";
 import type { JSX } from "@solidjs/web";
 import { Show, createContext, omit, useContext } from "solid-js";
 import { cva } from "class-variance-authority";
-import { useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { cn, type KobalteAttrs } from "../lib/utils";
 import { useField } from "./field";
 

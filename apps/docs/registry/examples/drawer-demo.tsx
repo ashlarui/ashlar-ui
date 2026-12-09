@@ -1,5 +1,5 @@
 import { For } from "solid-js"
-import { Button } from "@solid-ashlar/ui/components/button"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   Drawer,
   DrawerBody,
@@ -11,9 +11,9 @@ import {
   DrawerTitle,
   DrawerTrigger,
   type DrawerSide,
-} from "@solid-ashlar/ui/components/drawer"
-import { Label } from "@solid-ashlar/ui/components/label"
-import { Switch } from "@solid-ashlar/ui/components/switch"
+} from "@ashlar-ui/ui/components/drawer"
+import { Label } from "@ashlar-ui/ui/components/label"
+import { Switch } from "@ashlar-ui/ui/components/switch"
 
 const settings = [
   { label: "Auto-approve under $50", on: true },

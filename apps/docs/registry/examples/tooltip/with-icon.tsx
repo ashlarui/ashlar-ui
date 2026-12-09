@@ -1,5 +1,5 @@
-import { InfoIcon, LockIcon } from "@solid-ashlar/ui/icons"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@solid-ashlar/ui/components/tooltip"
+import { InfoIcon, LockIcon } from "@ashlar-ui/ui/icons"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@ashlar-ui/ui/components/tooltip"
 
 export default function TooltipWithIcon() {
   return (

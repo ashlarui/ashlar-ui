@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { Field, FieldError, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { Radio, RadioGroup } from "@solid-ashlar/ui/components/radio";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { Field, FieldError, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { Radio, RadioGroup } from "@ashlar-ui/ui/components/radio";
 
 export default function RadioInField() {
   const [value, setValue] = createSignal<string>();

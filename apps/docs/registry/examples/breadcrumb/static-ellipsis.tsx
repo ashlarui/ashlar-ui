@@ -6,7 +6,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@solid-ashlar/ui/components/breadcrumb"
+} from "@ashlar-ui/ui/components/breadcrumb"
 
 export default function BreadcrumbStaticEllipsis() {
   return (

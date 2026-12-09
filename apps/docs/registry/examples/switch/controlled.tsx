@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Switch } from "@solid-ashlar/ui/components/switch";
+import { Switch } from "@ashlar-ui/ui/components/switch";
 
 export default function SwitchControlled() {
   const [enabled, setEnabled] = createSignal(false);

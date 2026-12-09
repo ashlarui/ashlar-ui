@@ -12,10 +12,10 @@ type File = { path: string; type: string; target?: string };
 const REWRITES: [RegExp, string][] = [
   [/(["'])\.\.\/lib\/(utils|motion)\1/g, '"@/lib/$2"'],
   [/(["'])\.\.\/\.\.\/lib\/(utils|motion)\1/g, '"@/lib/$2"'],
-  [/(["'])@solid-ashlar\/core\/control-size\1/g, '"@/lib/control-size"'],
+  [/(["'])@ashlar-ui\/core\/control-size\1/g, '"@/lib/control-size"'],
   [/(["'])\.\.\/icons\1/g, '"@/components/ui/icons"'],
-  [/(["'])@solid-ashlar\/ui\/icons\1/g, '"@/components/ui/icons"'],
-  [/(["'])@solid-ashlar\/ui\/components\/([\w-]+)\1/g, '"@/components/ui/$2"'],
+  [/(["'])@ashlar-ui\/ui\/icons\1/g, '"@/components/ui/icons"'],
+  [/(["'])@ashlar-ui\/ui\/components\/([\w-]+)\1/g, '"@/components/ui/$2"'],
 ];
 
 const rewrite = (src: string) => REWRITES.reduce((s, [re, to]) => s.replace(re, to), src);

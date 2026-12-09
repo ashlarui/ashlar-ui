@@ -1,5 +1,5 @@
 import { createSignal, onSettled } from "solid-js";
-import { ChartTooltip, Grid, LiveLine, LiveLineChart, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/live-line-chart";
+import { ChartTooltip, Grid, LiveLine, LiveLineChart, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/live-line-chart";
 
 type Tick = { date: Date; price: number };
 

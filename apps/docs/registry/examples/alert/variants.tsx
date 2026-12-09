@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from "@solid-ashlar/ui/components/alert";
+import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle } from "@ashlar-ui/ui/components/alert";
 
 const VARIANTS = ["default", "info", "success", "warning", "destructive"] as const;
 

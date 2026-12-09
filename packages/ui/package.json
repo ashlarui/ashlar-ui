@@ -1,5 +1,5 @@
 {
-  "name": "@solid-ashlar/ui",
+  "name": "@ashlar-ui/ui",
   "version": "0.0.0",
   "type": "module",
   "license": "MIT",
@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@kobalte/core": "^2.1.0",
-    "@solid-ashlar/core": "workspace:*",
+    "@ashlar-ui/core": "workspace:*",
     "@tanstack/table-core": "^9.3.1",
     "@tanstack/virtual-core": "^3.19.17",
     "blobatar": "^2.7.0",

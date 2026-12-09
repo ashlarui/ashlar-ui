@@ -1,4 +1,4 @@
-import { Heatmap } from "@solid-ashlar/ui/components/charts/heatmap";
+import { Heatmap } from "@ashlar-ui/ui/components/charts/heatmap";
 
 function rng(seed: number) {
   let s = seed;

@@ -1,5 +1,5 @@
 import { createSignal, Show } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
+import { Button } from "@ashlar-ui/ui/components/button";
 import { CheckIcon, CopyIcon } from "./icons";
 
 /** Icon button that copies `text` and shows a check for a moment. */

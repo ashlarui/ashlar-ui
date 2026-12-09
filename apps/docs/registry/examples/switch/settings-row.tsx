@@ -1,4 +1,4 @@
-import { Switch } from "@solid-ashlar/ui/components/switch";
+import { Switch } from "@ashlar-ui/ui/components/switch";
 
 export default function SwitchSettingsRow() {
   return (

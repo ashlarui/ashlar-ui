@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js"
-import { CopyIcon, EditIcon, FolderIcon, LinkIcon, PinIcon, TrashIcon } from "@solid-ashlar/ui/icons"
+import { CopyIcon, EditIcon, FolderIcon, LinkIcon, PinIcon, TrashIcon } from "@ashlar-ui/ui/icons"
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -15,7 +15,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from "@solid-ashlar/ui/components/context-menu"
+} from "@ashlar-ui/ui/components/context-menu"
 
 export default function ContextMenuDemo() {
   const [pinned, setPinned] = createSignal(false)

@@ -1,5 +1,5 @@
 /*
- * solid-ashlar icon set. Rounded outline icons on a 24x24 grid.
+ * AshlarUI icon set. Rounded outline icons on a 24x24 grid.
  *
  * Drawing rules: artwork spans about 2-22 (a full circle is r=10); every shape
  * uses `line` (stroke 1.75, round caps and joins, no fill); `dot` only for small

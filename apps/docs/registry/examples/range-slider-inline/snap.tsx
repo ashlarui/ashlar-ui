@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { RangeSliderInline } from "@solid-ashlar/ui/components/range-slider-inline";
+import { RangeSliderInline } from "@ashlar-ui/ui/components/range-slider-inline";
 
 export default function RangeSliderInlineSnap() {
   const [value, setValue] = createSignal(40);

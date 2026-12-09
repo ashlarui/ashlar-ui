@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { SegmentedControl } from "@solid-ashlar/ui/components/segmented-control";
+import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
 
 export default function SegmentedControlDemo() {
   const [cycle, setCycle] = createSignal("monthly");

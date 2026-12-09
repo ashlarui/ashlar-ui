@@ -1,4 +1,4 @@
-import { Table, type TableColumn } from "@solid-ashlar/ui/components/table"
+import { Table, type TableColumn } from "@ashlar-ui/ui/components/table"
 
 type Invoice = { id: string; client: string; issued: string; total: number; paid: boolean }
 

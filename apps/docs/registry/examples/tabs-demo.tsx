@@ -1,5 +1,5 @@
-import { ChartIcon, ChatIcon, ListIcon } from "@solid-ashlar/ui/icons"
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@solid-ashlar/ui/components/tabs"
+import { ChartIcon, ChatIcon, ListIcon } from "@ashlar-ui/ui/icons"
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@ashlar-ui/ui/components/tabs"
 
 export default function TabsDemo() {
   return (

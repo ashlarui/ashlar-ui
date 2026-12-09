@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js"
-import { SearchButton } from "@solid-ashlar/ui/components/search-button"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@solid-ashlar/ui/components/dialog"
-import { Input } from "@solid-ashlar/ui/components/input"
+import { SearchButton } from "@ashlar-ui/ui/components/search-button"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@ashlar-ui/ui/components/dialog"
+import { Input } from "@ashlar-ui/ui/components/input"
 
 export default function SearchButtonDemo() {
   const [open, setOpen] = createSignal(false)

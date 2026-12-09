@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
 
-import { EditableTable, type EditableColumn, type EditableRow, type EditableValue } from "@solid-ashlar/ui/components/table-editable"
+import { EditableTable, type EditableColumn, type EditableRow, type EditableValue } from "@ashlar-ui/ui/components/table-editable"
 
 const columns: EditableColumn[] = [
   { key: "guest", header: "Guest", width: 180, grow: true, placeholder: "Name" },

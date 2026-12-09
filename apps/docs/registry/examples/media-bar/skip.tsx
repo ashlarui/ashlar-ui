@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js"
-import { MediaBar } from "@solid-ashlar/ui/components/media-bar"
+import { MediaBar } from "@ashlar-ui/ui/components/media-bar"
 
 const TOTAL = 12
 

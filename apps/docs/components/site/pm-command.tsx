@@ -1,5 +1,5 @@
 import { createSignal, For, onSettled } from "solid-js";
-import { cn } from "@solid-ashlar/ui/lib/utils";
+import { cn } from "@ashlar-ui/ui/lib/utils";
 import { CopyButton } from "./copy-button";
 
 const MANAGERS = ["pnpm", "npm", "yarn", "bun"] as const;

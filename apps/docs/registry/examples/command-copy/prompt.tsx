@@ -1,4 +1,4 @@
-import { PromptCopy } from "@solid-ashlar/ui/components/command-copy";
+import { PromptCopy } from "@ashlar-ui/ui/components/command-copy";
 
 /** Multi-line text to copy, such as a prompt for an agent. */
 export default function CommandCopyPrompt() {

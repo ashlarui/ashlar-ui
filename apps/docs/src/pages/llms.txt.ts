@@ -3,10 +3,10 @@ import { getGroups } from "@/lib/docs";
 import { guides } from "@/lib/guides";
 import { SITE } from "@/lib/site";
 
-/** llms.txt: what solid-ashlar is, and a Markdown link for every docs page. */
+/** llms.txt: what AshlarUI is, and a Markdown link for every docs page. */
 export const GET: APIRoute = () => {
   const lines = [
-    "# solid-ashlar",
+    "# AshlarUI",
     "",
     "> Dense, calm, accessible UI components for SolidJS 2.0, themed by tokens and installed with the shadcn CLI.",
     "",

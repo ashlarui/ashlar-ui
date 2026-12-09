@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { SegmentedControl } from "@solid-ashlar/ui/components/segmented-control";
+import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
 
 /** `tone` colours the selected segment when the value carries meaning; `block` fills the width. */
 export default function SegmentedControlTones() {

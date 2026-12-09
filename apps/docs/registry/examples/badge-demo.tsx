@@ -1,5 +1,5 @@
-import { BoltIcon } from "@solid-ashlar/ui/icons"
-import { Badge, BadgeAvatar } from "@solid-ashlar/ui/components/badge"
+import { BoltIcon } from "@ashlar-ui/ui/icons"
+import { Badge, BadgeAvatar } from "@ashlar-ui/ui/components/badge"
 
 export default function BadgeDemo() {
   return (

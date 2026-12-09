@@ -1,5 +1,5 @@
 import { For } from "solid-js"
-import { CalendarIcon, ClockIcon, MapPinIcon } from "@solid-ashlar/ui/icons"
+import { CalendarIcon, ClockIcon, MapPinIcon } from "@ashlar-ui/ui/icons"
 import {
   BottomSheet,
   BottomSheetBody,
@@ -10,8 +10,8 @@ import {
   BottomSheetHeader,
   BottomSheetTitle,
   BottomSheetTrigger,
-} from "@solid-ashlar/ui/components/bottom-sheet"
-import { Button } from "@solid-ashlar/ui/components/button"
+} from "@ashlar-ui/ui/components/bottom-sheet"
+import { Button } from "@ashlar-ui/ui/components/button"
 
 const stops = [
   { icon: ClockIcon, title: "08:10 · Leave home", detail: "Taxi booked, 25 min to the airport" },

@@ -1,4 +1,4 @@
-# solid-ashlar
+# AshlarUI
 
 Dense, calm, accessible UI components for **SolidJS 2.0**, with design tokens you own.
 
@@ -14,9 +14,9 @@ Principles:
 
 | Package | Contents |
 | --- | --- |
-| `@solid-ashlar/tokens` | `globals.css` (theme tokens, utilities), `theme-accents.css`, `typeset.css`, `fonts.css` |
-| `@solid-ashlar/core` | Shared primitives (`ControlSizeContext`, `useControlSize`) |
-| `@solid-ashlar/ui` | Components (`button`, `segmented-control`, …) and libs (`cn`, motion presets) |
+| `@ashlar-ui/tokens` | `globals.css` (theme tokens, utilities), `theme-accents.css`, `typeset.css`, `fonts.css` |
+| `@ashlar-ui/core` | Shared primitives (`ControlSizeContext`, `useControlSize`) |
+| `@ashlar-ui/ui` | Components (`button`, `segmented-control`, …) and libs (`cn`, motion presets) |
 | `packages/registry` | `registry.json` for the shadcn CLI |
 | `apps/docs` | Astro documentation site with live component pages |
 
@@ -35,13 +35,13 @@ pnpm build
 
 ```css
 /* app.css */
-@import "@solid-ashlar/tokens/styles/globals.css";
-@source "../node_modules/@solid-ashlar/ui/src";
+@import "@ashlar-ui/tokens/styles/globals.css";
+@source "../node_modules/@ashlar-ui/ui/src";
 ```
 
 ```tsx
-import { Button } from "@solid-ashlar/ui/components/button";
-import { SegmentedControl } from "@solid-ashlar/ui/components/segmented-control";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
 ```
 
 ## License

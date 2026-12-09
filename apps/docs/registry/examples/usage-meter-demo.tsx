@@ -1,4 +1,4 @@
-import { UsageMeter } from "@solid-ashlar/ui/components/usage-meter";
+import { UsageMeter } from "@ashlar-ui/ui/components/usage-meter";
 
 export default function UsageMeterDemo() {
   return (

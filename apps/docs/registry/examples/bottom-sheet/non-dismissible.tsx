@@ -1,4 +1,4 @@
-import { Button } from "@solid-ashlar/ui/components/button"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   BottomSheet,
   BottomSheetBody,
@@ -9,7 +9,7 @@ import {
   BottomSheetHeader,
   BottomSheetTitle,
   BottomSheetTrigger,
-} from "@solid-ashlar/ui/components/bottom-sheet"
+} from "@ashlar-ui/ui/components/bottom-sheet"
 
 export default function BottomSheetNonDismissible() {
   return (

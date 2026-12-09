@@ -1,4 +1,4 @@
-import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@solid-ashlar/ui/components/collapsible";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ashlar-ui/ui/components/collapsible";
 
 export default function CollapsibleDemo() {
   return (

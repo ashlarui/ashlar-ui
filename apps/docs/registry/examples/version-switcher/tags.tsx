@@ -1,4 +1,4 @@
-import { VersionSwitcher } from "@solid-ashlar/ui/components/version-switcher";
+import { VersionSwitcher } from "@ashlar-ui/ui/components/version-switcher";
 
 const versions = [
   { value: "next", label: "4.0", href: "#next", tag: "beta" },

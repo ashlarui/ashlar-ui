@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js"
-import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@solid-ashlar/ui/components/sidebar-nav"
+import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@ashlar-ui/ui/components/sidebar-nav"
 
 const KEY = "sidebar-nav-example-collapsed"
 const groups = [

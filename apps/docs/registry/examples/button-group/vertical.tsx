@@ -1,6 +1,6 @@
-import { Button } from "@solid-ashlar/ui/components/button";
-import { ButtonGroup } from "@solid-ashlar/ui/components/button-group";
-import { MinusIcon, PlusIcon } from "@solid-ashlar/ui/icons";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { ButtonGroup } from "@ashlar-ui/ui/components/button-group";
+import { MinusIcon, PlusIcon } from "@ashlar-ui/ui/icons";
 
 export default function ButtonGroupVertical() {
   return (

@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
 
-import { Badge } from "@solid-ashlar/ui/components/badge"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { DataTable, type DataTableColumn } from "@solid-ashlar/ui/components/data-table"
+import { Badge } from "@ashlar-ui/ui/components/badge"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { DataTable, type DataTableColumn } from "@ashlar-ui/ui/components/data-table"
 
 type Transfer = { id: string; recipient: string; status: "Cleared" | "Processing"; amount: number }
 

@@ -1,4 +1,4 @@
-import { ChartTooltip, Grid, Scatter, ScatterChart, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/scatter-chart";
+import { ChartTooltip, Grid, Scatter, ScatterChart, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/scatter-chart";
 
 // Strategies by annualised volatility (x) and return (y), sized by capital.
 const strategies = [

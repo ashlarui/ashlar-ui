@@ -1,6 +1,6 @@
 import { Show, createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { TextReveal } from "@solid-ashlar/ui/components/text-reveal";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { TextReveal } from "@ashlar-ui/ui/components/text-reveal";
 
 export default function TextRevealDemo() {
   const [run, setRun] = createSignal(0);

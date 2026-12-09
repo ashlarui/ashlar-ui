@@ -7,7 +7,7 @@ import {
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuTrigger,
-} from "@solid-ashlar/ui/components/context-menu"
+} from "@ashlar-ui/ui/components/context-menu"
 
 export default function ContextMenuInset() {
   const [bookmarks, setBookmarks] = createSignal(true)

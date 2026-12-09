@@ -1,4 +1,4 @@
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@solid-ashlar/ui/components/hover-card"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ashlar-ui/ui/components/hover-card"
 
 export default function HoverCardDemo() {
   return (

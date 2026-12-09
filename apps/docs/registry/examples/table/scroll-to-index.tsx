@@ -1,6 +1,6 @@
 
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Table, type TableColumn, type TableHandle } from "@solid-ashlar/ui/components/table"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Table, type TableColumn, type TableHandle } from "@ashlar-ui/ui/components/table"
 
 type Reading = { id: string; minute: number; temp: number }
 

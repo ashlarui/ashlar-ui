@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js"
-import { Button } from "@solid-ashlar/ui/components/button"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   BottomSheet,
   BottomSheetBody,
@@ -7,7 +7,7 @@ import {
   BottomSheetFooter,
   BottomSheetHeader,
   BottomSheetTitle,
-} from "@solid-ashlar/ui/components/bottom-sheet"
+} from "@ashlar-ui/ui/components/bottom-sheet"
 
 export default function BottomSheetWithoutHandle() {
   const [open, setOpen] = createSignal(false)

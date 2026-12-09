@@ -1,5 +1,5 @@
-import { Input } from "@solid-ashlar/ui/components/input"
-import { Label } from "@solid-ashlar/ui/components/label"
+import { Input } from "@ashlar-ui/ui/components/input"
+import { Label } from "@ashlar-ui/ui/components/label"
 
 export default function LabelWithInput() {
   return (

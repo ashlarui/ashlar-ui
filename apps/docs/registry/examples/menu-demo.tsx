@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js"
-import { CopyIcon, EditIcon, LogOutIcon, MoreHorizontalIcon, SettingsIcon, TrashIcon, UserIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
+import { CopyIcon, EditIcon, LogOutIcon, MoreHorizontalIcon, SettingsIcon, TrashIcon, UserIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   Menu,
   MenuCheckboxItem,
@@ -16,7 +16,7 @@ import {
   MenuSubContent,
   MenuSubTrigger,
   MenuTrigger,
-} from "@solid-ashlar/ui/components/menu"
+} from "@ashlar-ui/ui/components/menu"
 
 export default function MenuDemo() {
   const [notify, setNotify] = createSignal(true)

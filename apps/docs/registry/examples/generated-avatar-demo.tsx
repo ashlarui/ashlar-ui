@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { GeneratedAvatar } from "@solid-ashlar/ui/components/generated-avatar";
+import { GeneratedAvatar } from "@ashlar-ui/ui/components/generated-avatar";
 
 const PEOPLE = ["mara", "theo", "ines", "kenji", "ada", "lior"];
 

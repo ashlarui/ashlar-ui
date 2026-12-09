@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { WorkspaceSwitcher } from "@solid-ashlar/ui/components/workspace-switcher";
+import { WorkspaceSwitcher } from "@ashlar-ui/ui/components/workspace-switcher";
 
 const workspaces = [
   { id: "northwind", name: "Northwind", plan: "Team" },

@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { BellIcon, CloudIcon, FileIcon, HomeIcon, InboxIcon, PlusIcon, ServerIcon, SettingsIcon, SparklesIcon } from "@solid-ashlar/ui/icons";
-import { NavMenuItem } from "@solid-ashlar/ui/lib/nav-menu";
+import { BellIcon, CloudIcon, FileIcon, HomeIcon, InboxIcon, PlusIcon, ServerIcon, SettingsIcon, SparklesIcon } from "@ashlar-ui/ui/icons";
+import { NavMenuItem } from "@ashlar-ui/ui/lib/nav-menu";
 import {
   AppShell,
   AppShellHeader,
@@ -16,9 +16,9 @@ import {
   AppShellSidebarMenu,
   AppShellTrigger,
   AppShellWindowControls,
-} from "@solid-ashlar/ui/components/app-shell";
-import { SearchButton } from "@solid-ashlar/ui/components/search-button";
-import { UserMenu } from "@solid-ashlar/ui/components/user-menu";
+} from "@ashlar-ui/ui/components/app-shell";
+import { SearchButton } from "@ashlar-ui/ui/components/search-button";
+import { UserMenu } from "@ashlar-ui/ui/components/user-menu";
 
 export default function AppShellDemo() {
   const [page, setPage] = createSignal("home");

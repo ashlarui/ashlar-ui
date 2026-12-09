@@ -1,4 +1,4 @@
-import { Badge, BadgeAvatar } from "@solid-ashlar/ui/components/badge"
+import { Badge, BadgeAvatar } from "@ashlar-ui/ui/components/badge"
 
 const vendors = [
   { initial: "A", name: "Acme Hosting" },

@@ -1,6 +1,6 @@
 import { For } from "solid-js"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@solid-ashlar/ui/components/hover-card"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ashlar-ui/ui/components/hover-card"
 
 export default function HoverCardSides() {
   return (

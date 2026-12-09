@@ -1,4 +1,4 @@
-import { WindowFrame, WindowFrameBar, WindowFrameBody, WindowFrameTitle } from "@solid-ashlar/ui/components/window-frame";
+import { WindowFrame, WindowFrameBar, WindowFrameBody, WindowFrameTitle } from "@ashlar-ui/ui/components/window-frame";
 
 export default function WindowFrameDemo() {
   return (

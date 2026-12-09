@@ -1,5 +1,5 @@
-import { Badge } from "@solid-ashlar/ui/components/badge"
-import { DataTable, type DataTableColumn } from "@solid-ashlar/ui/components/data-table"
+import { Badge } from "@ashlar-ui/ui/components/badge"
+import { DataTable, type DataTableColumn } from "@ashlar-ui/ui/components/data-table"
 
 type PaymentRecord = {
   id: string

@@ -1,5 +1,5 @@
-import { BellFilledIcon, BellIcon, HomeFilledIcon, HomeIcon, InboxFilledIcon, InboxIcon, UserFilledIcon, UserIcon } from "@solid-ashlar/ui/icons"
-import { TabBar, TabBarItem } from "@solid-ashlar/ui/components/tab-bar"
+import { BellFilledIcon, BellIcon, HomeFilledIcon, HomeIcon, InboxFilledIcon, InboxIcon, UserFilledIcon, UserIcon } from "@ashlar-ui/ui/icons"
+import { TabBar, TabBarItem } from "@ashlar-ui/ui/components/tab-bar"
 
 export default function TabBarLinks() {
   return (

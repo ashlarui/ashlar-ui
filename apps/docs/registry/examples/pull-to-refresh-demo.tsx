@@ -1,5 +1,5 @@
 import { For, createSignal } from "solid-js";
-import { PullToRefresh } from "@solid-ashlar/ui/components/pull-to-refresh";
+import { PullToRefresh } from "@ashlar-ui/ui/components/pull-to-refresh";
 
 export default function PullToRefreshDemo() {
   const [items, setItems] = createSignal(Array.from({ length: 12 }, (_, i) => `Message ${12 - i}`));

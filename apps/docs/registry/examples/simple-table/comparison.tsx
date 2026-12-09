@@ -5,7 +5,7 @@ import {
   SimpleTableHead,
   SimpleTableHeader,
   SimpleTableRow,
-} from "@solid-ashlar/ui/components/simple-table"
+} from "@ashlar-ui/ui/components/simple-table"
 
 const plans = [
   { name: "Free", price: "$0", seats: "1", storage: "5 GB", sites: "3", support: "Community" },

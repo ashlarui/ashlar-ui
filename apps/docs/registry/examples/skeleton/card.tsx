@@ -1,5 +1,5 @@
-import { Card, CardContent, CardHeader } from "@solid-ashlar/ui/components/card"
-import { Skeleton } from "@solid-ashlar/ui/components/skeleton"
+import { Card, CardContent, CardHeader } from "@ashlar-ui/ui/components/card"
+import { Skeleton } from "@ashlar-ui/ui/components/skeleton"
 
 export default function SkeletonCard() {
   return (

@@ -1,6 +1,6 @@
 import { createMemo, createSignal } from "solid-js";
 
-import { EditableTable, type EditableColumn, type EditableRow } from "@solid-ashlar/ui/components/table-editable"
+import { EditableTable, type EditableColumn, type EditableRow } from "@ashlar-ui/ui/components/table-editable"
 
 const initialColumns: EditableColumn[] = [
   { key: "task", header: "Task", width: 220, grow: true, placeholder: "Untitled task" },

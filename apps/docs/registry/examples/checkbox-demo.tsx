@@ -1,6 +1,6 @@
 import { createSignal, For } from "solid-js";
-import { Checkbox } from "@solid-ashlar/ui/components/checkbox";
-import { Label } from "@solid-ashlar/ui/components/label";
+import { Checkbox } from "@ashlar-ui/ui/components/checkbox";
+import { Label } from "@ashlar-ui/ui/components/label";
 
 const channels = ["Email", "Push", "SMS"];
 

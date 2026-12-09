@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { FolderIcon, GlobeIcon, TerminalSquareIcon } from "@solid-ashlar/ui/icons";
-import { TabStrip, TabStripItem } from "@solid-ashlar/ui/components/tab-strip";
+import { FolderIcon, GlobeIcon, TerminalSquareIcon } from "@ashlar-ui/ui/icons";
+import { TabStrip, TabStripItem } from "@ashlar-ui/ui/components/tab-strip";
 
 export default function TabStripPill() {
   const [tab, setTab] = createSignal("terminal");

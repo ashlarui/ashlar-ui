@@ -1,5 +1,5 @@
-import { ChartTooltip, Grid, LineChart, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/line-chart";
-import { ParticleLine } from "@solid-ashlar/ui/components/charts/particle-line";
+import { ChartTooltip, Grid, LineChart, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/line-chart";
+import { ParticleLine } from "@ashlar-ui/ui/components/charts/particle-line";
 
 const closes = [412, 418, 415, 426, 431, 428, 440, 452, 447, 459, 466, 461, 474, 488, 482, 495, 503, 499, 512, 524];
 const data = closes.map((close, i) => ({ date: new Date(2026, 10, 2 + i), close }));

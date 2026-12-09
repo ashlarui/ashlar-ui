@@ -1,5 +1,5 @@
 import { Show, createSignal, omit, untrack } from "solid-js";
-import { useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { EyeIcon, EyeOffIcon } from "../icons";
 import { cn } from "../lib/utils";
 import { Input, type InputProps } from "./input";

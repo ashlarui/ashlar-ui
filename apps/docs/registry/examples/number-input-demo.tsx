@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { NumberInput } from "@solid-ashlar/ui/components/number-input";
+import { Field, FieldDescription, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { NumberInput } from "@ashlar-ui/ui/components/number-input";
 
 export default function NumberInputDemo() {
   return (

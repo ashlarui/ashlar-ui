@@ -6,7 +6,7 @@ import {
   ContextMenuGroup,
   ContextMenuLabel,
   ContextMenuTrigger,
-} from "@solid-ashlar/ui/components/context-menu"
+} from "@ashlar-ui/ui/components/context-menu"
 
 export default function ContextMenuCheckboxes() {
   const [columns, setColumns] = createSignal({ owner: true, size: true, modified: false })

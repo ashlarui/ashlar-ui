@@ -1,7 +1,7 @@
 import { For, createSignal } from "solid-js"
-import { SortIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Menu, MenuContent, MenuGroup, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@solid-ashlar/ui/components/menu"
+import { SortIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Menu, MenuContent, MenuGroup, MenuLabel, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@ashlar-ui/ui/components/menu"
 
 const options = [
   { value: "newest", label: "Newest first" },

@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js"
-import { BreadcrumbTrail } from "@solid-ashlar/ui/components/breadcrumb"
-import { LocaleProvider } from "@solid-ashlar/ui/components/locale-provider"
-import { Pagination, PaginationSummary } from "@solid-ashlar/ui/components/pagination"
-import { SegmentedControl } from "@solid-ashlar/ui/components/segmented-control"
+import { BreadcrumbTrail } from "@ashlar-ui/ui/components/breadcrumb"
+import { LocaleProvider } from "@ashlar-ui/ui/components/locale-provider"
+import { Pagination, PaginationSummary } from "@ashlar-ui/ui/components/pagination"
+import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control"
 
 export default function LocaleProviderDemo() {
   const [locale, setLocale] = createSignal<"en" | "zh-CN" | "ja">("zh-CN")

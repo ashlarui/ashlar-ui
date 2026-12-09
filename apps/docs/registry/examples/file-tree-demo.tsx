@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { FileTree, FileTreeFile, FileTreeFolder } from "@solid-ashlar/ui/components/file-tree";
+import { FileTree, FileTreeFile, FileTreeFolder } from "@ashlar-ui/ui/components/file-tree";
 
 export default function FileTreeDemo() {
   const [value, setValue] = createSignal<string | null>("src/components/button.tsx");

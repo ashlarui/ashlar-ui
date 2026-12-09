@@ -1,4 +1,4 @@
-import { Textarea } from "@solid-ashlar/ui/components/textarea"
+import { Textarea } from "@ashlar-ui/ui/components/textarea"
 
 export default function TextareaSizes() {
   return (

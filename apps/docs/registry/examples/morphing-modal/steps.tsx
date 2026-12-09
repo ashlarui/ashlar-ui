@@ -1,8 +1,8 @@
 import type { JSX } from "@solidjs/web"
-import { CheckIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Input } from "@solid-ashlar/ui/components/input"
-import { Label } from "@solid-ashlar/ui/components/label"
+import { CheckIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Input } from "@ashlar-ui/ui/components/input"
+import { Label } from "@ashlar-ui/ui/components/label"
 import {
   MorphingModal,
   MorphingModalBack,
@@ -15,7 +15,7 @@ import {
   MorphingModalTrigger,
   MorphingModalView,
   useMorphingModal,
-} from "@solid-ashlar/ui/components/morphing-modal"
+} from "@ashlar-ui/ui/components/morphing-modal"
 
 function NextButton(props: { to: string; children: JSX.Element }) {
   const modal = useMorphingModal()

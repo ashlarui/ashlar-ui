@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Calendar } from "@solid-ashlar/ui/components/calendar";
+import { Calendar } from "@ashlar-ui/ui/components/calendar";
 
 export default function CalendarDemo() {
   const [date, setDate] = createSignal<Date | null>(new Date());

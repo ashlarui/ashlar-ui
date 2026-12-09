@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { LightRays, type LightRaysPreset } from "@solid-ashlar/ui/components/light-rays";
+import { LightRays, type LightRaysPreset } from "@ashlar-ui/ui/components/light-rays";
 
 const PRESETS: LightRaysPreset[] = ["default", "silver", "aurora", "minimal"];
 

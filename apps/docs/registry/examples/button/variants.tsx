@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
+import { Button } from "@ashlar-ui/ui/components/button";
 
 const VARIANTS = ["default", "secondary", "outline", "ghost", "destructive", "link", "inverse"] as const;
 

@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { FileTree, FileTreeFile, FileTreeFolder } from "@solid-ashlar/ui/components/file-tree";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { FileTree, FileTreeFile, FileTreeFolder } from "@ashlar-ui/ui/components/file-tree";
 
 const ALL = ["src", "src/routes", "src/lib", "tests"]
 

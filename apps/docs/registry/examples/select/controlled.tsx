@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Select, SelectContent, SelectTrigger, SelectValue } from "@solid-ashlar/ui/components/select";
+import { Select, SelectContent, SelectTrigger, SelectValue } from "@ashlar-ui/ui/components/select";
 
 const zones = ["UTC", "Asia/Hong_Kong", "Europe/London", "America/New_York"];
 

@@ -1,7 +1,7 @@
 import { For } from "solid-js";
-import { ScrollArea } from "@solid-ashlar/ui/components/scroll-area";
-import { ScrollProgress } from "@solid-ashlar/ui/components/scroll-progress";
-import { SmoothScroll } from "@solid-ashlar/ui/components/smooth-scroll";
+import { ScrollArea } from "@ashlar-ui/ui/components/scroll-area";
+import { ScrollProgress } from "@ashlar-ui/ui/components/scroll-progress";
+import { SmoothScroll } from "@ashlar-ui/ui/components/smooth-scroll";
 
 export default function ScrollProgressDemo() {
   return (

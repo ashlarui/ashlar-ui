@@ -7,7 +7,7 @@ import {
   ContextMenuRadioGroup,
   ContextMenuRadioItem,
   ContextMenuTrigger,
-} from "@solid-ashlar/ui/components/context-menu"
+} from "@ashlar-ui/ui/components/context-menu"
 
 export default function ContextMenuRadioGroupExample() {
   const [density, setDensity] = createSignal("comfortable")

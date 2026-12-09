@@ -1,4 +1,4 @@
-import { DatePicker } from "@solid-ashlar/ui/components/date-picker";
+import { DatePicker } from "@ashlar-ui/ui/components/date-picker";
 
 export default function DatePickerSizes() {
   return (

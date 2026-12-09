@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { BrandIcon } from "@solid-ashlar/ui/components/brand-icon";
+import { BrandIcon } from "@ashlar-ui/ui/components/brand-icon";
 import { MARKS } from "../brand-icon-demo";
 
 export default function BrandIconSizes() {

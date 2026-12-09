@@ -1,5 +1,5 @@
 import { For } from "solid-js"
-import { OverflowHintText } from "@solid-ashlar/ui/components/overflow-hint"
+import { OverflowHintText } from "@ashlar-ui/ui/components/overflow-hint"
 
 const threads = [
   "Fix broken chat dragging",

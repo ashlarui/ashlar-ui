@@ -1,5 +1,5 @@
-import { Combobox, ComboboxContent, ComboboxInput } from "@solid-ashlar/ui/components/combobox";
-import { Field, FieldLabel } from "@solid-ashlar/ui/components/field";
+import { Combobox, ComboboxContent, ComboboxInput } from "@ashlar-ui/ui/components/combobox";
+import { Field, FieldLabel } from "@ashlar-ui/ui/components/field";
 
 const timezones = [
   { value: "utc", label: "UTC" },

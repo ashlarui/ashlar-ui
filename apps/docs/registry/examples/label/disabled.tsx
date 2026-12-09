@@ -1,7 +1,7 @@
-import { Checkbox } from "@solid-ashlar/ui/components/checkbox"
-import { Input } from "@solid-ashlar/ui/components/input"
-import { Label } from "@solid-ashlar/ui/components/label"
-import { Switch } from "@solid-ashlar/ui/components/switch"
+import { Checkbox } from "@ashlar-ui/ui/components/checkbox"
+import { Input } from "@ashlar-ui/ui/components/input"
+import { Label } from "@ashlar-ui/ui/components/label"
+import { Switch } from "@ashlar-ui/ui/components/switch"
 
 export default function LabelDisabled() {
   return (

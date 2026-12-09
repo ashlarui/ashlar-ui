@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { cva, type VariantProps } from "class-variance-authority";
-import { ControlSizeContext, useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { ControlSizeContext, useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { cn } from "../lib/utils";
 import { Button, type ButtonProps } from "./button";
 import { useFieldControl } from "./field";

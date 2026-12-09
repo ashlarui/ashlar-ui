@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { PreviewRail } from "@solid-ashlar/ui/components/preview-rail";
+import { PreviewRail } from "@ashlar-ui/ui/components/preview-rail";
 
 const sections = [
   { id: "intro", label: "Introduction", description: "What the toolkit is and who it is for." },

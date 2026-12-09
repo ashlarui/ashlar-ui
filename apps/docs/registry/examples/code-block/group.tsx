@@ -1,4 +1,4 @@
-import { CodeBlock, CodeGroup } from "@solid-ashlar/ui/components/code-block";
+import { CodeBlock, CodeGroup } from "@ashlar-ui/ui/components/code-block";
 
 /** Several files behind tabs; `storageKey` keeps every group on the page on the same tab. */
 export default function CodeBlockGroup() {

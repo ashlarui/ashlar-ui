@@ -1,4 +1,4 @@
-import { GanttChart } from "@solid-ashlar/ui/components/charts/gantt-chart";
+import { GanttChart } from "@ashlar-ui/ui/components/charts/gantt-chart";
 
 const d = (m: number, day: number) => new Date(2026, m, day);
 

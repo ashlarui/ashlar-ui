@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { Input } from "@solid-ashlar/ui/components/input";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { Input } from "@ashlar-ui/ui/components/input";
 
 export default function FieldDemo() {
   const [email, setEmail] = createSignal("");

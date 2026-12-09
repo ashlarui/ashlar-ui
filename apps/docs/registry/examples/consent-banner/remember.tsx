@@ -1,6 +1,6 @@
 import { Show } from "solid-js"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { clearConsent, ConsentBanner, useConsent } from "@solid-ashlar/ui/components/consent-banner"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { clearConsent, ConsentBanner, useConsent } from "@ashlar-ui/ui/components/consent-banner"
 
 const KEY = "docs-consent:v1"
 

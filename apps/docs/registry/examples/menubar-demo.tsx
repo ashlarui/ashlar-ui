@@ -10,7 +10,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-} from "@solid-ashlar/ui/components/menubar"
+} from "@ashlar-ui/ui/components/menubar"
 
 export default function MenubarDemo() {
   return (

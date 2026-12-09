@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Rating } from "@solid-ashlar/ui/components/rating";
+import { Rating } from "@ashlar-ui/ui/components/rating";
 
 export default function RatingDemo() {
   const [stars, setStars] = createSignal<number | null>(4);

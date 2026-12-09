@@ -8,8 +8,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@solid-ashlar/ui/components/alert-dialog"
-import { Button } from "@solid-ashlar/ui/components/button"
+} from "@ashlar-ui/ui/components/alert-dialog"
+import { Button } from "@ashlar-ui/ui/components/button"
 
 export default function AlertDialogDemo() {
   return (

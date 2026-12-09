@@ -1,4 +1,4 @@
-import { ToggleGroup, ToggleGroupItem } from "@solid-ashlar/ui/components/toggle-group";
+import { ToggleGroup, ToggleGroupItem } from "@ashlar-ui/ui/components/toggle-group";
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 

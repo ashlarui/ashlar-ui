@@ -1,4 +1,4 @@
-import { MultiSelect, MultiSelectContent, MultiSelectTrigger } from "@solid-ashlar/ui/components/multi-select";
+import { MultiSelect, MultiSelectContent, MultiSelectTrigger } from "@ashlar-ui/ui/components/multi-select";
 
 const colours = ["Red", "Green", "Blue", "Yellow", "Purple"];
 

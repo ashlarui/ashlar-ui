@@ -1,4 +1,4 @@
-import { EditableTable, type EditableColumn, type EditableRow } from "@solid-ashlar/ui/components/table-editable"
+import { EditableTable, type EditableColumn, type EditableRow } from "@ashlar-ui/ui/components/table-editable"
 
 const columns: EditableColumn[] = [
   { key: "item", header: "Item", width: 200, grow: true },

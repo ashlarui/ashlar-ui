@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { BouncingDots } from "@solid-ashlar/ui/components/loading";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { BouncingDots } from "@ashlar-ui/ui/components/loading";
 
 export default function LoadingInButton() {
   const [busy, setBusy] = createSignal(false);

@@ -1,4 +1,4 @@
-import { PreviewRail } from "@solid-ashlar/ui/components/preview-rail";
+import { PreviewRail } from "@ashlar-ui/ui/components/preview-rail";
 
 const chapters = [
   { id: "c1", label: "Chapter 1 — Arrival", description: "The ferry, the fog, the first night at the inn." },

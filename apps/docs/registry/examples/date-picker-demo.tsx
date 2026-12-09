@@ -1,5 +1,5 @@
-import { DatePicker } from "@solid-ashlar/ui/components/date-picker";
-import { Field, FieldDescription, FieldLabel } from "@solid-ashlar/ui/components/field";
+import { DatePicker } from "@ashlar-ui/ui/components/date-picker";
+import { Field, FieldDescription, FieldLabel } from "@ashlar-ui/ui/components/field";
 
 export default function DatePickerDemo() {
   return (

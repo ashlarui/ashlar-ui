@@ -1,6 +1,6 @@
 import { createSignal, For } from "solid-js";
-import { FileIcon } from "@solid-ashlar/ui/icons";
-import { TabStrip, TabStripItem } from "@solid-ashlar/ui/components/tab-strip";
+import { FileIcon } from "@ashlar-ui/ui/icons";
+import { TabStrip, TabStripItem } from "@ashlar-ui/ui/components/tab-strip";
 
 const FILES = ["page.tsx", "layout.tsx", "globals.css", "utils.ts", "button.tsx", "dialog.tsx", "menu.tsx", "tabs.tsx"];
 

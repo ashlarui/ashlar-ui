@@ -1,4 +1,4 @@
-import { CodeBlock } from "@solid-ashlar/ui/components/code-block";
+import { CodeBlock } from "@ashlar-ui/ui/components/code-block";
 
 const CODE = `import { createSignal } from "solid-js";
 

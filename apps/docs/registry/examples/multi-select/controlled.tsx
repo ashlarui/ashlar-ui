@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { MultiSelect, MultiSelectContent, MultiSelectTrigger } from "@solid-ashlar/ui/components/multi-select";
+import { MultiSelect, MultiSelectContent, MultiSelectTrigger } from "@ashlar-ui/ui/components/multi-select";
 
 const people = ["Ada", "Grace", "Linus", "Margaret", "Barbara", "Ken"];
 

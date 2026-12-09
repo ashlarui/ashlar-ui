@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js"
 import type { JSX } from "@solidjs/web"
-import { BracesIcon, FileIcon, TerminalIcon } from "@solid-ashlar/ui/icons"
-import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@solid-ashlar/ui/components/sidebar-nav"
+import { BracesIcon, FileIcon, TerminalIcon } from "@ashlar-ui/ui/icons"
+import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@ashlar-ui/ui/components/sidebar-nav"
 
 /** Rows and group labels without an icon start where the icon rows' text starts. */
 export default function SidebarNavIconGroups() {

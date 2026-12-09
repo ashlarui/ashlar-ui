@@ -1,5 +1,5 @@
 import { For } from "solid-js"
-import { InfoIcon } from "@solid-ashlar/ui/icons"
+import { InfoIcon } from "@ashlar-ui/ui/icons"
 import {
   MorphPopover,
   MorphPopoverContent,
@@ -7,7 +7,7 @@ import {
   MorphPopoverHeader,
   MorphPopoverTitle,
   MorphPopoverTrigger,
-} from "@solid-ashlar/ui/components/popover-morph"
+} from "@ashlar-ui/ui/components/popover-morph"
 
 const placements = [
   { label: "Bottom start", side: "bottom", align: "start" },

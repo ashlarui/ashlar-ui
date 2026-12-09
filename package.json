@@ -1,13 +1,13 @@
 {
-  "name": "solid-ashlar-workspace",
+  "name": "ashlar-ui-workspace",
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.12.1",
   "scripts": {
-    "dev": "pnpm --filter @solid-ashlar/docs dev",
-    "build": "pnpm --filter @solid-ashlar/docs build",
+    "dev": "pnpm --filter @ashlar-ui/docs dev",
+    "build": "pnpm --filter @ashlar-ui/docs build",
     "typecheck": "pnpm -r --if-present typecheck"
   },
   "devDependencies": {

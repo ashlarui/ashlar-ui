@@ -1,4 +1,4 @@
-import { ColorPicker } from "@solid-ashlar/ui/components/color-picker";
+import { ColorPicker } from "@ashlar-ui/ui/components/color-picker";
 
 const brand = [
   { value: "#0e7490", label: "Teal" },

@@ -1,5 +1,5 @@
-import { Field, FieldError, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@solid-ashlar/ui/components/input-otp";
+import { Field, FieldError, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@ashlar-ui/ui/components/input-otp";
 
 export default function InputOTPInvalid() {
   return (

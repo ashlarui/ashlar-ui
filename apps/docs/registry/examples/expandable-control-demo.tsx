@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { ExpandableButton, ExpandableChip } from "@solid-ashlar/ui/components/expandable-control";
-import { BellIcon, PinIcon, XIcon } from "@solid-ashlar/ui/icons";
+import { ExpandableButton, ExpandableChip } from "@ashlar-ui/ui/components/expandable-control";
+import { BellIcon, PinIcon, XIcon } from "@ashlar-ui/ui/icons";
 
 export default function ExpandableControlDemo() {
   const [tags, setTags] = createSignal(["Design", "Research", "Q3"]);

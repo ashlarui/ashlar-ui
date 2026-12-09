@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { StatefulButton, type ButtonState } from "@solid-ashlar/ui/components/button-stateful";
+import { StatefulButton, type ButtonState } from "@ashlar-ui/ui/components/button-stateful";
 
 export default function ButtonStatefulDemo() {
   const [state, setState] = createSignal<ButtonState>("idle");

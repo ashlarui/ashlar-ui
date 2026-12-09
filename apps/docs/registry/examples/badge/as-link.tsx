@@ -1,5 +1,5 @@
-import { TagIcon } from "@solid-ashlar/ui/icons"
-import { Badge } from "@solid-ashlar/ui/components/badge"
+import { TagIcon } from "@ashlar-ui/ui/icons"
+import { Badge } from "@ashlar-ui/ui/components/badge"
 
 const tags = ["design", "accessibility", "motion"]
 

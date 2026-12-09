@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { CalendarDaysIcon, ChartIcon, HomeIcon, InboxIcon, UsersIcon } from "@solid-ashlar/ui/icons";
+import { CalendarDaysIcon, ChartIcon, HomeIcon, InboxIcon, UsersIcon } from "@ashlar-ui/ui/icons";
 import {
   AppShell,
   AppShellHeader,
@@ -10,7 +10,7 @@ import {
   AppShellSidebarGroupLabel,
   AppShellSidebarItem,
   AppShellSidebarMenu,
-} from "@solid-ashlar/ui/components/app-shell";
+} from "@ashlar-ui/ui/components/app-shell";
 
 export default function AppShellCollapsed() {
   const [page, setPage] = createSignal("inbox");

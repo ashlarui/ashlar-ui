@@ -1,6 +1,6 @@
 
 import { createSignal, Show } from "solid-js";
-import { Table, type TableColumn } from "@solid-ashlar/ui/components/table"
+import { Table, type TableColumn } from "@ashlar-ui/ui/components/table"
 
 type Member = { id: string; name: string; role: string; lastActive: string; suspended?: boolean }
 

@@ -1,4 +1,4 @@
-import { ChartTooltip, Grid, Line, LineChart, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/line-chart";
+import { ChartTooltip, Grid, Line, LineChart, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/line-chart";
 
 // Twelve months of fund AUM: nine actual, three projected.
 const aum = [182, 188, 185, 194, 201, 198, 209, 216, 221, 228, 236, 244];

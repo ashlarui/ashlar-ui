@@ -1,6 +1,6 @@
-import { CheckIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from "@solid-ashlar/ui/components/menu"
+import { CheckIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Menu, MenuContent, MenuGroup, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from "@ashlar-ui/ui/components/menu"
 
 export default function MenuInset() {
   return (

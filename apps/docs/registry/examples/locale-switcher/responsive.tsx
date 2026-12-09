@@ -1,4 +1,4 @@
-import { LocaleSwitcher } from "@solid-ashlar/ui/components/locale-switcher";
+import { LocaleSwitcher } from "@ashlar-ui/ui/components/locale-switcher";
 
 const locales = [
   { code: "en", label: "English", href: "#locale-en" },

@@ -1,5 +1,5 @@
-import { ExpandableChip } from "@solid-ashlar/ui/components/expandable-control";
-import { CopyIcon, EditIcon } from "@solid-ashlar/ui/icons";
+import { ExpandableChip } from "@ashlar-ui/ui/components/expandable-control";
+import { CopyIcon, EditIcon } from "@ashlar-ui/ui/icons";
 
 export default function ExpandableChipActions() {
   return (

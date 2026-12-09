@@ -1,4 +1,4 @@
-import { Endpoint } from "@solid-ashlar/ui/components/endpoint";
+import { Endpoint } from "@ashlar-ui/ui/components/endpoint";
 
 export default function EndpointDemo() {
   return (

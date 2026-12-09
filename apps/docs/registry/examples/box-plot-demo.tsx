@@ -1,5 +1,5 @@
-import { BarChart, ChartTooltip, Grid, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/bar-chart";
-import { BoxPlot, boxPlotData } from "@solid-ashlar/ui/components/charts/box-plot";
+import { BarChart, ChartTooltip, Grid, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/bar-chart";
+import { BoxPlot, boxPlotData } from "@ashlar-ui/ui/components/charts/box-plot";
 
 function sample(seed: number, mean: number, spread: number, n = 60) {
   let s = seed;

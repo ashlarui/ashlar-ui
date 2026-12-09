@@ -1,4 +1,4 @@
-import { BreadcrumbTrail } from "@solid-ashlar/ui/components/breadcrumb"
+import { BreadcrumbTrail } from "@ashlar-ui/ui/components/breadcrumb"
 
 const path = [
   { label: "Drive", href: "#" },

@@ -1,7 +1,7 @@
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@solid-ashlar/ui/components/card"
-import { Input } from "@solid-ashlar/ui/components/input"
-import { Label } from "@solid-ashlar/ui/components/label"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@ashlar-ui/ui/components/card"
+import { Input } from "@ashlar-ui/ui/components/input"
+import { Label } from "@ashlar-ui/ui/components/label"
 
 export default function CardWithForm() {
   return (

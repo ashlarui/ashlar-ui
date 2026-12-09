@@ -1,6 +1,6 @@
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@solid-ashlar/ui/components/input-group";
-import { Kbd } from "@solid-ashlar/ui/components/kbd";
-import { SearchIcon } from "@solid-ashlar/ui/icons";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@ashlar-ui/ui/components/input-group";
+import { Kbd } from "@ashlar-ui/ui/components/kbd";
+import { SearchIcon } from "@ashlar-ui/ui/icons";
 
 export default function InputGroupDemo() {
   return (

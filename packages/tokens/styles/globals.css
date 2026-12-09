@@ -1,4 +1,4 @@
-/* solid-ashlar design tokens. Neutral accent by default; switch with data-accent. */
+/* AshlarUI design tokens. Neutral accent by default; switch with data-accent. */
 @import "tailwindcss";
 @import "./strict-tokens.css";
 @import "tw-animate-css";

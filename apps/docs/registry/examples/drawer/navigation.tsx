@@ -1,6 +1,6 @@
 import { For, createSignal } from "solid-js"
-import { CalendarDaysIcon, FolderIcon, HomeIcon, InboxIcon, MenuIcon, SettingsIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
+import { CalendarDaysIcon, FolderIcon, HomeIcon, InboxIcon, MenuIcon, SettingsIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   Drawer,
   DrawerBody,
@@ -9,7 +9,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@solid-ashlar/ui/components/drawer"
+} from "@ashlar-ui/ui/components/drawer"
 
 const links = [
   { label: "Home", icon: HomeIcon },

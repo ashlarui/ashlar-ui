@@ -1,6 +1,6 @@
-import { SearchIcon } from "@solid-ashlar/ui/icons";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { EmptyState, EmptyStateActions, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@solid-ashlar/ui/components/empty-state";
+import { SearchIcon } from "@ashlar-ui/ui/icons";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { EmptyState, EmptyStateActions, EmptyStateDescription, EmptyStateIcon, EmptyStateTitle } from "@ashlar-ui/ui/components/empty-state";
 
 /** Composed from parts, for a search with no results. */
 export default function EmptyStateParts() {

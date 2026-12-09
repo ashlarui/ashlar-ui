@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Stepper } from "@solid-ashlar/ui/components/stepper";
+import { Stepper } from "@ashlar-ui/ui/components/stepper";
 
 export default function StepperDemo() {
   const [guests, setGuests] = createSignal(2);

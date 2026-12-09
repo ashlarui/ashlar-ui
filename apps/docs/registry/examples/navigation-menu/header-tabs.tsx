@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js"
-import { NavigationMenu, NavigationMenuLink } from "@solid-ashlar/ui/components/navigation-menu"
+import { NavigationMenu, NavigationMenuLink } from "@ashlar-ui/ui/components/navigation-menu"
 
 const sections = ["Docs", "Components", "Templates", "Changelog"]
 

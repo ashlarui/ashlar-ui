@@ -1,6 +1,6 @@
 import { For } from "solid-js";
-import { ScrollReveal } from "@solid-ashlar/ui/components/scroll-reveal";
-import { SmoothScroll } from "@solid-ashlar/ui/components/smooth-scroll";
+import { ScrollReveal } from "@ashlar-ui/ui/components/scroll-reveal";
+import { SmoothScroll } from "@ashlar-ui/ui/components/smooth-scroll";
 
 export default function ScrollRevealDemo() {
   return (

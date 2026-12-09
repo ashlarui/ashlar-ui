@@ -1,6 +1,6 @@
-import { ChevronRightIcon, LinkIcon, MailIcon, UsersIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Input } from "@solid-ashlar/ui/components/input"
+import { ChevronRightIcon, LinkIcon, MailIcon, UsersIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Input } from "@ashlar-ui/ui/components/input"
 import {
   MorphingModal,
   MorphingModalClose,
@@ -12,7 +12,7 @@ import {
   MorphingModalTitle,
   MorphingModalTrigger,
   MorphingModalView,
-} from "@solid-ashlar/ui/components/morphing-modal"
+} from "@ashlar-ui/ui/components/morphing-modal"
 
 export default function MorphingModalDemo() {
   return (

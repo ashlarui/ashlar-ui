@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Outline, type OutlineItem } from "@solid-ashlar/ui/components/outline";
+import { Outline, type OutlineItem } from "@ashlar-ui/ui/components/outline";
 
 const items: OutlineItem[] = [
   { id: "outline-demo-install", title: "Installation", depth: 2 },

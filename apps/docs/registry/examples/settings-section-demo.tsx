@@ -1,4 +1,4 @@
-import { Button } from "@solid-ashlar/ui/components/button";
+import { Button } from "@ashlar-ui/ui/components/button";
 import {
   SettingsGroup,
   SettingsGroupFooter,
@@ -11,8 +11,8 @@ import {
   SettingsSectionDescription,
   SettingsSectionHeader,
   SettingsSectionTitle,
-} from "@solid-ashlar/ui/components/settings-section";
-import { Switch } from "@solid-ashlar/ui/components/switch";
+} from "@ashlar-ui/ui/components/settings-section";
+import { Switch } from "@ashlar-ui/ui/components/switch";
 
 export default function SettingsSectionDemo() {
   return (

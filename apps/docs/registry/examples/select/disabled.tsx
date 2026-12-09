@@ -1,4 +1,4 @@
-import { Select, SelectContent, SelectTrigger, SelectValue } from "@solid-ashlar/ui/components/select";
+import { Select, SelectContent, SelectTrigger, SelectValue } from "@ashlar-ui/ui/components/select";
 
 export default function SelectDisabled() {
   return (

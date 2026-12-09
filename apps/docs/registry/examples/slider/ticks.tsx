@@ -1,4 +1,4 @@
-import { Slider } from "@solid-ashlar/ui/components/slider";
+import { Slider } from "@ashlar-ui/ui/components/slider";
 
 export default function SliderTicks() {
   return (

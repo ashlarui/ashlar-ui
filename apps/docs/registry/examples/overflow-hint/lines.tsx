@@ -1,4 +1,4 @@
-import { OverflowHintText } from "@solid-ashlar/ui/components/overflow-hint"
+import { OverflowHintText } from "@ashlar-ui/ui/components/overflow-hint"
 
 const summary =
   "Moved the session store to a single reducer, split the transport into its own module and added retries with backoff for dropped connections. The old event names still work for one release."

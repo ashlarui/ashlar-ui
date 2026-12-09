@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsTab } from "@solid-ashlar/ui/components/tabs"
+import { Tabs, TabsList, TabsTab } from "@ashlar-ui/ui/components/tabs"
 
 export default function TabsSizes() {
   return (

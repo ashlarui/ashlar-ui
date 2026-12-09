@@ -1,7 +1,7 @@
 import { For, createSignal } from "solid-js"
-import { FilterIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Menu, MenuCheckboxItem, MenuContent, MenuGroup, MenuLabel, MenuTrigger } from "@solid-ashlar/ui/components/menu"
+import { FilterIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Menu, MenuCheckboxItem, MenuContent, MenuGroup, MenuLabel, MenuTrigger } from "@ashlar-ui/ui/components/menu"
 
 const columns = ["Status", "Assignee", "Due date", "Priority", "Estimate"]
 

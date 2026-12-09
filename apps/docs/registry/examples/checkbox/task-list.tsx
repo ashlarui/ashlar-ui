@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Checkbox } from "@solid-ashlar/ui/components/checkbox";
+import { Checkbox } from "@ashlar-ui/ui/components/checkbox";
 
 const initial = [
   { id: "passport", label: "Renew passport", done: true },

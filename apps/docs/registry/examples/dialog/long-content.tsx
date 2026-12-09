@@ -1,4 +1,4 @@
-import { Button } from "@solid-ashlar/ui/components/button"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   Dialog,
   DialogClose,
@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@solid-ashlar/ui/components/dialog"
+} from "@ashlar-ui/ui/components/dialog"
 
 const sections = [
   ["Your content", "You keep ownership of everything you upload. We only process it to run the service you asked for."],

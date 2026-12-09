@@ -1,5 +1,5 @@
-import { Field, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { TagInput } from "@solid-ashlar/ui/components/tag-input";
+import { Field, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { TagInput } from "@ashlar-ui/ui/components/tag-input";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

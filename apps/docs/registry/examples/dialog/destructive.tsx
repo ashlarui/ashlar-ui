@@ -1,4 +1,4 @@
-import { Button } from "@solid-ashlar/ui/components/button"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   Dialog,
   DialogClose,
@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@solid-ashlar/ui/components/dialog"
+} from "@ashlar-ui/ui/components/dialog"
 
 export default function DialogDestructive() {
   return (

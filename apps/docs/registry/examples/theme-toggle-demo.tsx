@@ -1,4 +1,4 @@
-import { ThemeSwitch, ThemeToggle } from "@solid-ashlar/ui/components/theme-toggle";
+import { ThemeSwitch, ThemeToggle } from "@ashlar-ui/ui/components/theme-toggle";
 
 export default function ThemeToggleDemo() {
   return (

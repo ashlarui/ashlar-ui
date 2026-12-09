@@ -1,4 +1,4 @@
-import { Skeleton, SkeletonGroup } from "@solid-ashlar/ui/components/skeleton";
+import { Skeleton, SkeletonGroup } from "@ashlar-ui/ui/components/skeleton";
 
 /** `animation="sheen"` sweeps every skeleton on the page in step; `line` keeps the text's row height. */
 export default function SkeletonSheen() {

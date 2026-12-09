@@ -1,6 +1,6 @@
 import { Slider as KSlider } from "@kobalte/core/slider";
 import { For, Show, createMemo, createSignal, untrack } from "solid-js";
-import { useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { cn } from "../lib/utils";
 import { useField } from "./field";
 

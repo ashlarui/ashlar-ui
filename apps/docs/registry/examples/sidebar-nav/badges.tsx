@@ -1,6 +1,6 @@
-import { CloudIcon, HomeIcon, PaletteIcon, PlugIcon, SettingsIcon } from "@solid-ashlar/ui/icons"
-import { Badge } from "@solid-ashlar/ui/components/badge"
-import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@solid-ashlar/ui/components/sidebar-nav"
+import { CloudIcon, HomeIcon, PaletteIcon, PlugIcon, SettingsIcon } from "@ashlar-ui/ui/icons"
+import { Badge } from "@ashlar-ui/ui/components/badge"
+import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList, SidebarNavSection } from "@ashlar-ui/ui/components/sidebar-nav"
 
 export default function SidebarNavBadges() {
   // A component, not one element: each row gets its own badge.

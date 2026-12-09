@@ -1,5 +1,5 @@
 import { createSignal, For, onSettled, Show } from "solid-js";
-import { cn } from "@solid-ashlar/ui/lib/utils";
+import { cn } from "@ashlar-ui/ui/lib/utils";
 import { ACCENTS, applyAccent, storedAccent, type Accent } from "@/lib/theme";
 import { CheckIcon } from "./icons";
 import { useDismiss } from "./use-dismiss";

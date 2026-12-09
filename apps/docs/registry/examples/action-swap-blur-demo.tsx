@@ -1,5 +1,5 @@
-import { ActionSwapBlurButton } from "@solid-ashlar/ui/components/action-swap-blur";
-import { CheckIcon, CopyIcon } from "@solid-ashlar/ui/icons";
+import { ActionSwapBlurButton } from "@ashlar-ui/ui/components/action-swap-blur";
+import { CheckIcon, CopyIcon } from "@ashlar-ui/ui/icons";
 
 export default function ActionSwapBlurDemo() {
   return (

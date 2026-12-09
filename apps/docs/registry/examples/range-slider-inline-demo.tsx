@@ -1,4 +1,4 @@
-import { RangeSliderInline } from "@solid-ashlar/ui/components/range-slider-inline";
+import { RangeSliderInline } from "@ashlar-ui/ui/components/range-slider-inline";
 
 export default function RangeSliderInlineDemo() {
   return (

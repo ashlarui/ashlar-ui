@@ -1,8 +1,8 @@
 
-import { MailIcon, TrashIcon } from "@solid-ashlar/ui/icons"
-import { Badge } from "@solid-ashlar/ui/components/badge"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { DataTable, DataTableRowActions, type DataTableColumn } from "@solid-ashlar/ui/components/data-table"
+import { MailIcon, TrashIcon } from "@ashlar-ui/ui/icons"
+import { Badge } from "@ashlar-ui/ui/components/badge"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { DataTable, DataTableRowActions, type DataTableColumn } from "@ashlar-ui/ui/components/data-table"
 
 type Customer = { id: string; name: string; company: string; plan: string; status: "active" | "trialing" | "past_due"; mrr: number }
 

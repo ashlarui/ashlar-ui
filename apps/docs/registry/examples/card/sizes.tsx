@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@solid-ashlar/ui/components/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@ashlar-ui/ui/components/card"
 
 export default function CardSizes() {
   return (

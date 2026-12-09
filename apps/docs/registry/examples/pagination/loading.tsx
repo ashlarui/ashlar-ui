@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Pagination } from "@solid-ashlar/ui/components/pagination"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Pagination } from "@ashlar-ui/ui/components/pagination"
 
 export default function PaginationLoading() {
   const [page, setPage] = createSignal(3)

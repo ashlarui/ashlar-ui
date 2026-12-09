@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { FileIcon, FolderIcon, GitBranchIcon, MessageSquareIcon, SearchIcon, SettingsIcon } from "@solid-ashlar/ui/icons";
+import { FileIcon, FolderIcon, GitBranchIcon, MessageSquareIcon, SearchIcon, SettingsIcon } from "@ashlar-ui/ui/icons";
 import {
   AppShell,
   AppShellHeader,
@@ -14,7 +14,7 @@ import {
   AppShellSidebarGroupLabel,
   AppShellSidebarItem,
   AppShellSidebarMenu,
-} from "@solid-ashlar/ui/components/app-shell";
+} from "@ashlar-ui/ui/components/app-shell";
 
 export default function AppShellActivityRail() {
   const [view, setView] = createSignal("files");

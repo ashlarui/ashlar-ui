@@ -1,4 +1,4 @@
-import { Spinner } from "@solid-ashlar/ui/components/spinner";
+import { Spinner } from "@ashlar-ui/ui/components/spinner";
 
 export default function SpinnerDemo() {
   return (

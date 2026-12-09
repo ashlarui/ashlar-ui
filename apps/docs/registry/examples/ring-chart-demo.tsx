@@ -1,4 +1,4 @@
-import { RingChart } from "@solid-ashlar/ui/components/charts/ring-chart";
+import { RingChart } from "@ashlar-ui/ui/components/charts/ring-chart";
 
 const limits = [
   { name: "Gross exposure", value: 72 },

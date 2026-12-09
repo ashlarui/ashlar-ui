@@ -1,4 +1,4 @@
-import { FolderIcon, HomeIcon } from "@solid-ashlar/ui/icons"
+import { FolderIcon, HomeIcon } from "@ashlar-ui/ui/icons"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -6,7 +6,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@solid-ashlar/ui/components/breadcrumb"
+} from "@ashlar-ui/ui/components/breadcrumb"
 
 export default function BreadcrumbWithIcons() {
   return (

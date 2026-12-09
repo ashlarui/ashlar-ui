@@ -1,4 +1,4 @@
-import { LogOutIcon } from "@solid-ashlar/ui/icons"
+import { LogOutIcon } from "@ashlar-ui/ui/icons"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -10,8 +10,8 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@solid-ashlar/ui/components/alert-dialog"
-import { Button } from "@solid-ashlar/ui/components/button"
+} from "@ashlar-ui/ui/components/alert-dialog"
+import { Button } from "@ashlar-ui/ui/components/button"
 
 export default function AlertDialogSmall() {
   return (

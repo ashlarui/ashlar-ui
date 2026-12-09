@@ -1,5 +1,5 @@
-import { ListIcon, GridIcon, TableIcon } from "@solid-ashlar/ui/icons";
-import { ToggleGroup, ToggleGroupItem } from "@solid-ashlar/ui/components/toggle-group";
+import { ListIcon, GridIcon, TableIcon } from "@ashlar-ui/ui/icons";
+import { ToggleGroup, ToggleGroupItem } from "@ashlar-ui/ui/components/toggle-group";
 
 export default function ToggleGroupTray() {
   return (

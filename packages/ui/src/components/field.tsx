@@ -1,6 +1,6 @@
 import { dynamic, type JSX } from "@solidjs/web";
 import { Show, createContext, createMemo, createSignal, createUniqueId, omit, onSettled, useContext, type ValidComponent } from "solid-js";
-import { ControlSizeContext, useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { ControlSizeContext, useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { cn } from "../lib/utils";
 
 /*

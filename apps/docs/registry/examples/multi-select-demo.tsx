@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { MultiSelect, MultiSelectContent, MultiSelectTrigger } from "@solid-ashlar/ui/components/multi-select";
+import { Field, FieldDescription, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { MultiSelect, MultiSelectContent, MultiSelectTrigger } from "@ashlar-ui/ui/components/multi-select";
 
 const labels = [
   { value: "bug", label: "Bug" },

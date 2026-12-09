@@ -1,4 +1,4 @@
-import { Button } from "@solid-ashlar/ui/components/button"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   MorphingModal,
   MorphingModalClose,
@@ -10,7 +10,7 @@ import {
   MorphingModalTitle,
   MorphingModalTrigger,
   MorphingModalView,
-} from "@solid-ashlar/ui/components/morphing-modal"
+} from "@ashlar-ui/ui/components/morphing-modal"
 
 export default function MorphingModalNoCloseButton() {
   return (

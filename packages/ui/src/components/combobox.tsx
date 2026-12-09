@@ -1,7 +1,7 @@
 import { Combobox as KCombobox, type ComboboxRootProps } from "@kobalte/core/combobox";
 import type { JSX } from "@solidjs/web";
 import { Show, omit, useContext } from "solid-js";
-import { ControlSizeContext, useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { ControlSizeContext, useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { CheckIcon, ChevronsUpDownIcon, SearchIcon, XIcon } from "../icons";
 import { cn, type KobalteAttrs } from "../lib/utils";
 import { useField, useFieldControl } from "./field";

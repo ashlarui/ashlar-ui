@@ -1,4 +1,4 @@
-import { LightRays } from "@solid-ashlar/ui/components/light-rays";
+import { LightRays } from "@ashlar-ui/ui/components/light-rays";
 
 export default function LightRaysDemo() {
   return (

@@ -1,6 +1,6 @@
-import { ImageIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardPanel, CardTitle } from "@solid-ashlar/ui/components/card"
+import { ImageIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardPanel, CardTitle } from "@ashlar-ui/ui/components/card"
 
 export default function CardInsetMedia() {
   return (

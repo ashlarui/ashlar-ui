@@ -1,4 +1,4 @@
-import { Button } from "@solid-ashlar/ui/components/button"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   Drawer,
   DrawerBody,
@@ -9,7 +9,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@solid-ashlar/ui/components/drawer"
+} from "@ashlar-ui/ui/components/drawer"
 
 export default function DrawerNoCloseButton() {
   return (

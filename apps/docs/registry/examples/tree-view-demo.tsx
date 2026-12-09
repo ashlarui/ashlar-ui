@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { FileIcon, FolderIcon, FolderOpenIcon } from "@solid-ashlar/ui/icons";
-import { TreeView, type TreeNode } from "@solid-ashlar/ui/components/tree-view";
+import { FileIcon, FolderIcon, FolderOpenIcon } from "@ashlar-ui/ui/icons";
+import { TreeView, type TreeNode } from "@ashlar-ui/ui/components/tree-view";
 
 const folder = { icon: <FolderIcon />, openIcon: <FolderOpenIcon /> };
 const ITEMS: TreeNode[] = [

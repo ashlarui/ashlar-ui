@@ -1,4 +1,4 @@
-import { Blocks, Ripple, Ring, Steps, Wave } from "@solid-ashlar/ui/components/loading";
+import { Blocks, Ripple, Ring, Steps, Wave } from "@ashlar-ui/ui/components/loading";
 
 export default function LoadingVariants() {
   return (

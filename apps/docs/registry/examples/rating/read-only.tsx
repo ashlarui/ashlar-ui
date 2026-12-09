@@ -1,4 +1,4 @@
-import { Rating } from "@solid-ashlar/ui/components/rating";
+import { Rating } from "@ashlar-ui/ui/components/rating";
 
 const agents = [
   { name: "Researcher", score: 4.6 },

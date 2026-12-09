@@ -1,4 +1,4 @@
-import { RadarChart } from "@solid-ashlar/ui/components/charts/radar-chart";
+import { RadarChart } from "@ashlar-ui/ui/components/charts/radar-chart";
 
 const profile = [
   { axis: "Return", core: 8, hedge: 5 },

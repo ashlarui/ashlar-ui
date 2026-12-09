@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 import { Checkbox as KCheckbox } from "@kobalte/core/checkbox";
 import { Show, omit } from "solid-js";
 import { cva } from "class-variance-authority";
-import { useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { cn } from "../lib/utils";
 
 // Box sizes: sm 14px, default 16px, lg 20px. An `xs` inherited from a Field maps to `sm`.

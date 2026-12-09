@@ -1,4 +1,4 @@
-import { OutlinePopover, type OutlineItem } from "@solid-ashlar/ui/components/outline";
+import { OutlinePopover, type OutlineItem } from "@ashlar-ui/ui/components/outline";
 
 const items: OutlineItem[] = [
   { id: "outline-popover-install", title: "Installation", depth: 2 },

@@ -1,5 +1,5 @@
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@solid-ashlar/ui/components/tooltip"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@ashlar-ui/ui/components/tooltip"
 
 export default function TooltipDelay() {
   return (

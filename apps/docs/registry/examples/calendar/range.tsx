@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Calendar, type DateRange } from "@solid-ashlar/ui/components/calendar";
+import { Calendar, type DateRange } from "@ashlar-ui/ui/components/calendar";
 
 export default function CalendarRange() {
   const [range, setRange] = createSignal<DateRange>({});

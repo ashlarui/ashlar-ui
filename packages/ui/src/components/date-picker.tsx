@@ -3,7 +3,7 @@ import { Show, createEffect, createSignal, onSettled, untrack } from "solid-js";
 import {
   useControlSize,
   type ControlSize,
-} from "@solid-ashlar/core/control-size";
+} from "@ashlar-ui/core/control-size";
 import { CalendarIcon, ChevronsUpDownIcon } from "../icons";
 import { cn } from "../lib/utils";
 import { Calendar, isoKey } from "./calendar";

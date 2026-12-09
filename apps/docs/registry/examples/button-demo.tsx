@@ -1,4 +1,4 @@
-import { Button } from "@solid-ashlar/ui/components/button";
+import { Button } from "@ashlar-ui/ui/components/button";
 
 export default function ButtonDemo() {
   return (

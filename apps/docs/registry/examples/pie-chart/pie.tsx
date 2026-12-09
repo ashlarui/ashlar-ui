@@ -1,4 +1,4 @@
-import { PieChart } from "@solid-ashlar/ui/components/charts/pie-chart";
+import { PieChart } from "@ashlar-ui/ui/components/charts/pie-chart";
 
 const venues = [
   { name: "Lit exchanges", value: 46 },

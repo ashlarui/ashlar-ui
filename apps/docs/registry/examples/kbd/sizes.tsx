@@ -1,4 +1,4 @@
-import { Kbd } from "@solid-ashlar/ui/components/kbd"
+import { Kbd } from "@ashlar-ui/ui/components/kbd"
 
 export default function KbdSizes() {
   return (

@@ -1,8 +1,8 @@
 import { createSignal, onSettled } from "solid-js"
-import { FileIcon, InboxIcon, SettingsIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@solid-ashlar/ui/components/command"
-import { Kbd, KbdGroup } from "@solid-ashlar/ui/components/kbd"
+import { FileIcon, InboxIcon, SettingsIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@ashlar-ui/ui/components/command"
+import { Kbd, KbdGroup } from "@ashlar-ui/ui/components/kbd"
 
 export default function CommandDialogExample() {
   const [open, setOpen] = createSignal(false)

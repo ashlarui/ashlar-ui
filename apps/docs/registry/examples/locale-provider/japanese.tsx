@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js"
-import { LocaleProvider } from "@solid-ashlar/ui/components/locale-provider"
-import { Pagination } from "@solid-ashlar/ui/components/pagination"
+import { LocaleProvider } from "@ashlar-ui/ui/components/locale-provider"
+import { Pagination } from "@ashlar-ui/ui/components/pagination"
 
 export default function LocaleProviderJapanese() {
   const [page, setPage] = createSignal(2)

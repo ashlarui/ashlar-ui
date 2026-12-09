@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Loader } from "@solid-ashlar/ui/components/loader";
+import { Loader } from "@ashlar-ui/ui/components/loader";
 
 /** Sizes, and colour from the text colour. */
 export default function LoaderSizes() {

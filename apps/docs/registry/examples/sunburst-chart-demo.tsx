@@ -1,4 +1,4 @@
-import { SunburstChart } from "@solid-ashlar/ui/components/charts/sunburst-chart";
+import { SunburstChart } from "@ashlar-ui/ui/components/charts/sunburst-chart";
 
 const book = {
   name: "Book",

@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { Spinner } from "@solid-ashlar/ui/components/spinner";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { Spinner } from "@ashlar-ui/ui/components/spinner";
 
 export default function SpinnerInButton() {
   const [busy, setBusy] = createSignal(false);

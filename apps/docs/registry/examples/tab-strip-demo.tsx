@@ -1,7 +1,7 @@
 import { createSignal, For } from "solid-js";
-import { FileIcon, PlusIcon } from "@solid-ashlar/ui/icons";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { TabStrip, TabStripItem } from "@solid-ashlar/ui/components/tab-strip";
+import { FileIcon, PlusIcon } from "@ashlar-ui/ui/icons";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { TabStrip, TabStripItem } from "@ashlar-ui/ui/components/tab-strip";
 
 const INITIAL = [
   { id: "a", title: "Fix broken drag handles" },

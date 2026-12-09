@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Marquee } from "@solid-ashlar/ui/components/marquee";
+import { Marquee } from "@ashlar-ui/ui/components/marquee";
 
 const NAMES = ["Northwind", "Globex", "Initech", "Umbrella", "Hooli", "Vandelay", "Soylent", "Acme"];
 

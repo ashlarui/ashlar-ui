@@ -1,4 +1,4 @@
-import { ColorPicker } from "@solid-ashlar/ui/components/color-picker";
+import { ColorPicker } from "@ashlar-ui/ui/components/color-picker";
 
 export default function ColorPickerSwatchOnly() {
   return (

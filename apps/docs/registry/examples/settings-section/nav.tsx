@@ -1,6 +1,6 @@
 import { For, createSignal } from "solid-js";
-import { BellIcon, LockIcon, UserIcon } from "@solid-ashlar/ui/icons";
-import { SettingsNav, SettingsNavItem } from "@solid-ashlar/ui/components/settings-section";
+import { BellIcon, LockIcon, UserIcon } from "@ashlar-ui/ui/icons";
+import { SettingsNav, SettingsNavItem } from "@ashlar-ui/ui/components/settings-section";
 
 const PAGES = [
   { id: "profile", label: "Profile", icon: UserIcon },

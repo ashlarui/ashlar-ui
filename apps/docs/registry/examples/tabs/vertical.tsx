@@ -1,4 +1,4 @@
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@solid-ashlar/ui/components/tabs"
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@ashlar-ui/ui/components/tabs"
 
 export default function TabsVertical() {
   return (

@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, BoldIcon, ItalicIcon, UnderlineIcon } from "@solid-ashlar/ui/icons";
-import { ToggleGroup, ToggleGroupItem } from "@solid-ashlar/ui/components/toggle-group";
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon, BoldIcon, ItalicIcon, UnderlineIcon } from "@ashlar-ui/ui/icons";
+import { ToggleGroup, ToggleGroupItem } from "@ashlar-ui/ui/components/toggle-group";
 
 export default function ToggleGroupDemo() {
   const [marks, setMarks] = createSignal<string[]>(["bold"]);

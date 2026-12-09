@@ -1,5 +1,5 @@
-import { Label } from "@solid-ashlar/ui/components/label"
-import { Switch } from "@solid-ashlar/ui/components/switch"
+import { Label } from "@ashlar-ui/ui/components/label"
+import { Switch } from "@ashlar-ui/ui/components/switch"
 
 export default function LabelDemo() {
   return (

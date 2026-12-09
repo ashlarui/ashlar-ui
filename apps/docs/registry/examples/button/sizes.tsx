@@ -1,6 +1,6 @@
 import { For } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { ControlSizeContext } from "@solid-ashlar/core/control-size";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { ControlSizeContext } from "@ashlar-ui/core/control-size";
 
 const SIZES = ["xs", "sm", "default", "lg"] as const;
 

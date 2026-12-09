@@ -1,8 +1,8 @@
 
 import { createSignal } from "solid-js";
-import { Badge } from "@solid-ashlar/ui/components/badge"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Table, type TableColumn } from "@solid-ashlar/ui/components/table"
+import { Badge } from "@ashlar-ui/ui/components/badge"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Table, type TableColumn } from "@ashlar-ui/ui/components/table"
 
 type Settlement = {
   id: string

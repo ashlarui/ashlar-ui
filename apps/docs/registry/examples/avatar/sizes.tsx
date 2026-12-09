@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Avatar } from "@solid-ashlar/ui/components/avatar";
+import { Avatar } from "@ashlar-ui/ui/components/avatar";
 
 export default function AvatarSizes() {
   return (

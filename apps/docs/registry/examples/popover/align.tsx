@@ -1,6 +1,6 @@
 import { For } from "solid-js"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Popover, PopoverContent, PopoverDescription, PopoverTrigger } from "@solid-ashlar/ui/components/popover"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Popover, PopoverContent, PopoverDescription, PopoverTrigger } from "@ashlar-ui/ui/components/popover"
 
 const aligns = ["start", "center", "end"] as const
 

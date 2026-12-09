@@ -1,7 +1,7 @@
 import { createSignal, For } from "solid-js"
-import { BoldIcon, ChevronDownIcon, CodeIcon, ItalicIcon, LinkIcon, StrikethroughIcon, UnderlineIcon } from "@solid-ashlar/ui/icons"
-import { NavMenu, NavMenuContent, NavMenuItem, NavMenuTrigger } from "@solid-ashlar/ui/lib/nav-menu"
-import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggle } from "@solid-ashlar/ui/components/toolbar"
+import { BoldIcon, ChevronDownIcon, CodeIcon, ItalicIcon, LinkIcon, StrikethroughIcon, UnderlineIcon } from "@ashlar-ui/ui/icons"
+import { NavMenu, NavMenuContent, NavMenuItem, NavMenuTrigger } from "@ashlar-ui/ui/lib/nav-menu"
+import { Toolbar, ToolbarButton, ToolbarSeparator, ToolbarToggle } from "@ashlar-ui/ui/components/toolbar"
 
 const marks = [
   { id: "bold", label: "Bold", Icon: BoldIcon },

@@ -1,5 +1,5 @@
 import { For, createSignal } from "solid-js"
-import { Button } from "@solid-ashlar/ui/components/button"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   BottomSheet,
   BottomSheetBody,
@@ -7,7 +7,7 @@ import {
   BottomSheetHeader,
   BottomSheetTitle,
   BottomSheetTrigger,
-} from "@solid-ashlar/ui/components/bottom-sheet"
+} from "@ashlar-ui/ui/components/bottom-sheet"
 
 const SNAPS = [0.3, 0.6, 0.9]
 const names = ["Peek", "Half", "Full"]

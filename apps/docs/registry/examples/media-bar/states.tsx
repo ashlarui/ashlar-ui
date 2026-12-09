@@ -1,4 +1,4 @@
-import { MediaBar } from "@solid-ashlar/ui/components/media-bar"
+import { MediaBar } from "@ashlar-ui/ui/components/media-bar"
 
 export default function MediaBarStates() {
   return (

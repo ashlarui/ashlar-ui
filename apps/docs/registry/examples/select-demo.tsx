@@ -1,5 +1,5 @@
-import { Field, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { Select, SelectContent, SelectTrigger, SelectValue } from "@solid-ashlar/ui/components/select";
+import { Field, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { Select, SelectContent, SelectTrigger, SelectValue } from "@ashlar-ui/ui/components/select";
 
 const models = [
   { value: "fast", label: "Fast" },

@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
-import { CreditCardIcon, SettingsIcon } from "@solid-ashlar/ui/icons";
-import { NavMenuItem } from "@solid-ashlar/ui/lib/nav-menu";
-import { UserMenu } from "@solid-ashlar/ui/components/user-menu";
+import { CreditCardIcon, SettingsIcon } from "@ashlar-ui/ui/icons";
+import { NavMenuItem } from "@ashlar-ui/ui/lib/nav-menu";
+import { UserMenu } from "@ashlar-ui/ui/components/user-menu";
 
 const steps = ["Add a photo", "Verify your email", "Invite a teammate", "Connect a repository"];
 

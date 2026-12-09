@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { ThinkingLoader } from "@solid-ashlar/ui/components/thinking-loader";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { ThinkingLoader } from "@ashlar-ui/ui/components/thinking-loader";
 
 export default function ThinkingLoaderDemo() {
   const [done, setDone] = createSignal(false);

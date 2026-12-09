@@ -1,4 +1,4 @@
-import { ChartTooltip, Grid, Line, LineChart, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/line-chart";
+import { ChartTooltip, Grid, Line, LineChart, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/line-chart";
 
 // A seeded random walk: the same curve on every render.
 function walk(seed: number, days: number, start: number, drift: number, vol: number) {

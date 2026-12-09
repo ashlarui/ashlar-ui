@@ -1,5 +1,5 @@
-import { ActionSwapRollButton } from "@solid-ashlar/ui/components/action-swap-roll";
-import { BellFilledIcon, BellIcon } from "@solid-ashlar/ui/icons";
+import { ActionSwapRollButton } from "@ashlar-ui/ui/components/action-swap-roll";
+import { BellFilledIcon, BellIcon } from "@ashlar-ui/ui/icons";
 
 export default function ActionSwapRollDemo() {
   return (

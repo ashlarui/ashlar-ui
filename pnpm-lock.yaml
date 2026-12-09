@@ -29,13 +29,13 @@ importers:
       '@astrojs/solid-js':
         specifier: ^8.0.0
         version: 8.0.0(@solidjs/web@2.0.5(solid-js@2.0.5))(@types/node@22.20.7)(esbuild@0.28.2)(jiti@2.7.0)(solid-js@2.0.5)(yaml@2.9.1)
-      '@solid-ashlar/core':
+      '@ashlar-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@solid-ashlar/tokens':
+      '@ashlar-ui/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
-      '@solid-ashlar/ui':
+      '@ashlar-ui/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@solidjs/web':
@@ -102,7 +102,7 @@ importers:
       '@kobalte/core':
         specifier: ^2.1.0
         version: 2.1.0(@solidjs/web@2.0.5(solid-js@2.0.5))(solid-js@2.0.5)
-      '@solid-ashlar/core':
+      '@ashlar-ui/core':
         specifier: workspace:*
         version: link:../core
       '@tanstack/table-core':

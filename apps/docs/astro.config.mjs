@@ -26,6 +26,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
     resolve: { alias: [{ find: /^@\//, replacement: r("./") }] },
     // Workspace packages ship TypeScript source; let Vite compile them for SSR.
-    ssr: { noExternal: [/^@solid-ashlar\//, /^@kobalte\//] },
+    ssr: { noExternal: [/^@ashlar-ui\//, /^@kobalte\//] },
   },
 });

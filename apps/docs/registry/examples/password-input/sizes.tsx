@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { PasswordInput } from "@solid-ashlar/ui/components/password-input";
+import { PasswordInput } from "@ashlar-ui/ui/components/password-input";
 
 export default function PasswordInputSizes() {
   return (

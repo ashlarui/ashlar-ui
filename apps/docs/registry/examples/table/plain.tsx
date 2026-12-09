@@ -1,4 +1,4 @@
-import { Table, type TableColumn } from "@solid-ashlar/ui/components/table"
+import { Table, type TableColumn } from "@ashlar-ui/ui/components/table"
 
 type Run = { id: string; branch: string; duration: string; status: string }
 

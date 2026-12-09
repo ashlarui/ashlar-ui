@@ -5,7 +5,7 @@ import {
   SimpleTableHead,
   SimpleTableHeader,
   SimpleTableRow,
-} from "@solid-ashlar/ui/components/simple-table"
+} from "@ashlar-ui/ui/components/simple-table"
 
 const sizes = [
   { cls: "text-ui-xs", px: "11px", use: "Meta text and counts" },

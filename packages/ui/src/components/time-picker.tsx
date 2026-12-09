@@ -1,6 +1,6 @@
 import { Combobox as KCombobox } from "@kobalte/core/combobox";
 import { Show, createMemo, createSignal, untrack } from "solid-js";
-import { useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { ClockIcon, ChevronsUpDownIcon } from "../icons";
 import { cn } from "../lib/utils";
 import { ComboboxItem, comboboxWellClass, wellButtonClass } from "./combobox";

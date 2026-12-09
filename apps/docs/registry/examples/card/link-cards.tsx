@@ -1,5 +1,5 @@
-import { ArrowLeftIcon, ArrowRightIcon } from "@solid-ashlar/ui/icons"
-import { Card } from "@solid-ashlar/ui/components/card"
+import { ArrowLeftIcon, ArrowRightIcon } from "@ashlar-ui/ui/icons"
+import { Card } from "@ashlar-ui/ui/components/card"
 
 export default function CardLinkCards() {
   return (

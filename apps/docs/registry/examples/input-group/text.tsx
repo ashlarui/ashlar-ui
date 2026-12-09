@@ -1,4 +1,4 @@
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@solid-ashlar/ui/components/input-group";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@ashlar-ui/ui/components/input-group";
 
 export default function InputGroupTextExample() {
   return (

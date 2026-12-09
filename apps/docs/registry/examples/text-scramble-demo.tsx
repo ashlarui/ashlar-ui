@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { TextScramble } from "@solid-ashlar/ui/components/text-scramble";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { TextScramble } from "@ashlar-ui/ui/components/text-scramble";
 
 const WORDS = ["CONNECTING", "SYNCING", "UP TO DATE"];
 

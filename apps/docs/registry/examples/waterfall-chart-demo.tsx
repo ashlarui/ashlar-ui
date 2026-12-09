@@ -1,5 +1,5 @@
-import { BarChart, ChartTooltip, Grid, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/bar-chart";
-import { Waterfall, waterfallData } from "@solid-ashlar/ui/components/charts/waterfall";
+import { BarChart, ChartTooltip, Grid, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/bar-chart";
+import { Waterfall, waterfallData } from "@ashlar-ui/ui/components/charts/waterfall";
 
 const data = waterfallData([
   { name: "Gross P&L", value: 48_200 },

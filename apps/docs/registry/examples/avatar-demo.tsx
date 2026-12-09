@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup } from "@solid-ashlar/ui/components/avatar";
+import { Avatar, AvatarGroup } from "@ashlar-ui/ui/components/avatar";
 
 export default function AvatarDemo() {
   return (

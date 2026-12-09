@@ -1,6 +1,6 @@
 import { createSignal, For, onSettled } from "solid-js";
-import { SegmentedControl } from "@solid-ashlar/ui/components/segmented-control";
-import { cn } from "@solid-ashlar/ui/lib/utils";
+import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
+import { cn } from "@ashlar-ui/ui/lib/utils";
 import { ACCENTS, applyAccent, applyTheme, storedAccent, storedTheme, type Accent, type ThemeMode } from "@/lib/theme";
 import { MonitorIcon, MoonIcon, SunIcon } from "./icons";
 

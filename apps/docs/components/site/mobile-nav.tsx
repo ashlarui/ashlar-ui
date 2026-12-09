@@ -1,7 +1,7 @@
 import { createSignal, For } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { Dialog } from "@solid-ashlar/ui/components/dialog";
-import { cn } from "@solid-ashlar/ui/lib/utils";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { Dialog } from "@ashlar-ui/ui/components/dialog";
+import { cn } from "@ashlar-ui/ui/lib/utils";
 import { MenuIcon, XIcon } from "./icons";
 
 export type NavGroup = { title: string; links: { href: string; title: string }[] };
@@ -24,7 +24,7 @@ export default function MobileNav(props: { groups: NavGroup[]; pathname: string 
             class="fixed inset-y-2 start-2 z-50 flex w-72 max-w-[calc(100vw-1rem)] flex-col overflow-y-auto overscroll-contain rounded-xl bg-popover p-3 shadow-xl outline-none data-expanded:animate-in data-expanded:slide-in-from-left-4 data-expanded:fade-in-0 data-expanded:duration-200 data-closed:animate-out data-closed:slide-out-to-left-4 data-closed:fade-out-0 data-closed:duration-150 motion-reduce:animate-none lg:hidden"
           >
               <div class="mb-2 flex items-center justify-between ps-2">
-                <Dialog.Title class="text-ui-lg font-semibold">solid-ashlar</Dialog.Title>
+                <Dialog.Title class="text-ui-lg font-semibold">AshlarUI</Dialog.Title>
                 <Dialog.CloseButton as={Button} variant="ghost" size="icon-sm" aria-label="Close navigation">
                   <XIcon />
                 </Dialog.CloseButton>

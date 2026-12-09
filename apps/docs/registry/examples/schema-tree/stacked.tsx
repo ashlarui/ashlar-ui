@@ -1,4 +1,4 @@
-import { SchemaTree, type SchemaNode } from "@solid-ashlar/ui/components/schema-tree"
+import { SchemaTree, type SchemaNode } from "@ashlar-ui/ui/components/schema-tree"
 
 const order: SchemaNode = {
   type: "object",

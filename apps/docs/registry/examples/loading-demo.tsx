@@ -36,7 +36,7 @@ import {
   Swirl,
   Trace,
   Wave,
-} from "@solid-ashlar/ui/components/loading";
+} from "@ashlar-ui/ui/components/loading";
 
 const ALL = [
   ["Arc", Arc],

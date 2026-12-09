@@ -1,6 +1,6 @@
-import { CopyIcon, EditIcon, SettingsIcon, TrashIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Tooltip, TooltipContent, TooltipKbd, TooltipProvider, TooltipTrigger } from "@solid-ashlar/ui/components/tooltip"
+import { CopyIcon, EditIcon, SettingsIcon, TrashIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Tooltip, TooltipContent, TooltipKbd, TooltipProvider, TooltipTrigger } from "@ashlar-ui/ui/components/tooltip"
 
 const actions = [
   { label: "Edit", kbd: "E", icon: EditIcon },

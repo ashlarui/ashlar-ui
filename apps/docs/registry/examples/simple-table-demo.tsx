@@ -5,7 +5,7 @@ import {
   SimpleTableHead,
   SimpleTableHeader,
   SimpleTableRow,
-} from "@solid-ashlar/ui/components/simple-table"
+} from "@ashlar-ui/ui/components/simple-table"
 
 const props = [
   { name: "variant", type: `"default" | "secondary" | "ghost"`, default: `"default"`, description: "How much the button stands out." },

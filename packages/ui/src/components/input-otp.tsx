@@ -2,7 +2,7 @@ import { OTPField, useOTPFieldContext } from "@kobalte/core/otp-field";
 import type { JSX } from "@solidjs/web";
 import { Show, omit } from "solid-js";
 import { cva } from "class-variance-authority";
-import { ControlSizeContext, useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { ControlSizeContext, useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { MinusIcon } from "../icons";
 import { cn } from "../lib/utils";
 import { useField } from "./field";

@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@solid-ashlar/ui/components/input-otp";
+import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@ashlar-ui/ui/components/input-otp";
 
 export default function InputOTPDemo() {
   const [done, setDone] = createSignal("");

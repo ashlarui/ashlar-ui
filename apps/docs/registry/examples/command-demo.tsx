@@ -1,4 +1,4 @@
-import { CalendarDaysIcon, FileIcon, InboxIcon, SettingsIcon, UserIcon } from "@solid-ashlar/ui/icons"
+import { CalendarDaysIcon, FileIcon, InboxIcon, SettingsIcon, UserIcon } from "@ashlar-ui/ui/icons"
 import {
   Command,
   CommandEmpty,
@@ -8,7 +8,7 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@solid-ashlar/ui/components/command"
+} from "@ashlar-ui/ui/components/command"
 
 export default function CommandDemo() {
   return (

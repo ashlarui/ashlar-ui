@@ -1,4 +1,4 @@
-import { FileTree, type FileTreeItem } from "@solid-ashlar/ui/components/file-tree";
+import { FileTree, type FileTreeItem } from "@ashlar-ui/ui/components/file-tree";
 
 const items: FileTreeItem[] = [
   {

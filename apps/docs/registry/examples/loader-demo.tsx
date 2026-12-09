@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Loader } from "@solid-ashlar/ui/components/loader";
+import { Loader } from "@ashlar-ui/ui/components/loader";
 
 const VARIANTS = ["spinner", "ring", "dots", "bars", "pulse", "ripple", "orbit", "typing"] as const;
 

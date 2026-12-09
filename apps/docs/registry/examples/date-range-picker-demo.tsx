@@ -1,5 +1,5 @@
-import { DateRangePicker } from "@solid-ashlar/ui/components/date-range-picker";
-import { Field, FieldLabel } from "@solid-ashlar/ui/components/field";
+import { DateRangePicker } from "@ashlar-ui/ui/components/date-range-picker";
+import { Field, FieldLabel } from "@ashlar-ui/ui/components/field";
 
 export default function DateRangePickerDemo() {
   return (

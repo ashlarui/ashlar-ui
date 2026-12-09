@@ -1,4 +1,4 @@
-import { SmartRecommendation } from "@solid-ashlar/ui/components/smart-recommendation";
+import { SmartRecommendation } from "@ashlar-ui/ui/components/smart-recommendation";
 
 export default function SmartRecommendationDemo() {
   return (

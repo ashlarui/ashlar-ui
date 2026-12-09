@@ -1,5 +1,5 @@
 import { createSignal, For, onSettled, Show } from "solid-js";
-import { cn } from "@solid-ashlar/ui/lib/utils";
+import { cn } from "@ashlar-ui/ui/lib/utils";
 
 export type TocItem = { depth: number; slug: string; text: string };
 

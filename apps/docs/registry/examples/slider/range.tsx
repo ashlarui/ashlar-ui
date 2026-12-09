@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Slider } from "@solid-ashlar/ui/components/slider";
+import { Slider } from "@ashlar-ui/ui/components/slider";
 
 export default function SliderRange() {
   const [price, setPrice] = createSignal([20, 80]);

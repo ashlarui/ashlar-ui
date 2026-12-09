@@ -1,5 +1,5 @@
-import { Field, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@solid-ashlar/ui/components/native-select";
+import { Field, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@ashlar-ui/ui/components/native-select";
 
 export default function NativeSelectDemo() {
   return (

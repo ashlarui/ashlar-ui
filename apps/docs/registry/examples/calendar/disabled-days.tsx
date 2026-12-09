@@ -1,4 +1,4 @@
-import { Calendar } from "@solid-ashlar/ui/components/calendar";
+import { Calendar } from "@ashlar-ui/ui/components/calendar";
 
 export default function CalendarDisabledDays() {
   const today = new Date();

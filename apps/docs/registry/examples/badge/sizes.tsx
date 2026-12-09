@@ -1,4 +1,4 @@
-import { Badge } from "@solid-ashlar/ui/components/badge"
+import { Badge } from "@ashlar-ui/ui/components/badge"
 
 export default function BadgeSizes() {
   return (

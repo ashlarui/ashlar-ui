@@ -5,7 +5,7 @@ import {
   SimpleTableHead,
   SimpleTableHeader,
   SimpleTableRow,
-} from "@solid-ashlar/ui/components/simple-table"
+} from "@ashlar-ui/ui/components/simple-table"
 
 const regions = [
   { code: "us-east-1", location: "Virginia", latency: "14 ms", uptime: "99.99%", capacity: "82%", owner: "Platform", tier: "Primary" },

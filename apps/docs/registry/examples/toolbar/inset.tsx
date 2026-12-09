@@ -1,5 +1,5 @@
-import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "@solid-ashlar/ui/icons"
-import { Toolbar, ToolbarToggle } from "@solid-ashlar/ui/components/toolbar"
+import { AlignCenterIcon, AlignLeftIcon, AlignRightIcon } from "@ashlar-ui/ui/icons"
+import { Toolbar, ToolbarToggle } from "@ashlar-ui/ui/components/toolbar"
 
 export default function ToolbarInset() {
   return (

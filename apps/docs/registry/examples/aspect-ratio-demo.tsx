@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { AspectRatio, AspectRatioImage } from "@solid-ashlar/ui/components/aspect-ratio";
-import { SegmentedControl } from "@solid-ashlar/ui/components/segmented-control";
+import { AspectRatio, AspectRatioImage } from "@ashlar-ui/ui/components/aspect-ratio";
+import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
 
 const RATIOS = [{ value: "16/9", label: "16:9" }, { value: "4/3", label: "4:3" }, { value: "1/1", label: "1:1" }] as const;
 

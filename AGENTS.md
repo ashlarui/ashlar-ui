@@ -1,7 +1,7 @@
-# solid-ashlar — start here
+# AshlarUI — start here
 <!-- repo-governance: v1 -->
 
-SolidJS 2.0 component library (`@solid-ashlar/*`), shadcn-compatible registry and Astro documentation site in a pnpm workspace. Design rules live in [`docs/DESIGN.md`](docs/DESIGN.md) (read before any UI change); the owner guards the decisions in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+SolidJS 2.0 component library (`@ashlar-ui/*`), shadcn-compatible registry and Astro documentation site in a pnpm workspace. Design rules live in [`docs/DESIGN.md`](docs/DESIGN.md) (read before any UI change); the owner guards the decisions in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 ## Align before you work
 

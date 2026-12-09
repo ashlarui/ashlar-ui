@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { DigitSwap } from "@solid-ashlar/ui/components/digit-swap";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { DigitSwap } from "@ashlar-ui/ui/components/digit-swap";
 
 const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 

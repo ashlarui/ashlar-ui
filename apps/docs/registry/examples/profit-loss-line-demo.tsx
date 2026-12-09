@@ -1,5 +1,5 @@
-import { ChartTooltip, Grid, LineChart, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/line-chart";
-import { ProfitLossLine } from "@solid-ashlar/ui/components/charts/profit-loss-line";
+import { ChartTooltip, Grid, LineChart, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/line-chart";
+import { ProfitLossLine } from "@ashlar-ui/ui/components/charts/profit-loss-line";
 
 function rng(seed: number) {
   let s = seed;

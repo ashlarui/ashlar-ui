@@ -1,4 +1,4 @@
-import { Badge } from "@solid-ashlar/ui/components/badge"
+import { Badge } from "@ashlar-ui/ui/components/badge"
 import {
   SimpleTable,
   SimpleTableBody,
@@ -8,7 +8,7 @@ import {
   SimpleTableHead,
   SimpleTableHeader,
   SimpleTableRow,
-} from "@solid-ashlar/ui/components/simple-table"
+} from "@ashlar-ui/ui/components/simple-table"
 
 const invoices = [
   { id: "INV-0418", client: "Northwind", status: "Paid", tone: "success", amount: "$2,400.00" },

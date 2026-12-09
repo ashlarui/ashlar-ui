@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js"
-import { Tabs, TabsList, TabsPanel, TabsTab } from "@solid-ashlar/ui/components/tabs"
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@ashlar-ui/ui/components/tabs"
 
 const ranges = [
   { value: "day", label: "Day", total: "$412" },

@@ -1,5 +1,5 @@
-import { MonitorIcon, MoonIcon, SunIcon } from "@solid-ashlar/ui/icons";
-import { ToggleGroup, ToggleGroupItem, ToggleGroupItemIcon } from "@solid-ashlar/ui/components/toggle-group";
+import { MonitorIcon, MoonIcon, SunIcon } from "@ashlar-ui/ui/icons";
+import { ToggleGroup, ToggleGroupItem, ToggleGroupItemIcon } from "@ashlar-ui/ui/components/toggle-group";
 
 export default function ToggleGroupTiles() {
   return (

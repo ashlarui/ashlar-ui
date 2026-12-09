@@ -1,9 +1,9 @@
-import { CommandCopy, CommandGroup } from "@solid-ashlar/ui/components/command-copy";
+import { CommandCopy, CommandGroup } from "@ashlar-ui/ui/components/command-copy";
 
 export default function CommandCopyDemo() {
   return (
     <div class="flex w-full max-w-md flex-col gap-4">
-      <CommandCopy command="pnpm dlx shadcn@latest add @solid-ashlar/button" />
+      <CommandCopy command="pnpm dlx shadcn@latest add @ashlar-ui/button" />
       <CommandGroup
         storageKey="package-manager"
         items={[

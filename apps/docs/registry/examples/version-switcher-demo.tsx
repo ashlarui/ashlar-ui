@@ -1,5 +1,5 @@
-import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList } from "@solid-ashlar/ui/components/sidebar-nav";
-import { VersionSwitcher } from "@solid-ashlar/ui/components/version-switcher";
+import { SidebarNav, SidebarNavContent, SidebarNavLink, SidebarNavList } from "@ashlar-ui/ui/components/sidebar-nav";
+import { VersionSwitcher } from "@ashlar-ui/ui/components/version-switcher";
 
 const versions = [
   { value: "v3", label: "v3", href: "#v3", tag: "latest" },

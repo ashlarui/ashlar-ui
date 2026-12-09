@@ -1,4 +1,4 @@
-import { Orbit, Ring, Wave } from "@solid-ashlar/ui/components/loading";
+import { Orbit, Ring, Wave } from "@ashlar-ui/ui/components/loading";
 
 export default function LoadingCustomize() {
   return (

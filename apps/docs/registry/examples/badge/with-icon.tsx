@@ -1,5 +1,5 @@
-import { CheckIcon, ClockIcon, WarningIcon } from "@solid-ashlar/ui/icons"
-import { Badge } from "@solid-ashlar/ui/components/badge"
+import { CheckIcon, ClockIcon, WarningIcon } from "@ashlar-ui/ui/icons"
+import { Badge } from "@ashlar-ui/ui/components/badge"
 
 export default function BadgeWithIcon() {
   return (

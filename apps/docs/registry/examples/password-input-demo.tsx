@@ -1,5 +1,5 @@
-import { Field, FieldDescription, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { PasswordInput } from "@solid-ashlar/ui/components/password-input";
+import { Field, FieldDescription, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { PasswordInput } from "@ashlar-ui/ui/components/password-input";
 
 export default function PasswordInputDemo() {
   return (

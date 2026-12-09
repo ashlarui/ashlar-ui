@@ -2,7 +2,7 @@ import { Select as KSelect, type SelectRootProps } from "@kobalte/core/select";
 import type { JSX } from "@solidjs/web";
 import { createContext, omit, useContext } from "solid-js";
 import { cva } from "class-variance-authority";
-import { ControlSizeContext, useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { ControlSizeContext, useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { CheckIcon, ChevronsUpDownIcon } from "../icons";
 import { cn, type KobalteAttrs } from "../lib/utils";
 import { useField, useFieldControl } from "./field";

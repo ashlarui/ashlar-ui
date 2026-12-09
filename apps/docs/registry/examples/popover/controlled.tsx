@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Input } from "@solid-ashlar/ui/components/input"
-import { Label } from "@solid-ashlar/ui/components/label"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Input } from "@ashlar-ui/ui/components/input"
+import { Label } from "@ashlar-ui/ui/components/label"
 import {
   Popover,
   PopoverContent,
@@ -9,7 +9,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@solid-ashlar/ui/components/popover"
+} from "@ashlar-ui/ui/components/popover"
 
 export default function PopoverControlled() {
   const [open, setOpen] = createSignal(false)

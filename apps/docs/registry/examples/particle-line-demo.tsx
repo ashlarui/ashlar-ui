@@ -1,5 +1,5 @@
-import { ChartTooltip, Grid, LineChart, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/line-chart";
-import { ParticleLine } from "@solid-ashlar/ui/components/charts/particle-line";
+import { ChartTooltip, Grid, LineChart, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/line-chart";
+import { ParticleLine } from "@ashlar-ui/ui/components/charts/particle-line";
 
 // A seeded walk: the same curve on every render.
 let seed = 23;

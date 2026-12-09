@@ -1,4 +1,4 @@
-import { Bar, BarChart, ChartLegend, ChartTooltip, Grid, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/bar-chart";
+import { Bar, BarChart, ChartLegend, ChartTooltip, Grid, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/bar-chart";
 
 const data = ["Mon", "Tue", "Wed", "Thu", "Fri"].map((name, i) => ({
   name,

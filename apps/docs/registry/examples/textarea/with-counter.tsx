@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Label } from "@solid-ashlar/ui/components/label";
-import { Textarea } from "@solid-ashlar/ui/components/textarea";
+import { Label } from "@ashlar-ui/ui/components/label";
+import { Textarea } from "@ashlar-ui/ui/components/textarea";
 
 const MAX = 160;
 

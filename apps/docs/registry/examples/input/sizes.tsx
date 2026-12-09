@@ -1,5 +1,5 @@
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Input } from "@solid-ashlar/ui/components/input"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Input } from "@ashlar-ui/ui/components/input"
 
 const sizes = [
   { size: "xs", label: "Extra small" },

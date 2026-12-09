@@ -1,4 +1,4 @@
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@solid-ashlar/ui/components/resizable";
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@ashlar-ui/ui/components/resizable";
 
 export default function ResizableDemo() {
   return (

@@ -1,4 +1,4 @@
-import { NumberInput } from "@solid-ashlar/ui/components/number-input";
+import { NumberInput } from "@ashlar-ui/ui/components/number-input";
 
 export default function NumberInputSizes() {
   return (

@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Radio, RadioGroup } from "@solid-ashlar/ui/components/radio";
+import { Radio, RadioGroup } from "@ashlar-ui/ui/components/radio";
 
 export default function RadioHorizontal() {
   const [size, setSize] = createSignal("m");

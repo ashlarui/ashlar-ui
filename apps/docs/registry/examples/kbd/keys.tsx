@@ -1,4 +1,4 @@
-import { Kbd } from "@solid-ashlar/ui/components/kbd";
+import { Kbd } from "@ashlar-ui/ui/components/kbd";
 
 /** `keys` draws named keys for the reader's platform and spells them out for screen readers. */
 export default function KbdKeys() {

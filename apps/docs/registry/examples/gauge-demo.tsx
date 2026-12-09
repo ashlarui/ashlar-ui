@@ -1,4 +1,4 @@
-import { Gauge } from "@solid-ashlar/ui/components/charts/gauge";
+import { Gauge } from "@ashlar-ui/ui/components/charts/gauge";
 
 export default function GaugeDemo() {
   return (

@@ -1,4 +1,4 @@
-import { FolderIcon, HomeIcon, SettingsIcon } from "@solid-ashlar/ui/icons";
+import { FolderIcon, HomeIcon, SettingsIcon } from "@ashlar-ui/ui/icons";
 import {
   AppShell,
   AppShellMain,
@@ -8,8 +8,8 @@ import {
   AppShellSidebarHeader,
   AppShellSidebarItem,
   AppShellSidebarMenu,
-} from "@solid-ashlar/ui/components/app-shell";
-import { WorkspaceSwitcher } from "@solid-ashlar/ui/components/workspace-switcher";
+} from "@ashlar-ui/ui/components/app-shell";
+import { WorkspaceSwitcher } from "@ashlar-ui/ui/components/workspace-switcher";
 
 const workspaces = [
   { id: "northwind", name: "Northwind", plan: "Team" },

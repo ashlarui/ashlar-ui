@@ -1,6 +1,6 @@
-import { LogOutIcon } from "@solid-ashlar/ui/icons";
-import { NavMenuItem } from "@solid-ashlar/ui/lib/nav-menu";
-import { UserMenu } from "@solid-ashlar/ui/components/user-menu";
+import { LogOutIcon } from "@ashlar-ui/ui/icons";
+import { NavMenuItem } from "@ashlar-ui/ui/lib/nav-menu";
+import { UserMenu } from "@ashlar-ui/ui/components/user-menu";
 
 export default function UserMenuCompact() {
   return (

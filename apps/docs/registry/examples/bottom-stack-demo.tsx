@@ -1,8 +1,8 @@
 import { Show, createSignal } from "solid-js"
-import { BottomStack } from "@solid-ashlar/ui/components/bottom-stack"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { ConsentBanner } from "@solid-ashlar/ui/components/consent-banner"
-import { MediaBar } from "@solid-ashlar/ui/components/media-bar"
+import { BottomStack } from "@ashlar-ui/ui/components/bottom-stack"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { ConsentBanner } from "@ashlar-ui/ui/components/consent-banner"
+import { MediaBar } from "@ashlar-ui/ui/components/media-bar"
 
 export default function BottomStackDemo() {
   const [playing, setPlaying] = createSignal(true)

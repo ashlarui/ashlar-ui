@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { CoverArt } from "@solid-ashlar/ui/components/cover-art";
+import { CoverArt } from "@ashlar-ui/ui/components/cover-art";
 
 const POSTS = ["shipping-faster", "notes-on-color", "the-quiet-release"];
 

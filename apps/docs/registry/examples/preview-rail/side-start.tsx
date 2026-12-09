@@ -1,4 +1,4 @@
-import { PreviewRail } from "@solid-ashlar/ui/components/preview-rail";
+import { PreviewRail } from "@ashlar-ui/ui/components/preview-rail";
 
 const years = ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"].map((y) => ({
   id: y,

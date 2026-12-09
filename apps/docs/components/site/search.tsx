@@ -1,5 +1,5 @@
 import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
-import { cn } from "@solid-ashlar/ui/lib/utils";
+import { cn } from "@ashlar-ui/ui/lib/utils";
 import { BookIcon, BoxIcon, ChevronRightIcon, SearchIcon } from "./icons";
 
 export type SearchEntry = {

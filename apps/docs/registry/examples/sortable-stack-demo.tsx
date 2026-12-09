@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { SortableStack, SortableStackContent, SortableStackHandle, SortableStackItem } from "@solid-ashlar/ui/components/sortable-stack";
+import { SortableStack, SortableStackContent, SortableStackHandle, SortableStackItem } from "@ashlar-ui/ui/components/sortable-stack";
 
 type Task = { id: string; title: string; due: string };
 

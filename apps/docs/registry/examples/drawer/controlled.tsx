@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js"
-import { Button } from "@solid-ashlar/ui/components/button"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   Drawer,
   DrawerBody,
@@ -8,7 +8,7 @@ import {
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-} from "@solid-ashlar/ui/components/drawer"
+} from "@ashlar-ui/ui/components/drawer"
 
 export default function DrawerControlled() {
   const [open, setOpen] = createSignal(false)

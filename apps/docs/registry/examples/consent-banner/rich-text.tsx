@@ -1,4 +1,4 @@
-import { ConsentBanner } from "@solid-ashlar/ui/components/consent-banner"
+import { ConsentBanner } from "@ashlar-ui/ui/components/consent-banner"
 
 export default function ConsentBannerRichText() {
   return (

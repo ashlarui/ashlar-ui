@@ -1,4 +1,4 @@
-import { Banner } from "@solid-ashlar/ui/components/banner";
+import { Banner } from "@ashlar-ui/ui/components/banner";
 
 export default function BannerDemo() {
   return (

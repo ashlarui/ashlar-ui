@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { NumberTicker } from "@solid-ashlar/ui/components/number-ticker";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { NumberTicker } from "@ashlar-ui/ui/components/number-ticker";
 
 export default function NumberTickerDemo() {
   const [value, setValue] = createSignal(48240);

@@ -1,4 +1,4 @@
-import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "@solid-ashlar/ui/components/accordion";
+import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "@ashlar-ui/ui/components/accordion";
 
 /** `multiple` lets several sections stay open; `ghost` drops the card. */
 export default function AccordionMultiple() {

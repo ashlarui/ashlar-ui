@@ -1,4 +1,4 @@
-import { Separator } from "@solid-ashlar/ui/components/separator"
+import { Separator } from "@ashlar-ui/ui/components/separator"
 
 const rows = [
   ["Plan", "Team"],

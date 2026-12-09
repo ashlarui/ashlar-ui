@@ -1,4 +1,4 @@
-import { Card, CardFooter, CardPanel } from "@solid-ashlar/ui/components/card"
+import { Card, CardFooter, CardPanel } from "@ashlar-ui/ui/components/card"
 
 export default function CardInsetCode() {
   return (

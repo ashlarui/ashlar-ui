@@ -1,6 +1,6 @@
-import { PlusIcon, UsersIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { DataTable } from "@solid-ashlar/ui/components/data-table"
+import { PlusIcon, UsersIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { DataTable } from "@ashlar-ui/ui/components/data-table"
 
 type Member = { id: string; name: string; role: string }
 

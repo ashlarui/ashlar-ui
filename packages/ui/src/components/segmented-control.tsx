@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, For, onSettled } from "solid-js";
 import { animate } from "motion";
 import { cva } from "class-variance-authority";
-import { useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { cn } from "../lib/utils";
 import { FADE_REDUCED, reducedMotion, SPRING_THUMB } from "../lib/motion";
 

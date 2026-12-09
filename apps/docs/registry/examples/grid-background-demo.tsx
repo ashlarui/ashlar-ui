@@ -1,4 +1,4 @@
-import { GridBackground } from "@solid-ashlar/ui/components/grid-background";
+import { GridBackground } from "@ashlar-ui/ui/components/grid-background";
 
 export default function GridBackgroundDemo() {
   return (

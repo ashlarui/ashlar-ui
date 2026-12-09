@@ -1,5 +1,5 @@
-import { GlobeIcon, LockIcon, UsersIcon } from "@solid-ashlar/ui/icons";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@solid-ashlar/ui/components/select";
+import { GlobeIcon, LockIcon, UsersIcon } from "@ashlar-ui/ui/icons";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@ashlar-ui/ui/components/select";
 
 const access = [
   { value: "private", label: "Only me", icon: LockIcon },

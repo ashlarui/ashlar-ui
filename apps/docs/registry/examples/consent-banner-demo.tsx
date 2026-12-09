@@ -1,7 +1,7 @@
 import { Show, createSignal } from "solid-js"
-import { BottomStack } from "@solid-ashlar/ui/components/bottom-stack"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { ConsentBanner } from "@solid-ashlar/ui/components/consent-banner"
+import { BottomStack } from "@ashlar-ui/ui/components/bottom-stack"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { ConsentBanner } from "@ashlar-ui/ui/components/consent-banner"
 
 export default function ConsentBannerDemo() {
   const [answer, setAnswer] = createSignal<string | null>(null)

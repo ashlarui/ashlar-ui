@@ -1,6 +1,6 @@
 import { For } from "solid-js";
-import { ScrollTo } from "@solid-ashlar/ui/components/scroll-to";
-import { SmoothScroll } from "@solid-ashlar/ui/components/smooth-scroll";
+import { ScrollTo } from "@ashlar-ui/ui/components/scroll-to";
+import { SmoothScroll } from "@ashlar-ui/ui/components/smooth-scroll";
 
 const SECTIONS = ["Overview", "Pricing", "FAQ"];
 

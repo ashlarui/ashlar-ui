@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { cva, type VariantProps } from "class-variance-authority";
-import { useControlSize } from "@solid-ashlar/core/control-size";
+import { useControlSize } from "@ashlar-ui/core/control-size";
 import { cn } from "../lib/utils";
 
 // Native desktop density: 32px default, 13px label, flat fills, and hover changes only the fill.

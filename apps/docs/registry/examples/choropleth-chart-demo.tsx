@@ -1,7 +1,7 @@
 import {
   ChoroplethChart,
   type ChoroplethData,
-} from "@solid-ashlar/ui/components/charts/choropleth-chart";
+} from "@ashlar-ui/ui/components/charts/choropleth-chart";
 
 // Deliberately coarse regions, drawn by hand: enough to show the chart without shipping map data.
 // For real maps, load a GeoJSON or TopoJSON file of the regions you need.

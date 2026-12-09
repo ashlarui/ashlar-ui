@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { NativeSelect, NativeSelectOption } from "@solid-ashlar/ui/components/native-select";
+import { NativeSelect, NativeSelectOption } from "@ashlar-ui/ui/components/native-select";
 
 export default function NativeSelectSizes() {
   return (

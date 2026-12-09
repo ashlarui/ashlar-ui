@@ -1,8 +1,8 @@
 import type { JSX } from "@solidjs/web";
 import { createSignal, For, onSettled, Show } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { SegmentedControl } from "@solid-ashlar/ui/components/segmented-control";
-import { cn } from "@solid-ashlar/ui/lib/utils";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
+import { cn } from "@ashlar-ui/ui/lib/utils";
 import CopyPage from "../site/copy-page";
 import { CheckIcon, CodeIcon, CopyIcon, EyeIcon, LinkIcon, MonitorIcon, XIcon } from "../site/icons";
 import { Demo } from "./demo";

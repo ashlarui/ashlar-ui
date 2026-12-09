@@ -1,6 +1,6 @@
 
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button"
+import { Button } from "@ashlar-ui/ui/components/button"
 import {
   Dialog,
   DialogClose,
@@ -10,9 +10,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@solid-ashlar/ui/components/dialog"
-import { Input } from "@solid-ashlar/ui/components/input"
-import { Label } from "@solid-ashlar/ui/components/label"
+} from "@ashlar-ui/ui/components/dialog"
+import { Input } from "@ashlar-ui/ui/components/input"
+import { Label } from "@ashlar-ui/ui/components/label"
 
 export default function DialogWithForm() {
   const [open, setOpen] = createSignal(false);

@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
-import { CheckIcon } from "@solid-ashlar/ui/icons";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { TextCascade } from "@solid-ashlar/ui/components/text-cascade";
+import { CheckIcon } from "@ashlar-ui/ui/icons";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { TextCascade } from "@ashlar-ui/ui/components/text-cascade";
 
 export default function TextCascadeDemo() {
   const [saved, setSaved] = createSignal(false);

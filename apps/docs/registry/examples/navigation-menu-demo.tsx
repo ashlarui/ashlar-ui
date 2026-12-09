@@ -5,7 +5,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "@solid-ashlar/ui/components/navigation-menu"
+} from "@ashlar-ui/ui/components/navigation-menu"
 
 const product = [
   { title: "Analytics", text: "Dashboards your team checks every day." },

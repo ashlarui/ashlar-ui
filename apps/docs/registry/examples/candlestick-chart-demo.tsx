@@ -1,4 +1,4 @@
-import { Bar, Candlestick, CandlestickChart, ChartTooltip, Grid, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/candlestick-chart";
+import { Bar, Candlestick, CandlestickChart, ChartTooltip, Grid, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/candlestick-chart";
 
 function rng(seed: number) {
   let s = seed;

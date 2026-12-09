@@ -1,4 +1,4 @@
-import { Bar, BarChart, ChartTooltip, Grid, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/bar-chart";
+import { Bar, BarChart, ChartTooltip, Grid, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/bar-chart";
 
 const data = [
   { name: "Jan", pnl: 4_200 },

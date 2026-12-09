@@ -1,6 +1,6 @@
 import { For } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { type AsyncPage, createAsyncPages } from "@solid-ashlar/ui/components/table-async";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { type AsyncPage, createAsyncPages } from "@ashlar-ui/ui/components/table-async";
 
 const NAMES = ["Ava", "Kenji", "Lena", "Mateo", "Priya", "Noah", "Yuki", "Omar", "Chloe", "Ravi", "Sofia", "Wei"];
 

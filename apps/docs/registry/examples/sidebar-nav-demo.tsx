@@ -1,4 +1,4 @@
-import { Badge } from "@solid-ashlar/ui/components/badge"
+import { Badge } from "@ashlar-ui/ui/components/badge"
 import {
   SidebarNav,
   SidebarNavContent,
@@ -7,7 +7,7 @@ import {
   SidebarNavList,
   SidebarNavSearch,
   SidebarNavSection,
-} from "@solid-ashlar/ui/components/sidebar-nav"
+} from "@ashlar-ui/ui/components/sidebar-nav"
 
 export default function SidebarNavDemo() {
   return (

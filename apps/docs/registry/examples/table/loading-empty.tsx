@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { Table, type TableColumn } from "@solid-ashlar/ui/components/table";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { Table, type TableColumn } from "@ashlar-ui/ui/components/table";
 
 type Order = { id: string; item: string; qty: number };
 

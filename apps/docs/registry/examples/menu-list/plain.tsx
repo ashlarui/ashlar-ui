@@ -1,4 +1,4 @@
-import { MenuList, MenuListItem, MenuListSeparator } from "@solid-ashlar/ui/components/menu-list"
+import { MenuList, MenuListItem, MenuListSeparator } from "@ashlar-ui/ui/components/menu-list"
 
 export default function MenuListPlain() {
   return (

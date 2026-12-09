@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { cva } from "class-variance-authority";
-import { useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
+import { useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { ChevronsUpDownIcon } from "../icons";
 import { cn } from "../lib/utils";
 import { useFieldControl } from "./field";

@@ -1,5 +1,5 @@
-@import "@solid-ashlar/tokens/styles/globals.css";
-@import "@solid-ashlar/tokens/styles/loading.css";
+@import "@ashlar-ui/tokens/styles/globals.css";
+@import "@ashlar-ui/tokens/styles/loading.css";
 
 @source "../../../../packages/ui/src";
 @source "../../components";

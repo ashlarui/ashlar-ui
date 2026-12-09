@@ -1,6 +1,6 @@
 
-import type { TableColumn } from "@solid-ashlar/ui/components/table"
-import { AsyncTable, type AsyncPage } from "@solid-ashlar/ui/components/table-async"
+import type { TableColumn } from "@ashlar-ui/ui/components/table"
+import { AsyncTable, type AsyncPage } from "@ashlar-ui/ui/components/table-async"
 
 type Ticket = { id: string; subject: string; opened: string }
 

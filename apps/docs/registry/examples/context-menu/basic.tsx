@@ -1,4 +1,4 @@
-import { CopyIcon, DownloadIcon, EditIcon, TrashIcon } from "@solid-ashlar/ui/icons"
+import { CopyIcon, DownloadIcon, EditIcon, TrashIcon } from "@ashlar-ui/ui/icons"
 import {
   ContextMenu,
   ContextMenuContent,
@@ -6,7 +6,7 @@ import {
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuTrigger,
-} from "@solid-ashlar/ui/components/context-menu"
+} from "@ashlar-ui/ui/components/context-menu"
 
 export default function ContextMenuBasic() {
   return (

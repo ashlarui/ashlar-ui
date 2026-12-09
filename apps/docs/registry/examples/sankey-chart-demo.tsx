@@ -1,4 +1,4 @@
-import { SankeyChart } from "@solid-ashlar/ui/components/charts/sankey-chart";
+import { SankeyChart } from "@ashlar-ui/ui/components/charts/sankey-chart";
 
 const nodes = [
   { id: "main", label: "Main account" },

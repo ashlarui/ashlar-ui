@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import { For } from "solid-js";
-import { BrandIcon, type BrandIconSource } from "@solid-ashlar/ui/components/brand-icon";
+import { BrandIcon, type BrandIconSource } from "@ashlar-ui/ui/components/brand-icon";
 
 // Made-up marks for the demo; pass any brand's SVG component the same way.
 const Acme = (p: JSX.SvgSVGAttributes<SVGSVGElement>) => (

@@ -1,5 +1,5 @@
-import { Button } from "@solid-ashlar/ui/components/button";
-import { Timeline, TimelineDescription, TimelineItem, TimelineTitle } from "@solid-ashlar/ui/components/timeline";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { Timeline, TimelineDescription, TimelineItem, TimelineTitle } from "@ashlar-ui/ui/components/timeline";
 
 export default function TimelineDemo() {
   return (

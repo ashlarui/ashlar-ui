@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { Checkbox } from "@solid-ashlar/ui/components/checkbox";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { Checkbox } from "@ashlar-ui/ui/components/checkbox";
 
 export default function CheckboxControlled() {
   const [accepted, setAccepted] = createSignal(false);

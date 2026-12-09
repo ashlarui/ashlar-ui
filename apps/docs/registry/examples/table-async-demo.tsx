@@ -1,10 +1,10 @@
 import { createSignal } from "solid-js";
 
-import { RefreshIcon } from "@solid-ashlar/ui/icons"
-import { Badge } from "@solid-ashlar/ui/components/badge"
-import { Button } from "@solid-ashlar/ui/components/button"
-import type { TableColumn } from "@solid-ashlar/ui/components/table"
-import { AsyncTable, type AsyncPage, type AsyncStatus } from "@solid-ashlar/ui/components/table-async"
+import { RefreshIcon } from "@ashlar-ui/ui/icons"
+import { Badge } from "@ashlar-ui/ui/components/badge"
+import { Button } from "@ashlar-ui/ui/components/button"
+import type { TableColumn } from "@ashlar-ui/ui/components/table"
+import { AsyncTable, type AsyncPage, type AsyncStatus } from "@ashlar-ui/ui/components/table-async"
 
 type LogEvent = { id: string; time: string; service: string; level: "info" | "warn" | "error"; message: string; latency: number }
 

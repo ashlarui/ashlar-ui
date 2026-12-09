@@ -1,4 +1,4 @@
-import { Switch } from "@solid-ashlar/ui/components/switch";
+import { Switch } from "@ashlar-ui/ui/components/switch";
 
 function save(succeed: boolean) {
   return new Promise<void>((resolve, reject) => setTimeout(() => (succeed ? resolve() : reject(new Error("Offline"))), 1000));

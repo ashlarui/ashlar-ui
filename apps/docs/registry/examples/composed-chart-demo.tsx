@@ -1,4 +1,4 @@
-import { Bar, ChartLegend, ChartTooltip, ComposedChart, Grid, Line, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/composed-chart";
+import { Bar, ChartLegend, ChartTooltip, ComposedChart, Grid, Line, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/composed-chart";
 
 function rng(seed: number) {
   let s = seed;

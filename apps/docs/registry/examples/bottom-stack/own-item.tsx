@@ -1,7 +1,7 @@
 import { Show, createSignal } from "solid-js"
-import { BottomStack, BottomStackItem } from "@solid-ashlar/ui/components/bottom-stack"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { MediaBar } from "@solid-ashlar/ui/components/media-bar"
+import { BottomStack, BottomStackItem } from "@ashlar-ui/ui/components/bottom-stack"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { MediaBar } from "@ashlar-ui/ui/components/media-bar"
 
 export default function BottomStackOwnItem() {
   const [saved, setSaved] = createSignal(false)

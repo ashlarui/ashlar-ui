@@ -60,10 +60,10 @@ export default function Settings() {
 
 In a monorepo you can depend on the packages directly instead of copying, and upgrade them together.
 
-<Pm command="pnpm add @solid-ashlar/ui @solid-ashlar/core @solid-ashlar/tokens" />
+<Pm command="pnpm add @ashlar-ui/ui @ashlar-ui/core @ashlar-ui/tokens" />
 
-<Code title="src/app.css" lang="css" code={`@import "@solid-ashlar/tokens/styles/globals.css";
-@source "../node_modules/@solid-ashlar/ui/src";`} />
+<Code title="src/app.css" lang="css" code={`@import "@ashlar-ui/tokens/styles/globals.css";
+@source "../node_modules/@ashlar-ui/ui/src";`} />
 
 ## Dark mode and accents
 

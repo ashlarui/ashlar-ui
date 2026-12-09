@@ -1,5 +1,5 @@
-import { Kbd } from "@solid-ashlar/ui/components/kbd";
-import { TipsPanel } from "@solid-ashlar/ui/components/tips-panel";
+import { Kbd } from "@ashlar-ui/ui/components/kbd";
+import { TipsPanel } from "@ashlar-ui/ui/components/tips-panel";
 
 export default function TipsPanelDemo() {
   return (

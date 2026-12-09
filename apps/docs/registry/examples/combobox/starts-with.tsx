@@ -1,4 +1,4 @@
-import { Combobox, ComboboxContent, ComboboxInput } from "@solid-ashlar/ui/components/combobox";
+import { Combobox, ComboboxContent, ComboboxInput } from "@ashlar-ui/ui/components/combobox";
 
 const languages = ["Go", "Haskell", "JavaScript", "Kotlin", "Python", "Ruby", "Rust", "Swift", "TypeScript", "Zig"];
 

@@ -1,4 +1,4 @@
-/** The solid-ashlar mark: four dressed stones laid in courses. */
+/** The AshlarUI mark: four dressed stones laid in courses. */
 export function AshlarMark(props: { size?: number; class?: string }) {
   const s = () => props.size ?? 20;
   return (

@@ -1,4 +1,4 @@
-import { ComparisonTable } from "@solid-ashlar/ui/components/comparison-table"
+import { ComparisonTable } from "@ashlar-ui/ui/components/comparison-table"
 
 const plans = [
   { id: "personal", name: "Personal" },

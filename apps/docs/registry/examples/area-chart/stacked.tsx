@@ -1,4 +1,4 @@
-import { Area, AreaChart, ChartLegend, ChartTooltip, Grid, XAxis, YAxis } from "@solid-ashlar/ui/components/charts/area-chart";
+import { Area, AreaChart, ChartLegend, ChartTooltip, Grid, XAxis, YAxis } from "@ashlar-ui/ui/components/charts/area-chart";
 
 function rng(seed: number) {
   let s = seed;

@@ -1,5 +1,5 @@
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Toaster, toast } from "@solid-ashlar/ui/components/toast"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Toaster, toast } from "@ashlar-ui/ui/components/toast"
 
 function exportReport() {
   return new Promise<number>((resolve) => setTimeout(() => resolve(128), 2000))

@@ -1,5 +1,5 @@
 import { createSignal, onCleanup } from "solid-js";
-import { Progress, ProgressLabel, ProgressValue } from "@solid-ashlar/ui/components/progress";
+import { Progress, ProgressLabel, ProgressValue } from "@ashlar-ui/ui/components/progress";
 
 export default function ProgressDemo() {
   const [value, setValue] = createSignal(24);

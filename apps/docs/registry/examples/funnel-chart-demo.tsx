@@ -1,4 +1,4 @@
-import { FunnelChart } from "@solid-ashlar/ui/components/charts/funnel-chart";
+import { FunnelChart } from "@ashlar-ui/ui/components/charts/funnel-chart";
 
 const orders = [
   { name: "Signals generated", value: 12_400 },

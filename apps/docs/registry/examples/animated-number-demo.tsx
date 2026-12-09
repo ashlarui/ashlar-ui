@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { AnimatedNumber } from "@solid-ashlar/ui/components/animated-number";
-import { Button } from "@solid-ashlar/ui/components/button";
+import { AnimatedNumber } from "@ashlar-ui/ui/components/animated-number";
+import { Button } from "@ashlar-ui/ui/components/button";
 
 export default function AnimatedNumberDemo() {
   const [value, setValue] = createSignal(1842);

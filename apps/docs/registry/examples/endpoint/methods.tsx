@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { MethodBadge } from "@solid-ashlar/ui/components/endpoint";
+import { MethodBadge } from "@ashlar-ui/ui/components/endpoint";
 
 const METHODS = ["get", "post", "put", "patch", "delete", "head", "options", "publish", "subscribe", "query", "mutation"];
 

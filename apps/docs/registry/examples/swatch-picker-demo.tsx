@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { SwatchPicker, type Swatch } from "@solid-ashlar/ui/components/swatch-picker";
+import { SwatchPicker, type Swatch } from "@ashlar-ui/ui/components/swatch-picker";
 
 const swatches: Swatch[] = [
   { value: "none", label: "None" },

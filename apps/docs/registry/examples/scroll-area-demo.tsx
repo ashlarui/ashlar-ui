@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { ScrollArea } from "@solid-ashlar/ui/components/scroll-area";
+import { ScrollArea } from "@ashlar-ui/ui/components/scroll-area";
 
 const TAGS = Array.from({ length: 40 }, (_, i) => `v1.${40 - i}.0`);
 

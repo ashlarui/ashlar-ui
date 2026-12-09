@@ -1,5 +1,5 @@
-import { CalendarDaysIcon, ChartIcon, HomeIcon, InboxIcon, SettingsIcon } from "@solid-ashlar/ui/icons";
-import { PreviewRail, type PreviewRailItem } from "@solid-ashlar/ui/components/preview-rail";
+import { CalendarDaysIcon, ChartIcon, HomeIcon, InboxIcon, SettingsIcon } from "@ashlar-ui/ui/icons";
+import { PreviewRail, type PreviewRailItem } from "@ashlar-ui/ui/components/preview-rail";
 
 // Icons are getters, so each rail gets its own elements.
 const items: PreviewRailItem[] = [

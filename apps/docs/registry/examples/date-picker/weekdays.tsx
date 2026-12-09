@@ -1,4 +1,4 @@
-import { DatePicker } from "@solid-ashlar/ui/components/date-picker";
+import { DatePicker } from "@ashlar-ui/ui/components/date-picker";
 
 const weekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 

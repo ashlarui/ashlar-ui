@@ -1,6 +1,6 @@
 import { For } from "solid-js"
-import { FileIcon } from "@solid-ashlar/ui/icons"
-import { OverflowHint, OverflowHintContent, OverflowHintTrigger } from "@solid-ashlar/ui/components/overflow-hint"
+import { FileIcon } from "@ashlar-ui/ui/icons"
+import { OverflowHint, OverflowHintContent, OverflowHintTrigger } from "@ashlar-ui/ui/components/overflow-hint"
 
 const files = [
   "src/app/(workspace)/projects/[projectId]/settings/members/page.tsx",

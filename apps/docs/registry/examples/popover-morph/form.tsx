@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js"
-import { MailIcon } from "@solid-ashlar/ui/icons"
-import { Button } from "@solid-ashlar/ui/components/button"
-import { Input } from "@solid-ashlar/ui/components/input"
-import { Label } from "@solid-ashlar/ui/components/label"
+import { MailIcon } from "@ashlar-ui/ui/icons"
+import { Button } from "@ashlar-ui/ui/components/button"
+import { Input } from "@ashlar-ui/ui/components/input"
+import { Label } from "@ashlar-ui/ui/components/label"
 import {
   MorphPopover,
   MorphPopoverCloseButton,
@@ -12,7 +12,7 @@ import {
   MorphPopoverHeader,
   MorphPopoverTitle,
   MorphPopoverTrigger,
-} from "@solid-ashlar/ui/components/popover-morph"
+} from "@ashlar-ui/ui/components/popover-morph"
 
 export default function PopoverMorphForm() {
   const [open, setOpen] = createSignal(false)

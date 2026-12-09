@@ -7,7 +7,7 @@ import {
   StatCardLabel,
   StatCardSparkline,
   StatCardValue,
-} from "@solid-ashlar/ui/components/stat-card";
+} from "@ashlar-ui/ui/components/stat-card";
 
 export default function StatCardDemo() {
   return (

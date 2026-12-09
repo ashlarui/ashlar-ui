@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Field, FieldDescription, FieldLabel } from "@solid-ashlar/ui/components/field";
-import { Textarea } from "@solid-ashlar/ui/components/textarea";
+import { Field, FieldDescription, FieldLabel } from "@ashlar-ui/ui/components/field";
+import { Textarea } from "@ashlar-ui/ui/components/textarea";
 
 export default function FieldTextarea() {
   const [bio, setBio] = createSignal("Platform lead.");

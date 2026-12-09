@@ -1,5 +1,5 @@
-import { PlusIcon } from "@solid-ashlar/ui/icons";
-import { Button } from "@solid-ashlar/ui/components/button";
+import { PlusIcon } from "@ashlar-ui/ui/icons";
+import { Button } from "@ashlar-ui/ui/components/button";
 import {
   PageHeader,
   PageHeaderActions,
@@ -7,7 +7,7 @@ import {
   PageHeaderDescription,
   PageHeaderEyebrow,
   PageHeaderTitle,
-} from "@solid-ashlar/ui/components/page-header";
+} from "@ashlar-ui/ui/components/page-header";
 
 export default function PageHeaderDemo() {
   return (

@@ -1,8 +1,8 @@
 import { createSignal, For } from "solid-js";
 
-import { Button } from "@solid-ashlar/ui/components/button"
-import type { TableColumn } from "@solid-ashlar/ui/components/table"
-import { AsyncTable, type AsyncPage } from "@solid-ashlar/ui/components/table-async"
+import { Button } from "@ashlar-ui/ui/components/button"
+import type { TableColumn } from "@ashlar-ui/ui/components/table"
+import { AsyncTable, type AsyncPage } from "@ashlar-ui/ui/components/table-async"
 
 type Listing = { id: string; title: string; city: string; price: number }
 

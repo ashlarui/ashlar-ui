@@ -1,6 +1,6 @@
-import { ArrowRightIcon } from "@solid-ashlar/ui/icons";
-import { Button } from "@solid-ashlar/ui/components/button";
-import { Magnetic } from "@solid-ashlar/ui/components/magnetic";
+import { ArrowRightIcon } from "@ashlar-ui/ui/icons";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { Magnetic } from "@ashlar-ui/ui/components/magnetic";
 
 export default function MagneticDemo() {
   return (

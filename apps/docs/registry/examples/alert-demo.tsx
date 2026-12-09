@@ -1,7 +1,7 @@
 import { Show, createSignal } from "solid-js";
-import { RefreshIcon } from "@solid-ashlar/ui/icons";
-import { Alert, AlertAction, AlertClose, AlertContent, AlertDescription, AlertIcon, AlertTitle } from "@solid-ashlar/ui/components/alert";
-import { Button } from "@solid-ashlar/ui/components/button";
+import { RefreshIcon } from "@ashlar-ui/ui/icons";
+import { Alert, AlertAction, AlertClose, AlertContent, AlertDescription, AlertIcon, AlertTitle } from "@ashlar-ui/ui/components/alert";
+import { Button } from "@ashlar-ui/ui/components/button";
 
 export default function AlertDemo() {
   const [open, setOpen] = createSignal(true);
