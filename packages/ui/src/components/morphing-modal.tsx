@@ -89,6 +89,7 @@ export function MorphingModal(props: MorphingModalProps) {
       <KDialog
         open={props.open}
         defaultOpen={props.defaultOpen}
+        translations={{ dismiss: "" }}
         onOpenChange={(open) => {
           // Start from the first view next time.
           if (open) reset();
@@ -114,20 +115,18 @@ export type MorphingModalContentProps = KobalteAttrs<JSX.HTMLAttributes<HTMLDivE
 /** Put `MorphingModalView`s inside; only the active one renders. */
 export function MorphingModalContent(props: MorphingModalContentProps) {
   const rest = omit(props, "class", "children", "showCloseButton", "closeLabel");
-  let outer!: HTMLDivElement;
-  let inner!: HTMLDivElement;
-  onSettled(() => {
-    let last = inner.offsetHeight;
-    outer.style.height = `${last}px`;
-    const ro = new ResizeObserver(() => {
+  // Runs on every open, when the content is created. The observer goes with the element.
+  const track = (outer: HTMLDivElement) => {
+    const inner = outer.firstElementChild as HTMLElement;
+    let last = 0;
+    new ResizeObserver(() => {
       const h = inner.offsetHeight;
       if (h === last) return;
-      animate(outer, { height: [`${last}px`, `${h}px`] }, reducedMotion() ? { duration: 0 } : HEIGHT_SPRING);
+      if (last === 0) outer.style.height = `${h}px`;
+      else animate(outer, { height: [`${last}px`, `${h}px`] }, reducedMotion() ? { duration: 0 } : HEIGHT_SPRING);
       last = h;
-    });
-    ro.observe(inner);
-    return () => ro.disconnect();
-  });
+    }).observe(inner);
+  };
   return (
     <KDialog.Portal>
       <KDialog.Overlay
@@ -145,8 +144,8 @@ export function MorphingModalContent(props: MorphingModalContentProps) {
           )}
           {...rest}
         >
-          <div ref={outer} class="relative overflow-hidden">
-            <div ref={inner} class="relative">
+          <div ref={track} class="relative overflow-hidden">
+            <div class="relative">
               {props.children}
             </div>
           </div>

@@ -8,7 +8,11 @@ import { cn, type KobalteAttrs } from "../lib/utils";
  * A dialog that interrupts for a decision. Unlike Dialog it has no close button and a
  * backdrop click does not dismiss it: the user answers with Cancel or the action.
  */
-export const AlertDialog = KAlertDialog;
+function AlertDialogRoot(props: { children: JSX.Element; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }) {
+  // Cancel and the action take their names from their text, not a generic "Dismiss".
+  return <KAlertDialog translations={{ dismiss: "" }} open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>{props.children}</KAlertDialog>;
+}
+export const AlertDialog = Object.assign(AlertDialogRoot, KAlertDialog);
 export const AlertDialogTrigger = KAlertDialog.Trigger;
 
 export type AlertDialogContentProps = KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>> & {

@@ -4,7 +4,16 @@ import { Show, omit } from "solid-js";
 import { XIcon } from "../icons";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
-export const Dialog = KDialog;
+function DialogRoot(props: { children: JSX.Element; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void; modal?: boolean }) {
+  // Close parts take their names from their text, not a generic "Dismiss".
+  return (
+    <KDialog translations={{ dismiss: "" }} open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange} modal={props.modal}>
+      {props.children}
+    </KDialog>
+  );
+}
+/** Root. Also carries the primitive parts (`Dialog.Portal`, `Dialog.Content`…) for custom layouts. */
+export const Dialog = Object.assign(DialogRoot, KDialog);
 export const DialogTrigger = KDialog.Trigger;
 export const DialogClose = KDialog.CloseButton;
 

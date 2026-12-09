@@ -1,10 +1,11 @@
 import { Popover as KPopover } from "@kobalte/core/popover";
 import type { JSX } from "@solidjs/web";
-import { createContext, omit, onSettled, useContext } from "solid-js";
+import { createContext, omit, useContext } from "solid-js";
 import { animate } from "motion";
 import { XIcon } from "../icons";
-import { EASE_OUT, reducedMotion } from "../lib/motion";
+import { DURATION, EASE_OUT, reducedMotion } from "../lib/motion";
 import { cn, type KobalteAttrs } from "../lib/utils";
+import { focusFirstIn } from "./popover";
 
 /*
  * A popover whose panel grows out of the trigger's own shape. It is anchored like
@@ -49,6 +50,8 @@ export function MorphPopover(props: MorphPopoverProps) {
         gutter={props.sideOffset ?? 8}
         overflowPadding={8}
         sameWidth={false}
+        // Close parts take their name from their text, not a generic "Dismiss".
+        translations={{ dismiss: "" }}
       >
         {props.children}
       </KPopover>
@@ -80,9 +83,10 @@ export type MorphPopoverContentProps = KobalteAttrs<JSX.HTMLAttributes<HTMLDivEl
 export function MorphPopoverContent(props: MorphPopoverContentProps) {
   const ctx = useContext(MorphContext);
   const rest = omit(props, "class", "children", "triggerRadius");
-  let panel!: HTMLDivElement;
   let body!: HTMLDivElement;
-  onSettled(() => {
+  // Runs on every open, when the panel element is created.
+  const onPanel = (panel: HTMLDivElement) => {
+    focusFirstIn(panel);
     const t = ctx?.trigger();
     if (!t || reducedMotion()) return;
     // Measure after the positioner has placed the panel.
@@ -92,15 +96,15 @@ export function MorphPopoverContent(props: MorphPopoverContentProps) {
       const r0 = props.triggerRadius ?? 10;
       const from = `inset(${a.top - b.top}px ${b.right - a.right}px ${b.bottom - a.bottom}px ${a.left - b.left}px round ${r0}px)`;
       const to = `inset(0px 0px 0px 0px round 16px)`;
-      const anim = animate(panel, { clipPath: [from, to] }, { duration: 0.45, ease: EASE_OUT });
-      anim.then(() => (panel.style.clipPath = ""));
-      animate(Array.from(body.children), { opacity: [0, 1], y: [4, 0], filter: ["blur(3px)", "blur(0px)"] }, { duration: 0.3, delay: 0.15, ease: EASE_OUT });
+      animate(panel, { clipPath: [from, to] }, { duration: 0.45, ease: EASE_OUT }).then(() => (panel.style.clipPath = ""));
+      animate(Array.from(body.children), { opacity: [0, 1], y: [4, 0], filter: ["blur(3px)", "blur(0px)"] }, { duration: DURATION.calm, delay: 0.15, ease: EASE_OUT });
     });
-  });
+  };
   return (
     <KPopover.Portal>
       <KPopover.Content
-        ref={panel}
+        ref={onPanel}
+        tabindex={-1}
         data-slot="morph-popover-content"
         class={cn(
           "relative z-50 flex w-72 max-w-[calc(100vw-1rem)] origin-(--kb-popover-content-transform-origin) flex-col gap-3 rounded-2xl bg-popover p-4 text-ui text-popover-foreground shadow-surface outline-none",

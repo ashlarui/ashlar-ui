@@ -312,6 +312,9 @@ export type CommandDialogProps = {
 
 /** The same Command in a centred dialog, for a ⌘K palette. Opening it focuses the input. */
 export function CommandDialog(props: CommandDialogProps) {
+  // Often opened by a shortcut or a plain button rather than a Trigger part, which the
+  // primitive would return focus to; so remember what had focus and return there.
+  let returnTo: HTMLElement | null = null;
   return (
     <KDialog open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
       <KDialog.Portal>
@@ -321,6 +324,12 @@ export function CommandDialog(props: CommandDialogProps) {
         />
         <KDialog.Content
           data-slot="command-dialog"
+          onOpenAutoFocus={() => (returnTo = document.activeElement as HTMLElement | null)}
+          onCloseAutoFocus={(e: Event) => {
+            if (!returnTo?.isConnected || returnTo === document.body) return;
+            e.preventDefault();
+            returnTo.focus({ preventScroll: true });
+          }}
           class={cn(
             "fixed top-[14vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-xl shadow-xl outline-none",
             "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-quick data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]",

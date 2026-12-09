@@ -1,6 +1,7 @@
 import { Drawer as KDrawer } from "@kobalte/core/drawer";
 import type { JSX } from "@solidjs/web";
-import { Show, createContext, createMemo, createSignal, omit, useContext } from "solid-js";
+import { Show, createContext, createEffect, createMemo, createSignal, omit, useContext } from "solid-js";
+import { DURATION } from "../lib/motion";
 import { cn, type KobalteAttrs } from "../lib/utils";
 
 type SheetContextValue = {
@@ -40,27 +41,46 @@ export function BottomSheet(props: BottomSheetProps) {
   const max = () => sorted()[sorted().length - 1];
   const [own, setOwn] = createSignal(props.defaultSnap ?? 0);
   const snap = () => props.snap ?? own();
-  const setSnap = (i: number) => {
-    if (props.snap === undefined) setOwn(i);
-    props.onSnapChange?.(i);
-  };
   // The sheet is as tall as its highest snap; the primitive's snap points are fractions of that height.
   const fractions = () => sorted().map((s) => s / max());
+  // The primitive's own position, 0 while closed. It must be free to reach 0, or a close stalls.
+  const [active, setActive] = createSignal(0);
+  const setSnap = (i: number) => {
+    if (props.snap === undefined) setOwn(i);
+    if (active() !== 0) setActive(fractions()[i]);
+    props.onSnapChange?.(i);
+  };
+  createEffect(
+    () => props.snap,
+    (i) => {
+      if (i !== undefined && active() !== 0) setActive(fractions()[i]);
+    },
+  );
+  let returnTo: HTMLElement | null = null;
   const kSnaps = () => (props.dismissible === false ? fractions() : [0, ...fractions()]);
   return (
     <SheetContext value={{ snapPoints: sorted, snap, setSnap, dismissible: () => props.dismissible !== false }}>
       <KDrawer
         side="bottom"
+        translations={{ dismiss: "" }}
         open={props.open}
         defaultOpen={props.defaultOpen}
         onOpenChange={(o) => {
           if (o && props.snap === undefined) setOwn(props.defaultSnap ?? 0);
+          if (o) returnTo = document.activeElement as HTMLElement | null;
+          // The primitive's focus trap skips its final focus when the sheet closes through
+          // its snap points, so return focus once the slide-out ends, unless it moved on.
+          else
+            setTimeout(() => {
+              if (document.activeElement === document.body) returnTo?.focus({ preventScroll: true });
+            }, DURATION.calm * 1000);
           props.onOpenChange?.(o);
         }}
         snapPoints={kSnaps()}
-        defaultSnapPoint={fractions()[props.defaultSnap ?? 0]}
-        activeSnapPoint={fractions()[snap()]}
+        defaultSnapPoint={fractions()[snap()]}
+        activeSnapPoint={active()}
         onActiveSnapPointChange={(p) => {
+          setActive(p as number);
           const i = fractions().indexOf(p as number);
           if (i >= 0 && i !== snap()) setSnap(i);
         }}

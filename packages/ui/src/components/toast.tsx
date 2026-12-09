@@ -228,7 +228,7 @@ function ToastRegion(props: ToasterProps) {
       duration={props.duration ?? 5000}
       limit={props.limit ?? 3}
       aria-label={props.label ?? "Notifications"}
-      hotkey={props.hotkey}
+      hotkey={props.hotkey ?? ["altKey", "KeyT"]}
       swipeDirection={pos().endsWith("left") ? "left" : "right"}
     >
       <KToast.List

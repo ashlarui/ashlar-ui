@@ -1,7 +1,17 @@
-import { HoverCard as KHoverCard } from "@kobalte/core/hover-card";
+import { Popover as KPopover } from "@kobalte/core/popover";
 import type { JSX } from "@solidjs/web";
-import { omit } from "solid-js";
+import { createContext, createSignal, omit, onCleanup, useContext } from "solid-js";
 import { cn, type KobalteAttrs } from "../lib/utils";
+
+/*
+ * shortcut: built on the Popover primitive with our own hover timers, because Kobalte 2.1's
+ * HoverCard creates a listener inside an effect callback, which Solid 2 rejects. It has no
+ * pointer safe-triangle; the close delay covers the move from trigger to card. Upgrade to
+ * the HoverCard primitive once it runs on Solid 2.
+ */
+
+type HoverCtx = { openSoon: () => void; closeSoon: () => void; cancel: () => void };
+const HoverContext = createContext<HoverCtx>();
 
 export type HoverCardProps = {
   children: JSX.Element;
@@ -22,24 +32,36 @@ export type HoverCardProps = {
 
 /** A card that opens while a link is hovered or focused, for a glance before clicking. */
 export function HoverCard(props: HoverCardProps) {
+  const [inner, setInner] = createSignal(props.defaultOpen ?? false);
+  const isOpen = () => !props.disabled && (props.open ?? inner());
+  const setOpen = (next: boolean) => {
+    if (props.disabled || next === isOpen()) return;
+    setInner(next);
+    props.onOpenChange?.(next);
+  };
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const cancel = () => clearTimeout(timer);
+  const later = (next: boolean, ms: number) => {
+    cancel();
+    timer = setTimeout(() => setOpen(next), ms);
+  };
+  onCleanup(cancel);
+  const ctx: HoverCtx = {
+    openSoon: () => (isOpen() ? cancel() : later(true, props.openDelay ?? 600)),
+    closeSoon: () => (isOpen() ? later(false, props.closeDelay ?? 300) : cancel()),
+    cancel,
+  };
   const placement = () => {
     const side = props.side ?? "bottom";
     const align = props.align ?? "center";
     return (align === "center" ? side : `${side}-${align}`) as "bottom";
   };
   return (
-    <KHoverCard
-      open={props.disabled ? false : props.open}
-      defaultOpen={props.defaultOpen}
-      onOpenChange={(o) => !props.disabled && props.onOpenChange?.(o)}
-      openDelay={props.openDelay ?? 600}
-      closeDelay={props.closeDelay ?? 300}
-      placement={placement()}
-      gutter={props.sideOffset ?? 8}
-      overflowPadding={8}
-    >
-      {props.children}
-    </KHoverCard>
+    <HoverContext value={ctx}>
+      <KPopover open={isOpen()} onOpenChange={setOpen} placement={placement()} gutter={props.sideOffset ?? 8} overflowPadding={8} modal={false}>
+        {props.children}
+      </KPopover>
+    </HoverContext>
   );
 }
 
@@ -52,10 +74,17 @@ export type HoverCardTriggerProps = KobalteAttrs<JSX.AnchorHTMLAttributes<HTMLAn
 
 /** The link that opens the card. */
 export function HoverCardTrigger(props: HoverCardTriggerProps) {
+  const ctx = useContext(HoverContext)!;
   const rest = omit(props, "class", "variant");
+  const pointer = (e: PointerEvent, fn: () => void) => e.pointerType !== "touch" && fn();
   return (
-    <KHoverCard.Trigger
+    <KPopover.Anchor
+      as="a"
       data-slot="hover-card-trigger"
+      onPointerEnter={(e: PointerEvent) => pointer(e, ctx.openSoon)}
+      onPointerLeave={(e: PointerEvent) => pointer(e, ctx.closeSoon)}
+      onFocus={ctx.openSoon}
+      onBlur={ctx.closeSoon}
       class={cn(
         (props.variant ?? "link") === "link" &&
           "rounded-2xs font-medium text-foreground underline decoration-border underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring",
@@ -67,20 +96,25 @@ export function HoverCardTrigger(props: HoverCardTriggerProps) {
 }
 
 export function HoverCardContent(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>>) {
+  const ctx = useContext(HoverContext)!;
   const rest = omit(props, "class", "children");
   return (
-    <KHoverCard.Portal>
-      <KHoverCard.Content
+    <KPopover.Portal>
+      <KPopover.Content
         data-slot="hover-card-content"
+        // A preview, not a dialog: leave focus on the trigger.
+        role={undefined}
+        onPointerEnter={ctx.cancel}
+        onPointerLeave={(e: PointerEvent) => e.pointerType !== "touch" && ctx.closeSoon()}
         class={cn(
-          "z-50 flex w-72 max-w-[calc(100vw-1rem)] origin-(--kb-hovercard-content-transform-origin) flex-col gap-2.5 rounded-xl bg-popover p-3 text-ui text-popover-foreground shadow-surface outline-none",
+          "z-50 flex w-72 max-w-[calc(100vw-1rem)] origin-(--kb-popover-content-transform-origin) flex-col gap-2.5 rounded-xl bg-popover p-3 text-ui text-popover-foreground shadow-surface outline-none",
           "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:zoom-in-98 data-expanded:duration-standard data-expanded:ease-ash data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-98 data-closed:duration-instant data-closed:ease-exit motion-reduce:data-expanded:[--tw-enter-scale:1] motion-reduce:data-expanded:[--tw-enter-translate-y:0] motion-reduce:data-closed:[--tw-exit-scale:1] motion-reduce:data-closed:[--tw-exit-translate-y:0]",
           props.class,
         )}
         {...rest}
       >
         {props.children}
-      </KHoverCard.Content>
-    </KHoverCard.Portal>
+      </KPopover.Content>
+    </KPopover.Portal>
   );
 }

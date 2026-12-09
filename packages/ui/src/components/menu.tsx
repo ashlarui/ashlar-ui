@@ -38,7 +38,7 @@ export function Menu(props: MenuProps) {
       gutter={props.sideOffset ?? 6}
       shift={props.alignOffset ?? 0}
       overflowPadding={8}
-      modal={props.modal}
+      modal={props.modal ?? true}
     >
       {props.children}
     </KMenu>

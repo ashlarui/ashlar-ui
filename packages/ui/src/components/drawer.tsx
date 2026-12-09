@@ -18,7 +18,7 @@ export type DrawerProps = {
 /** A side panel over the page: drag or swipe it back to the edge to close. */
 export function Drawer(props: DrawerProps) {
   return (
-    <KDrawer open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange} side={props.side ?? "right"}>
+    <KDrawer open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange} side={props.side ?? "right"} translations={{ dismiss: "" }}>
       {props.children}
     </KDrawer>
   );

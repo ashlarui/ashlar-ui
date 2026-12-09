@@ -41,6 +41,8 @@ export function Popover(props: PopoverProps) {
       shift={props.alignOffset ?? 0}
       overflowPadding={8}
       modal={props.modal ?? false}
+      // Close parts take their name from their text, not a generic "Dismiss".
+      translations={{ dismiss: "" }}
     >
       {props.children}
     </KPopover>
@@ -50,11 +52,39 @@ export function Popover(props: PopoverProps) {
 export const PopoverTrigger = KPopover.Trigger;
 export const PopoverAnchor = KPopover.Anchor;
 
+/**
+ * Non-modal popups get no focus trap, so the primitive moves focus neither in nor back.
+ * Do both here: on open focus the first control (else the popup); on close, if focus is
+ * still inside, return it to the trigger. A press outside keeps focus where it landed.
+ */
+export function focusFirstIn(el: HTMLElement) {
+  let trigger: HTMLElement | null = null;
+  requestAnimationFrame(() => {
+    // Look the trigger up while open: it drops aria-controls once closed.
+    trigger = document.querySelector<HTMLElement>(`[aria-controls="${CSS.escape(el.id)}"]`);
+    if (el.contains(document.activeElement)) return;
+    const first = el.querySelector<HTMLElement>(
+      "[autofocus], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex='-1'])",
+    );
+    (first ?? el).focus({ preventScroll: true });
+  });
+  const watch = new MutationObserver(() => {
+    if (!el.hasAttribute("data-closed")) return;
+    watch.disconnect();
+    if (!el.contains(document.activeElement)) return;
+    trigger?.focus({ preventScroll: true });
+  });
+  watch.observe(el, { attributes: true, attributeFilter: ["data-closed"] });
+}
+
 export function PopoverContent(props: KobalteAttrs<JSX.HTMLAttributes<HTMLDivElement>>) {
   const rest = omit(props, "class", "children");
   return (
     <KPopover.Portal>
       <KPopover.Content
+        // Runs on every open, when the popup element is created.
+        ref={focusFirstIn}
+        tabindex={-1}
         data-slot="popover-content"
         class={cn(
           "relative z-50 flex w-64 max-w-[calc(100vw-1rem)] origin-(--kb-popover-content-transform-origin) flex-col gap-2.5 frame-lg frame-inset-2 bg-popover p-3 text-ui text-popover-foreground shadow-surface outline-none",

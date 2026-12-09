@@ -41,8 +41,8 @@ export default {
     {
       name: "HoverCard",
       description: "Root. Holds timing and placement.",
-      extends: "HoverCard.Root",
-      extendsHref: "https://kobalte.dev/docs/core/components/hover-card",
+      extends: "Popover.Root",
+      extendsHref: "https://kobalte.dev/docs/core/components/popover",
       props: [
         {
           name: "open",
@@ -98,8 +98,8 @@ export default {
     {
       name: "HoverCardTrigger",
       description: "The link that opens the card.",
-      extends: "HoverCard.Trigger",
-      extendsHref: "https://kobalte.dev/docs/core/components/hover-card",
+      extends: "Popover.Anchor",
+      extendsHref: "https://kobalte.dev/docs/core/components/popover",
       props: [
         {
           name: "variant",
@@ -112,8 +112,8 @@ export default {
     {
       name: "HoverCardContent",
       description: "Portal and 288px card.",
-      extends: "HoverCard.Content",
-      extendsHref: "https://kobalte.dev/docs/core/components/hover-card",
+      extends: "Popover.Content",
+      extendsHref: "https://kobalte.dev/docs/core/components/popover",
       props: [],
     },
   ],
