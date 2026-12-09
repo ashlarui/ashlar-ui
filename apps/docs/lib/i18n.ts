@@ -59,6 +59,7 @@ const en = {
   searchPlaceholder: "Search docs and components…",
   searchSections: "Sections",
   searchEmpty: "No results",
+  filterNav: "Filter pages",
   searchNavigate: "to move",
   searchOpen: "to open",
   searchClose: "to close",
@@ -152,6 +153,12 @@ const en = {
   startLink: "Read the installation guide",
   licensed: "MIT licensed.",
   footer: "Footer",
+  figures: {
+    figure: "Fig",
+    density: { title: "Dense by default", body: "Rows are 28px. Switch to the roomier size and count how much of the list falls off the screen.", hint: "Click", compact: "Compact", comfortable: "Comfortable", rows: "{0} rows fit · {1}px each" },
+    keyboard: { title: "The keyboard goes first", body: "Focus the grid and use the arrow keys. Every composite part moves like this, with names screen readers can say.", hint: "Arrow keys", position: "Row {0} · column {1}" },
+    tokens: { title: "One token, every part", body: "Swap the role or the radius. The badge and buttons read the same variables, so they change together.", hint: "Click", roles: { primary: "Primary", success: "Success", warning: "Warning", destructive: "Danger" }, radius: "radius", save: "Save", cancel: "Cancel", shipped: "Shipped" },
+  },
   // Category names
   cat: {
     Foundations: "Foundations",
@@ -178,6 +185,7 @@ const zhHant: Dict = {
   searchPlaceholder: "搜尋文件與元件…",
   searchSections: "章節",
   searchEmpty: "沒有結果",
+  filterNav: "篩選頁面",
   searchNavigate: "移動",
   searchOpen: "開啟",
   searchClose: "關閉",
@@ -268,6 +276,12 @@ const zhHant: Dict = {
   startLink: "閱讀安裝指南",
   licensed: "MIT 授權。",
   footer: "頁尾",
+  figures: {
+    figure: "圖",
+    density: { title: "預設就緊湊", body: "每列 28px。切換成寬鬆尺寸，看看清單有多少內容被擠出畫面。", hint: "點擊", compact: "緊湊", comfortable: "寬鬆", rows: "可顯示 {0} 列 · 每列 {1}px" },
+    keyboard: { title: "鍵盤優先", body: "選取方格後用方向鍵移動。所有複合元件都這樣操作，並附有螢幕閱讀器可讀的名稱。", hint: "方向鍵", position: "第 {0} 列 · 第 {1} 欄" },
+    tokens: { title: "一個 token，所有元件", body: "換個色彩角色或圓角。徽章與按鈕讀取同一組變數，所以會一起改變。", hint: "點擊", roles: { primary: "主要", success: "成功", warning: "警告", destructive: "危險" }, radius: "圓角", save: "儲存", cancel: "取消", shipped: "已上線" },
+  },
   cat: {
     Foundations: "基礎",
     Forms: "表單",
@@ -291,6 +305,7 @@ const ja: Dict = {
   searchPlaceholder: "ドキュメントとコンポーネントを検索…",
   searchSections: "セクション",
   searchEmpty: "結果がありません",
+  filterNav: "ページを絞り込む",
   searchNavigate: "で移動",
   searchOpen: "で開く",
   searchClose: "で閉じる",
@@ -381,6 +396,12 @@ const ja: Dict = {
   startLink: "インストールガイドを読む",
   licensed: "MIT ライセンス。",
   footer: "フッター",
+  figures: {
+    figure: "図",
+    density: { title: "はじめから高密度", body: "行の高さは 28px。ゆったりサイズに切り替えて、リストがどれだけ画面からはみ出すか比べてみてください。", hint: "クリック", compact: "コンパクト", comfortable: "ゆったり", rows: "{0} 行表示 · 1 行 {1}px" },
+    keyboard: { title: "キーボードが先", body: "グリッドにフォーカスして矢印キーで移動。複合部品はすべてこう動き、スクリーンリーダー向けの名前も付いています。", hint: "矢印キー", position: "{0} 行目 · {1} 列目" },
+    tokens: { title: "トークンひとつで全部品", body: "ロールや角丸を切り替えてみてください。バッジもボタンも同じ変数を読むので、一緒に変わります。", hint: "クリック", roles: { primary: "プライマリ", success: "成功", warning: "警告", destructive: "危険" }, radius: "角丸", save: "保存", cancel: "キャンセル", shipped: "公開済み" },
+  },
   cat: {
     Foundations: "基礎",
     Forms: "フォーム",

@@ -5,6 +5,7 @@ import { Demo } from "@/components/docs/demo";
 import HeroApp from "@/components/site/hero-app";
 import HeroShader from "@/components/site/hero-shader";
 import HeroWord from "@/components/site/hero-word";
+import LandingFigures from "@/components/site/landing-figures";
 import PmCommand from "@/components/site/pm-command";
 import { AccentPicker, ThemeSwitch } from "@/components/site/theme-controls";
 import { AshlarMark } from "@/components/site/logo";
@@ -40,7 +41,6 @@ const wall = [
 ];
 const stack = ["SolidJS 2", "Tailwind CSS 4", "Kobalte", "shadcn CLI"];
 
-const principles = t.principles.map(([title, body]) => ({ title, body }));
 
 const btn =
   "inline-flex h-9 items-center gap-1.5 rounded-control px-3.5 text-ui-lg font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring";
@@ -151,14 +151,7 @@ const btn =
     {/* Principles */}
     <section aria-labelledby="why" class="mx-auto mt-28 max-w-6xl px-5 sm:px-8">
       <h2 id="why" class="reveal max-w-xl text-3xl font-semibold tracking-tight">{t.whyTitle}</h2>
-      <div class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-        {principles.map((p, i) => (
-          <div style={`--i:${i}`} class="reveal flex flex-col gap-2 border-t border-border pt-5">
-            <h3 class="text-ui-lg font-semibold">{p.title}</h3>
-            <p class="text-ui text-muted-foreground">{p.body}</p>
-          </div>
-        ))}
-      </div>
+      <div class="reveal mt-10"><LandingFigures client:visible labels={t.figures} /></div>
     </section>
 
     {/* Theming */}
