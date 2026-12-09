@@ -1,6 +1,6 @@
 import { Dialog as KDialog } from "@kobalte/core/dialog";
 import type { JSX } from "@solidjs/web";
-import { Show, createContext, createEffect, createSignal, createUniqueId, omit, onSettled, useContext, type Accessor } from "solid-js";
+import { Show, createContext, createEffect, createSignal, createUniqueId, omit, onSettled, untrack, useContext, type Accessor } from "solid-js";
 import { SearchIcon } from "../icons";
 import { cn } from "../lib/utils";
 
@@ -315,8 +315,19 @@ export function CommandDialog(props: CommandDialogProps) {
   // Often opened by a shortcut or a plain button rather than a Trigger part, which the
   // primitive would return focus to; so remember what had focus and return there.
   let returnTo: HTMLElement | null = null;
+  // A palette is usually opened from a keyboard shortcut. Mounting the dialog inside that keydown
+  // leaves the primitive's Escape handling unarmed, so a controlled open waits one frame.
+  const [shown, setShown] = createSignal(untrack(() => !!props.open));
+  createEffect(
+    () => props.open,
+    (open) => {
+      if (!open) return void setShown(false);
+      const id = requestAnimationFrame(() => setShown(true));
+      return () => cancelAnimationFrame(id);
+    },
+  );
   return (
-    <KDialog open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
+    <KDialog open={props.open === undefined ? undefined : shown()} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
       <KDialog.Portal>
         <KDialog.Overlay
           data-slot="command-dialog-backdrop"

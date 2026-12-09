@@ -278,6 +278,30 @@ export const PaperclipIcon = (p: IconProps) => (
   </Icon>
 );
 
+export const FileTextIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path {...line} d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8ZM14 3v5h5M9 13h6M9 17h4" />
+  </Icon>
+);
+
+export const BookIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path {...line} d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5ZM4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5" />
+  </Icon>
+);
+
+export const BoxIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path {...line} d="M12 3 20 7.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9" />
+  </Icon>
+);
+
+export const AlertTriangleIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path {...line} d="M10.3 4.3 2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0ZM12 10v4M12 17h.01" />
+  </Icon>
+);
+
 export const CodeIcon = (p: IconProps) => (
   <Icon {...p}>
     <path {...line} d="M8 6.5L2.5 12 8 17.5M16 6.5l5.5 5.5-5.5 5.5" />
