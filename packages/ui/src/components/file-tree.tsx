@@ -278,7 +278,7 @@ export function FileTree(props: FileTreeProps) {
       }
     }
   };
-  onCleanup(() => window.clearTimeout(typed.timer));
+  onCleanup(() => clearTimeout(typed.timer));
 
   return (
     <div
