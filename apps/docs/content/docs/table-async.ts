@@ -29,7 +29,8 @@ export default {
     {
       id: "error-retry",
       title: "Error and Retry",
-      description: "Use when the source can fail mid-list; page 3 fails once here, so scroll down.",
+      description:
+        "Use when the source can fail mid-list; page 3 fails once here, so scroll down.",
     },
     {
       id: "reset-key",
@@ -58,7 +59,8 @@ export default {
   api: [
     {
       name: "AsyncTable",
-      description: "Table that loads page by page as the list nears its end. Takes every `Table` prop except `data`, `loading`, `onEndReached` and `footer`.",
+      description:
+        "Table that loads page by page as the list nears its end. Takes every `Table` prop except `data`, `loading`, `onEndReached` and `footer`.",
       extends: "Table",
       extendsHref: "/docs/table",
       props: [
@@ -66,17 +68,20 @@ export default {
           name: "loadPage",
           type: "(page: number, signal: AbortSignal) => Promise<AsyncPage<T>>",
           required: true,
-          description: "Fetch one page; reject to show the retry footer. Honour `signal` to cancel.",
+          description:
+            "Fetch one page; reject to show the retry footer. Honour `signal` to cancel.",
         },
         {
           name: "resetKey",
           type: "unknown",
-          description: "Change to drop loaded pages, abort the in-flight request and start again from the top (e.g. a new filter).",
+          description:
+            "Change to drop loaded pages, abort the in-flight request and start again from the top (e.g. a new filter).",
         },
         {
           name: "endMessage",
           type: "JSX.Element | ((count: number) => JSX.Element)",
-          description: "Replaces the end-of-list note shown once every page is in. Pass `null` to hide.",
+          description:
+            "Replaces the end-of-list note shown once every page is in. Pass `null` to hide.",
         },
         {
           name: "onStatusChange",
@@ -86,7 +91,8 @@ export default {
         {
           name: "asyncLabels",
           type: "Partial<AsyncTableLabels>",
-          description: "Words for the retry, error and end-of-list bands; English by default. `labels` still sets the Table's own words.",
+          description:
+            "Words for the retry, error and end-of-list bands; English by default. `labels` still sets the Table's own words.",
         },
       ],
     },
@@ -110,7 +116,8 @@ export default {
     },
     {
       name: "createAsyncPages",
-      description: "`createAsyncPages(loadPage, resetKey?)` fetches page 0 at once and again whenever the `resetKey` accessor changes, then one page per `loadMore`. Returns accessors and actions:",
+      description:
+        "`createAsyncPages(loadPage, resetKey?)` fetches page 0 at once and again whenever the `resetKey` accessor changes, then one page per `loadMore`. Returns accessors and actions:",
       props: [
         {
           name: "rows",

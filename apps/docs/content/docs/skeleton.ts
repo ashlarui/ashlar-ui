@@ -10,6 +10,12 @@ export default {
       id: "card",
       title: "Card",
     },
+    {
+      id: "sheen",
+      title: "Sheen and SkeletonGroup",
+      description:
+        "Every sheen skeleton on the page sweeps in step; the group announces loading once.",
+    },
   ],
   notes: [
     {
@@ -26,8 +32,36 @@ export default {
         {
           name: "shape",
           type: `"default" | "circle" | "card"`,
-          description: "Corner shape; round suits avatars and `rounded-xl` suits media.",
+          description:
+            "Corner shape; round suits avatars and `rounded-xl` suits media.",
           default: `"default"`,
+        },
+        {
+          name: "animation",
+          type: `"pulse" | "sheen" | "none"`,
+          description:
+            "Pulse fades the fill; sheen sweeps a band of light across it. Both stop under reduced motion.",
+          default: `"pulse"`,
+        },
+        {
+          name: "line",
+          type: "boolean | string",
+          description:
+            "Wraps the bar in a row one text line tall (or the given `text-*` class), so it holds the height of the text it stands for.",
+        },
+      ],
+    },
+    {
+      name: "SkeletonGroup",
+      description:
+        "A `status` region around skeletons that names what is loading and fades them in after a short delay.",
+      extends: "div",
+      props: [
+        {
+          name: "label",
+          type: "string",
+          description: "What screen readers hear while it loads.",
+          default: `"Loading"`,
         },
       ],
     },

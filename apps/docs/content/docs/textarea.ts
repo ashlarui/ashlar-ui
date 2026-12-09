@@ -48,7 +48,8 @@ export default {
           name: "size",
           type: `"xs" | "sm" | "default" | "lg"`,
           default: `"default"`,
-          description: "Padding, minimum height (48 / 56 / 64 / 80px) and text size, matching Input. Inside a sized `Field` it takes the field's size.",
+          description:
+            "Padding, minimum height (48 / 56 / 64 / 80px) and text size, matching Input. Inside a sized `Field` it takes the field's size.",
         },
       ],
       dataAttributes: [

@@ -89,14 +89,16 @@ export default {
     },
     {
       name: "DialogTrigger",
-      description: "Re-export. Pass `as={Button}` to make a Button the trigger.",
+      description:
+        "Re-export. Pass `as={Button}` to make a Button the trigger.",
       extends: "Dialog.Trigger",
       extendsHref: "https://kobalte.dev/docs/core/components/dialog",
       props: [],
     },
     {
       name: "DialogContent",
-      description: "Portal, backdrop and centred popup (max-width 28rem, max-height the viewport minus 1rem each side). Taller content scrolls inside it with `overscroll-contain`, so the page doesn't scroll.",
+      description:
+        "Portal, backdrop and centred popup (max-width 28rem, max-height the viewport minus 1rem each side). Taller content scrolls inside it with `overscroll-contain`, so the page doesn't scroll.",
       extends: "Dialog.Popup",
       extendsHref: "https://kobalte.dev/docs/core/components/dialog",
       props: [
@@ -104,7 +106,8 @@ export default {
           name: "showClose",
           type: "boolean",
           default: "true",
-          description: "Render the close button. It stays pinned while long content scrolls and comes last in the focus order.",
+          description:
+            "Render the close button. It stays pinned while long content scrolls and comes last in the focus order.",
         },
         {
           name: "size",
@@ -132,7 +135,8 @@ export default {
     },
     {
       name: "DialogHeader",
-      description: "Stacks title and description, with right padding to clear the close button.",
+      description:
+        "Stacks title and description, with right padding to clear the close button.",
       extends: "div",
       props: [],
     },

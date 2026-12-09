@@ -19,17 +19,41 @@ export default {
     code: `<div class="relative">\n  <LightRays class="absolute inset-0 size-full" />\n  …\n</div>`,
   },
   examples: [
-    { id: "presets", title: "Presets", description: "`default`, `silver`, `aurora` and `minimal`, each over a solid `background`." },
+    {
+      id: "presets",
+      title: "Presets",
+      description:
+        "`default`, `silver`, `aurora` and `minimal`, each over a solid `background`.",
+    },
   ],
   api: [
     {
       name: "LightRays",
       extends: "canvas",
       props: [
-        { name: "preset", type: `"default" | "silver" | "aurora" | "minimal"`, default: `"default"` },
-        { name: "config", type: "Partial<LightRaysConfig>", description: "Overrides on top of the preset: beam count, width, timing, three ramp colours, `background`, `ink` and more." },
-        { name: "paused", type: "boolean", default: "false", description: "Hold the current frame." },
-        { name: "class", type: "string", description: "Size and position it, usually `absolute inset-0 size-full`." },
+        {
+          name: "preset",
+          type: `"default" | "silver" | "aurora" | "minimal"`,
+          default: `"default"`,
+        },
+        {
+          name: "config",
+          type: "Partial<LightRaysConfig>",
+          description:
+            "Overrides on top of the preset: beam count, width, timing, three ramp colours, `background`, `ink` and more.",
+        },
+        {
+          name: "paused",
+          type: "boolean",
+          default: "false",
+          description: "Hold the current frame.",
+        },
+        {
+          name: "class",
+          type: "string",
+          description:
+            "Size and position it, usually `absolute inset-0 size-full`.",
+        },
       ],
     },
   ],

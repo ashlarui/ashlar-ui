@@ -52,7 +52,8 @@ import { Label } from "@/components/ui/label"`,
           name: "size",
           type: `"sm" | "default" | "lg"`,
           default: `"default"`,
-          description: "Box 14 / 16 / 20px. Inside a sized `Field` it takes the field's size (`xs` maps to `sm`).",
+          description:
+            "Box 14 / 16 / 20px. Inside a sized `Field` it takes the field's size (`xs` maps to `sm`).",
         },
         {
           name: "checked",
@@ -74,7 +75,8 @@ import { Label } from "@/components/ui/label"`,
           name: "indeterminate",
           type: "boolean",
           default: "false",
-          description: "Shows a dash instead of the check, e.g. for a partly selected parent.",
+          description:
+            "Shows a dash instead of the check, e.g. for a partly selected parent.",
         },
         {
           name: "disabled",
@@ -102,7 +104,8 @@ import { Label } from "@/components/ui/label"`,
         },
         {
           name: "data-invalid",
-          description: "Present when invalid inside a Field (destructive ring).",
+          description:
+            "Present when invalid inside a Field (destructive ring).",
         },
       ],
     },

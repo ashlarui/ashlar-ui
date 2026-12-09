@@ -31,7 +31,8 @@ export default {
     {
       id: "highlighted",
       title: "Recommended Plan",
-      description: "Use on a pricing page to point at the plan most people pick.",
+      description:
+        "Use on a pricing page to point at the plan most people pick.",
     },
     {
       id: "sections",
@@ -41,7 +42,8 @@ export default {
     {
       id: "sticky",
       title: "Sticky Header and Column",
-      description: "Use when there are more plans or features than fit on screen.",
+      description:
+        "Use when there are more plans or features than fit on screen.",
     },
   ],
   notes: [
@@ -67,17 +69,20 @@ export default {
           name: "plans",
           type: "ComparisonPlan[]",
           required: true,
-          description: "Columns: `{ id, name, detail?, badge?, highlighted? }`.",
+          description:
+            "Columns: `{ id, name, detail?, badge?, highlighted? }`.",
         },
         {
           name: "features",
           type: "ComparisonFeature[]",
-          description: "Rows: `{ label, hint?, values }`, with one value per plan id.",
+          description:
+            "Rows: `{ label, hint?, values }`, with one value per plan id.",
         },
         {
           name: "sections",
           type: "ComparisonSection[]",
-          description: "Rows grouped under heading rows, `{ label?, features }`. Used instead of `features`.",
+          description:
+            "Rows grouped under heading rows, `{ label?, features }`. Used instead of `features`.",
         },
         {
           name: "featureHeader",
@@ -88,7 +93,8 @@ export default {
         {
           name: "highlight",
           type: "string",
-          description: "Plan id to raise with a neutral fill. Overrides `highlighted` on the plans.",
+          description:
+            "Plan id to raise with a neutral fill. Overrides `highlighted` on the plans.",
         },
         {
           name: "stickyHeader",
@@ -100,7 +106,8 @@ export default {
           name: "stickyFeatureColumn",
           type: "boolean",
           default: "false",
-          description: "Keep the label column in view while scrolling sideways.",
+          description:
+            "Keep the label column in view while scrolling sideways.",
         },
         {
           name: "maxHeight",

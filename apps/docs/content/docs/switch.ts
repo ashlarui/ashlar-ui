@@ -9,12 +9,14 @@ export default {
     {
       id: "async",
       title: "Saving",
-      description: "Flips right away when `onCheckedChange` returns a Promise and shakes back on error.",
+      description:
+        "Flips right away when `onCheckedChange` returns a Promise and shakes back on error.",
     },
     {
       id: "icons",
       title: "Track Icons",
-      description: "Adds a check and ring inside the track so state does not rely on colour.",
+      description:
+        "Adds a check and ring inside the track so state does not rely on colour.",
     },
     {
       id: "controlled",
@@ -48,7 +50,7 @@ export default {
     },
     {
       title: "Keyboard",
-      body: "`Space` and `Enter` toggle the focused switch. It renders `role=\"switch\"` with a hidden checkbox, so it works inside forms with `name`.",
+      body: '`Space` and `Enter` toggle the focused switch. It renders `role="switch"` with a hidden checkbox, so it works inside forms with `name`.',
     },
   ],
   api: [
@@ -62,7 +64,8 @@ export default {
           name: "size",
           type: `"sm" | "default" | "lg"`,
           default: `"default"`,
-          description: "Track 28×16 / 36×20 / 44×24px. Inside a sized `Field` it takes the field's size (`xs` maps to `sm`).",
+          description:
+            "Track 28×16 / 36×20 / 44×24px. Inside a sized `Field` it takes the field's size (`xs` maps to `sm`).",
         },
         {
           name: "icons",
@@ -84,7 +87,8 @@ export default {
         {
           name: "onCheckedChange",
           type: "(checked: boolean, eventDetails) => unknown",
-          description: "Called when toggled. Return a Promise to enable optimistic pending state.",
+          description:
+            "Called when toggled. Return a Promise to enable optimistic pending state.",
         },
         {
           name: "disabled",
@@ -127,7 +131,8 @@ export default {
         },
         {
           name: "data-pending",
-          description: "Present while an async `onCheckedChange` Promise is pending.",
+          description:
+            "Present while an async `onCheckedChange` Promise is pending.",
         },
         {
           name: "data-shake",

@@ -42,12 +42,14 @@ export default {
     {
       id: "markdown",
       title: "Markdown Descriptions",
-      description: "Use when schema descriptions are written in Markdown and arrive as strings.",
+      description:
+        "Use when schema descriptions are written in Markdown and arrive as strings.",
     },
     {
       id: "render",
       title: "Custom Descriptions",
-      description: "Use when you already have a renderer, or descriptions need more than inline Markdown.",
+      description:
+        "Use when you already have a renderer, or descriptions need more than inline Markdown.",
     },
   ],
   notes: [
@@ -61,7 +63,7 @@ export default {
     },
     {
       title: "Layout",
-      body: "The tree is its own size container. From 32rem wide it shows property, type and description columns that line up across every level; below that each row stacks its name and type over its description, so it reads on a 390px phone without scrolling sideways. `layout=\"stacked\"` keeps the stacked rows at any width.",
+      body: 'The tree is its own size container. From 32rem wide it shows property, type and description columns that line up across every level; below that each row stacks its name and type over its description, so it reads on a 390px phone without scrolling sideways. `layout="stacked"` keeps the stacked rows at any width.',
     },
     {
       title: "Accessibility",
@@ -89,7 +91,8 @@ export default {
           name: "layout",
           type: `"auto" | "stacked"`,
           default: `"auto"`,
-          description: "Columns from 32rem of the tree's width, or always stacked.",
+          description:
+            "Columns from 32rem of the tree's width, or always stacked.",
         },
         {
           name: "renderName",
@@ -104,18 +107,21 @@ export default {
         {
           name: "renderDescription",
           type: "(row: SchemaRowContext) => JSX.Element",
-          description: "Replaces the description, for example with your own Markdown renderer. Wins over `descriptionFormat`.",
+          description:
+            "Replaces the description, for example with your own Markdown renderer. Wins over `descriptionFormat`.",
         },
         {
           name: "descriptionFormat",
           type: `"text" | "markdown"`,
           default: `"text"`,
-          description: "`markdown` renders code, emphasis, strong and links in string descriptions. HTML stays text; links keep http(s), relative and `#` targets only.",
+          description:
+            "`markdown` renders code, emphasis, strong and links in string descriptions. HTML stays text; links keep http(s), relative and `#` targets only.",
         },
         {
           name: "labels",
           type: "Partial<SchemaTreeLabels>",
-          description: "Interface words (column headers, markers, Allowed values, One of / Any of), for other languages.",
+          description:
+            "Interface words (column headers, markers, Allowed values, One of / Any of), for other languages.",
         },
       ],
       dataAttributes: [

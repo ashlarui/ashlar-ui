@@ -50,7 +50,8 @@ export default {
   api: [
     {
       name: "TooltipProvider",
-      description: "Shares the open delay between tooltips. The docs app wraps everything in one.",
+      description:
+        "Shares the open delay between tooltips. The docs app wraps everything in one.",
       extends: "Tooltip.Provider",
       extendsHref: "https://kobalte.dev/docs/core/components/tooltip",
       props: [
@@ -87,7 +88,8 @@ export default {
     },
     {
       name: "TooltipTrigger",
-      description: "Re-export. Pass `as={Button}` to make a Button the trigger.",
+      description:
+        "Re-export. Pass `as={Button}` to make a Button the trigger.",
       extends: "Tooltip.Trigger",
       extendsHref: "https://kobalte.dev/docs/core/components/tooltip",
       props: [],
@@ -102,7 +104,8 @@ export default {
           name: "side",
           type: `"top" | "right" | "bottom" | "left" | "inline-start" | "inline-end"`,
           default: `"top"`,
-          description: "Side of the trigger to open on. Passed to the positioner.",
+          description:
+            "Side of the trigger to open on. Passed to the positioner.",
         },
         {
           name: "sideOffset",
@@ -120,11 +123,13 @@ export default {
       dataAttributes: [
         {
           name: "data-side",
-          description: "The side it actually opened on, after collision handling.",
+          description:
+            "The side it actually opened on, after collision handling.",
         },
         {
           name: "data-instant",
-          description: "Present when it opens without animation (moving between triggers).",
+          description:
+            "Present when it opens without animation (moving between triggers).",
         },
       ],
     },
