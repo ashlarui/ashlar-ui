@@ -36,3 +36,4 @@ export function reducedMotion(): boolean {
     return false;
   }
 }
+
