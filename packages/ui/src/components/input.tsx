@@ -4,6 +4,7 @@ import { cva } from "class-variance-authority";
 import { useControlSize, type ControlSize } from "@solid-ashlar/core/control-size";
 import { FolderIcon } from "../icons";
 import { cn } from "../lib/utils";
+import { useFieldControl } from "./field";
 
 // Heights match Button (xs 24, sm 28, default 32, lg 36) so a field and its button line up.
 export const inputVariants = cva(
@@ -52,6 +53,7 @@ export type InputProps = Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "size">
 export function Input(props: InputProps) {
   const rest = omit(props, "class", "size", "htmlSize", "type");
   const size = useControlSize(() => props.size);
+  const field = useFieldControl();
   return (
     <Show
       when={props.type === "file"}
@@ -62,6 +64,7 @@ export function Input(props: InputProps) {
           data-slot="input"
           data-size={size()}
           class={cn(inputVariants({ size: size() }), props.class)}
+          {...field}
           {...rest}
         />
       }
@@ -75,6 +78,7 @@ export function Input(props: InputProps) {
             "h-full min-w-0 flex-1 cursor-pointer bg-transparent py-0 text-muted-foreground outline-none file:me-2 file:inline-flex file:h-full file:cursor-pointer file:items-center file:border-0 file:bg-transparent file:font-medium file:text-foreground disabled:pointer-events-none",
             fileInputClass[size()],
           )}
+          {...field}
           {...rest}
         />
       </div>

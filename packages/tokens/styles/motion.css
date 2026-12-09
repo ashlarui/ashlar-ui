@@ -61,6 +61,28 @@
   }
 }
 
+/* Tailwind has no duration namespace in @theme, so each token gets its own utility. */
+@utility duration-instant {
+  transition-duration: var(--duration-instant);
+  animation-duration: var(--duration-instant);
+}
+@utility duration-quick {
+  transition-duration: var(--duration-quick);
+  animation-duration: var(--duration-quick);
+}
+@utility duration-standard {
+  transition-duration: var(--duration-standard);
+  animation-duration: var(--duration-standard);
+}
+@utility duration-calm {
+  transition-duration: var(--duration-calm);
+  animation-duration: var(--duration-calm);
+}
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+  animation-duration: var(--duration-slow);
+}
+
 /* Stagger: set --stagger to an item's index; each item waits --stagger-step (40ms) more than the last. */
 @utility stagger {
   animation-delay: calc(var(--stagger, 0) * var(--stagger-step, 40ms));
