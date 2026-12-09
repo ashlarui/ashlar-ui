@@ -3,6 +3,7 @@ import { Button } from "@ashlar-ui/ui/components/button";
 import { Menu, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@ashlar-ui/ui/components/menu";
 import { cn } from "@ashlar-ui/ui/lib/utils";
 import { ACCENTS, applyAccent, storedAccent, onThemeChange, type Accent } from "@/lib/theme";
+import { ui, type Locale } from "@/lib/i18n";
 
 export const SWATCH: Record<Accent, string> = {
   neutral: "bg-foreground",
@@ -12,10 +13,11 @@ export const SWATCH: Record<Accent, string> = {
   rose: "bg-[oklch(58.6%_0.2352_17.59)]",
   violet: "bg-[oklch(55.8%_0.288_302.32)]",
 };
-const label = (a: Accent) => a[0]!.toUpperCase() + a.slice(1);
 
 /** Header accent button: a dot in the current accent that opens the preset menu. */
-export default function AccentMenu() {
+export default function AccentMenu(props: { locale?: Locale }) {
+  const t = ui(props.locale ?? "en");
+  const label = (a: Accent) => t.accents[a] ?? a;
   const [accent, setAccent] = createSignal<Accent>("neutral");
   onSettled(() => {
     const sync = () => setAccent(storedAccent());
@@ -24,10 +26,10 @@ export default function AccentMenu() {
   });
   return (
     <Menu align="end">
-      <MenuTrigger as={Button} size="icon-sm" variant="ghost" aria-label={`Accent: ${label(accent())}`}>
+      <MenuTrigger as={Button} size="icon-sm" variant="ghost" aria-label={`${t.accent}: ${label(accent())}`}>
         <span class={cn("size-3.5 rounded-full", SWATCH[accent()])} />
       </MenuTrigger>
-      <MenuContent aria-label="Accent" class="w-44">
+      <MenuContent aria-label={t.accent} class="w-44">
         <MenuRadioGroup
           value={accent()}
           onChange={(v) => {

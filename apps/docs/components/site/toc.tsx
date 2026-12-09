@@ -1,5 +1,6 @@
 import { Show } from "solid-js";
 import { Outline, OutlinePopover, type OutlineItem } from "@ashlar-ui/ui/components/outline";
+import { ui, type Locale } from "@/lib/i18n";
 
 export type TocItem = { depth: number; slug: string; text: string };
 
@@ -11,19 +12,19 @@ function toItems(items: TocItem[]): OutlineItem[] {
 }
 
 /** "On this page" rail beside the article, on wide screens. */
-export default function Toc(props: { items: TocItem[] }) {
+export default function Toc(props: { items: TocItem[]; locale?: Locale }) {
   return (
     <Show when={props.items.length > 1}>
-      <Outline items={toItems(props.items)} class="text-ui-sm" />
+      <Outline items={toItems(props.items)} title={ui(props.locale ?? "en").onThisPage} class="text-ui-sm" />
     </Show>
   );
 }
 
 /** The same outline folded into a button above the article, below the rail's breakpoint. */
-export function TocPopover(props: { items: TocItem[] }) {
+export function TocPopover(props: { items: TocItem[]; locale?: Locale }) {
   return (
     <Show when={props.items.length > 1}>
-      <OutlinePopover items={toItems(props.items)} class="w-full" />
+      <OutlinePopover items={toItems(props.items)} title={ui(props.locale ?? "en").onThisPage} class="w-full" />
     </Show>
   );
 }

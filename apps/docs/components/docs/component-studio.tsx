@@ -6,6 +6,7 @@ import { cn } from "@ashlar-ui/ui/lib/utils";
 import CopyPage from "../site/copy-page";
 import { CheckIcon, CodeIcon, CopyIcon, EyeIcon, LinkIcon, MonitorIcon, XIcon } from "@ashlar-ui/ui/icons";
 import { Demo } from "./demo";
+import { ui, type Locale } from "@/lib/i18n";
 
 /** One thing the stage can show: the main demo or a named example, with its source. */
 export type StudioEntry = { key: string; title: string; description?: string; source: string };
@@ -21,6 +22,7 @@ export type StudioProps = {
   entries: StudioEntry[];
   /** Static Usage view rendered by Astro (install, usage, code, API, notes), passed as a named slot. */
   usage?: JSX.Element;
+  locale?: Locale;
 };
 
 const VIEWPORTS = { fit: "100%", desktop: "1024px", tablet: "768px", mobile: "390px" } as const;
@@ -52,6 +54,7 @@ const FitIcon = (p: JSX.SvgSVGAttributes<SVGSVGElement>) => (
  * respond; move the stage into an iframe when a component needs breakpoints.
  */
 export default function ComponentStudio(props: StudioProps) {
+  const t = ui(props.locale ?? "en");
   const [key, setKey] = createSignal(props.entries[0]?.key ?? props.name);
   const [view, setView] = createSignal<"preview" | "usage">("preview");
   const [viewport, setViewport] = createSignal<Viewport>("fit");
@@ -83,33 +86,33 @@ export default function ComponentStudio(props: StudioProps) {
 
   return (
     <div class="grid grid-cols-1 gap-3 lg:h-full lg:grid-cols-[minmax(0,1fr)_19rem]">
-      <section aria-label="Preview" class="flex min-h-[28rem] min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-raised">
+      <section aria-label={t.preview} class="flex min-h-[28rem] min-w-0 flex-col overflow-hidden rounded-2xl bg-card shadow-raised">
         <div class="flex h-12 shrink-0 items-center gap-2 px-2">
           <SegmentedControl
-            ariaLabel="View"
+            ariaLabel={t.view}
             size="sm"
             value={view()}
             onChange={setView}
             options={[
-              { value: "preview", label: <><EyeIcon />Preview</> },
-              { value: "usage", label: <><CodeIcon />Usage</> },
+              { value: "preview", label: <><EyeIcon />{t.preview}</> },
+              { value: "usage", label: <><CodeIcon />{t.usage}</> },
             ]}
           />
           <SegmentedControl
-            ariaLabel="Viewport"
+            ariaLabel={t.viewport}
             size="sm"
             class={cn("max-sm:hidden", view() !== "preview" && "invisible")}
             value={viewport()}
             onChange={setViewport}
             options={[
-              { value: "fit", ariaLabel: "Fit", label: <FitIcon /> },
-              { value: "desktop", ariaLabel: "Desktop", label: <MonitorIcon /> },
-              { value: "tablet", ariaLabel: "Tablet", label: <TabletIcon /> },
-              { value: "mobile", ariaLabel: "Mobile", label: <PhoneIcon /> },
+              { value: "fit", ariaLabel: t.fit, label: <FitIcon /> },
+              { value: "desktop", ariaLabel: t.desktop, label: <MonitorIcon /> },
+              { value: "tablet", ariaLabel: t.tablet, label: <TabletIcon /> },
+              { value: "mobile", ariaLabel: t.mobile, label: <PhoneIcon /> },
             ]}
           />
           <div class="ms-auto">
-            <CopyPage markdownUrl={props.markdownUrl} pageUrl={props.pageUrl} />
+            <CopyPage markdownUrl={props.markdownUrl} pageUrl={props.pageUrl} locale={props.locale} />
           </div>
         </div>
         <div hidden={view() !== "preview"} class="relative flex min-h-0 flex-1 flex-col">
@@ -139,8 +142,8 @@ export default function ComponentStudio(props: StudioProps) {
             <h1 class="text-2xl font-semibold tracking-tight">{props.title}</h1>
             <a
               href={props.backHref}
-              aria-label="Back to components"
-              title="Back to components"
+              aria-label={t.backToComponents}
+              title={t.backToComponents}
               class="-me-1.5 grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground outline-none hover:bg-fill-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               <XIcon class="size-4" />
@@ -151,8 +154,8 @@ export default function ComponentStudio(props: StudioProps) {
           </Show>
         </div>
         <div class="flex min-h-0 flex-col gap-1.5">
-          <span class="text-ui-sm font-medium">Example</span>
-          <div role="radiogroup" aria-label="Example" class="flex flex-col gap-0.5 overflow-y-auto">
+          <span class="text-ui-sm font-medium">{t.example}</span>
+          <div role="radiogroup" aria-label={t.example} class="flex flex-col gap-0.5 overflow-y-auto">
             <For each={props.entries}>
               {(e) => (
                 <button
@@ -178,13 +181,13 @@ export default function ComponentStudio(props: StudioProps) {
             <Show when={copied() === "share"} fallback={<LinkIcon data-icon="inline-start" />}>
               <CheckIcon data-icon="inline-start" />
             </Show>
-            {copied() === "share" ? "Link copied" : "Share"}
+            {copied() === "share" ? t.linkCopied : t.share}
           </Button>
           <Button onClick={() => copy(props.install, "install")}>
             <Show when={copied() === "install"} fallback={<CopyIcon data-icon="inline-start" />}>
               <CheckIcon data-icon="inline-start" />
             </Show>
-            {copied() === "install" ? "Copied" : "Copy install"}
+            {copied() === "install" ? t.copied : t.copyInstall}
           </Button>
         </div>
       </aside>

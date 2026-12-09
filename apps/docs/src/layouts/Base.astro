@@ -2,21 +2,26 @@
 /* Document shell for every page: <html>, <head>, metadata and the pre-paint theme script. */
 import "@/src/styles/globals.css";
 import { themeScript } from "@/lib/theme";
+import { alternates, getLocale, htmlLang } from "@/lib/i18n";
 
 type Props = { title?: string; description?: string };
 const { title, description = "Dense, calm, accessible components for SolidJS 2." } = Astro.props;
 const fullTitle = title ? `${title} · AshlarUI` : "AshlarUI";
 const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
+const locale = getLocale(Astro.url);
+const langs = alternates(Astro.url);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang(locale)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="icon" href={`${base}/icon.svg`} type="image/svg+xml" />
+    {langs.map((l) => <link rel="alternate" hreflang={l.lang} href={new URL(l.href, Astro.site ?? Astro.url).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(langs[0]!.href, Astro.site ?? Astro.url).href} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <script is:inline set:html={themeScript} />

@@ -3,6 +3,7 @@ import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
 import { cn } from "@ashlar-ui/ui/lib/utils";
 import { ACCENTS, applyAccent, applyTheme, storedAccent, storedTheme, onThemeChange, type Accent, type ThemeMode } from "@/lib/theme";
 import { MonitorIcon, MoonIcon, SunIcon } from "@ashlar-ui/ui/icons";
+import { ui, type Locale } from "@/lib/i18n";
 
 /** Swatch colour per accent preset; neutral shows the foreground ink. */
 const SWATCH: Record<Accent, string> = {
@@ -15,7 +16,8 @@ const SWATCH: Record<Accent, string> = {
 };
 
 /** Header theme switch: light / dark / system. */
-export function ThemeSwitch(props: { class?: string }) {
+export function ThemeSwitch(props: { class?: string; locale?: Locale }) {
+  const t = ui(props.locale ?? "en");
   const [mode, setMode] = createSignal<ThemeMode>("system");
   onSettled(() => {
     const sync = () => setMode(storedTheme());
@@ -24,7 +26,7 @@ export function ThemeSwitch(props: { class?: string }) {
   });
   return (
     <SegmentedControl
-      ariaLabel="Theme"
+      ariaLabel={t.theme}
       size="sm"
       class={props.class}
       value={mode()}
@@ -33,16 +35,17 @@ export function ThemeSwitch(props: { class?: string }) {
         applyTheme(m);
       }}
       options={[
-        { value: "light", ariaLabel: "Light", label: <SunIcon class="size-3.5" /> },
-        { value: "dark", ariaLabel: "Dark", label: <MoonIcon class="size-3.5" /> },
-        { value: "system", ariaLabel: "System", label: <MonitorIcon class="size-3.5" /> },
+        { value: "light", ariaLabel: t.light, label: <SunIcon class="size-3.5" /> },
+        { value: "dark", ariaLabel: t.dark, label: <MoonIcon class="size-3.5" /> },
+        { value: "system", ariaLabel: t.system, label: <MonitorIcon class="size-3.5" /> },
       ]}
     />
   );
 }
 
 /** Accent presets as a row of swatches (a radio group). */
-export function AccentPicker(props: { class?: string; size?: "sm" | "lg" }) {
+export function AccentPicker(props: { class?: string; size?: "sm" | "lg"; locale?: Locale }) {
+  const t = ui(props.locale ?? "en");
   const [accent, setAccent] = createSignal<Accent>("neutral");
   onSettled(() => {
     const sync = () => setAccent(storedAccent());
@@ -68,7 +71,7 @@ export function AccentPicker(props: { class?: string; size?: "sm" | "lg" }) {
     (e.currentTarget as HTMLElement).querySelectorAll("button")[to]?.focus();
   }
   return (
-    <div role="radiogroup" aria-label="Accent" onKeyDown={onKeyDown} class={cn("flex items-center gap-1", props.class)}>
+    <div role="radiogroup" aria-label={t.accent} onKeyDown={onKeyDown} class={cn("flex items-center gap-1", props.class)}>
       <For each={ACCENTS}>
         {(a) => {
           const on = () => accent() === a;
@@ -77,8 +80,8 @@ export function AccentPicker(props: { class?: string; size?: "sm" | "lg" }) {
               type="button"
               role="radio"
               aria-checked={on() ? "true" : "false"}
-              aria-label={a[0]!.toUpperCase() + a.slice(1)}
-              title={a[0]!.toUpperCase() + a.slice(1)}
+              aria-label={t.accents[a] ?? a}
+              title={t.accents[a] ?? a}
               tabindex={on() ? 0 : -1}
               onClick={() => pick(a)}
               class={cn(

@@ -1,5 +1,6 @@
 import { getGroups } from "./docs";
 import { guides } from "./guides";
+import { ui, type Locale } from "./i18n";
 
 export type NavLink = { href: string; title: string; isNew?: boolean };
 
@@ -19,10 +20,11 @@ export function sidebar() {
 }
 
 /** Flat groups for the mobile sheet. */
-export function navGroups() {
+export function navGroups(locale: Locale = "en") {
   const s = sidebar();
+  const t = ui(locale);
   return [
-    { title: "Getting started", links: [...s.guides, { href: "/docs/components/", title: "All components" }, { href: "/docs/changelog/", title: "Changelog" }] },
-    ...s.categories,
+    { title: t.gettingStarted, links: [...s.guides, { href: "/docs/components/", title: t.allComponents }, { href: "/docs/changelog/", title: t.changelog }] },
+    ...s.categories.map((c) => ({ ...c, title: t.cat[c.title] ?? c.title })),
   ];
 }

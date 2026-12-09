@@ -260,7 +260,7 @@ html:not([data-vt="theme"])::view-transition-new(docs-sidebar) {
 .landing-wall-track {
   margin-inline: auto;
 }
-@media (min-width: 80rem) {
+@media (min-width: 96rem) {
   .landing-wall-track {
     translate: -25vw 0;
   }

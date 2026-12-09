@@ -3,8 +3,8 @@ import { THEME_CHANGE_EVENT } from "@/lib/theme";
 
 /*
  * The landing hero's backdrop, drawn on the GPU with the MIT `shaders` engine (shaders/js, so it
- * doesn't depend on a framework binding): a slow mesh gradient in the theme's own colours, seen
- * through a wall of glass blocks (ashlar: dressed stone laid in courses), under a little film grain.
+ * doesn't depend on a framework binding): aurora curtains of light falling from the top edge in the
+ * theme's own colours, under a little film grain. The middle, behind the headline, stays dark.
  *
  * Colours come from the tokens and follow theme and accent changes. It pauses off screen (the
  * engine observes the canvas), holds still under reduced motion, and leaves the canvas empty when
@@ -32,11 +32,10 @@ function palette(probe: CanvasRenderingContext2D) {
     return toHex(c, probe);
   };
   const dark = document.documentElement.classList.contains("dark");
-  // Neutral's primary is plain white or black, so neutral uses the foreground for a graphite wash.
+  // Neutral's primary is plain white or black, so neutral draws its light from the foreground.
   const ink = document.documentElement.hasAttribute("data-accent") ? "var(--primary)" : "var(--foreground)";
   const mix = (pct: number) => read(`color-mix(in oklab, ${ink} ${pct}%, var(--background))`);
-  const stops = dark ? [read("var(--background)"), mix(26), mix(70), mix(12)] : [read("var(--background)"), mix(14), mix(42), mix(6)];
-  return stops.map((color, i) => ({ color, position: i / (stops.length - 1) }));
+  return dark ? { colorA: mix(55), colorB: mix(30), colorC: mix(80) } : { colorA: mix(35), colorB: mix(18), colorC: mix(50) };
 }
 
 export default function HeroShader(props: { class?: string }) {
@@ -51,7 +50,7 @@ export default function HeroShader(props: { class?: string }) {
 
     const sync = () => {
       if (!instance) return;
-      instance.update("mesh", { stops: palette(probe) });
+      instance.update("aurora", palette(probe));
     };
 
     // The engine pins a canvas without an inline size to its first measured pixels; keep it fluid.
@@ -60,24 +59,17 @@ export default function HeroShader(props: { class?: string }) {
     (async () => {
       const { createShader, isWebGPUSupported } = await import("shaders/js");
       if (disposed || !(await isWebGPUSupported())) return;
-      const stops = palette(probe);
+      const colors = palette(probe);
       const shader = await createShader(
         canvas,
         {
           components: [
             {
-              type: "GlassTiles",
-              id: "tiles",
-              props: { tileCount: 14, intensity: 1.4, roundness: 0.15 },
-              children: [
-                {
-                  type: "MeshGradient",
-                  id: "mesh",
-                  props: { stops, count: 5, smoothness: 3, swirl: 0.45, drift: 0.4, speed: still ? 0 : 0.6, seed: 7 },
-                },
-              ],
+              type: "Aurora",
+              id: "aurora",
+              props: { ...colors, intensity: 85, curtainCount: 5, speed: still ? 0 : 2, height: 140, center: { x: 0.5, y: 0 }, seed: 3 },
             },
-            { type: "FilmGrain", id: "grain", props: { strength: 0.25, animated: false } },
+            { type: "FilmGrain", id: "grain", props: { strength: 0.2, animated: false } },
           ],
         },
         { disableTelemetry: true, colorSpace: "srgb", onReady: () => canvas.setAttribute("data-ready", "") },

@@ -3,6 +3,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { Kbd } from "@ashlar-ui/ui/components/kbd";
 import { SearchButton } from "@ashlar-ui/ui/components/search-button";
 import { BookIcon, BoxIcon } from "@ashlar-ui/ui/icons";
+import { ui, type Locale } from "@/lib/i18n";
 export type SearchEntry = {
   group: string;
   title: string;
@@ -28,7 +29,8 @@ function score(e: SearchEntry, q: string): number {
 }
 
 /** Header search button and the ⌘K dialog over pages, components and page sections. */
-export default function Search(props: { entries: SearchEntry[] }) {
+export default function Search(props: { entries: SearchEntry[]; locale?: Locale }) {
+  const t = ui(props.locale ?? "en");
   const [open, setOpen] = createSignal(false);
   const [query, setQuery] = createSignal("");
 
@@ -46,7 +48,7 @@ export default function Search(props: { entries: SearchEntry[] }) {
   const groups = createMemo(() => {
     const map = new Map<string, SearchEntry[]>();
     for (const entry of results()) {
-      const g = query().trim() && entry.kind === "heading" ? "Sections" : entry.group;
+      const g = query().trim() && entry.kind === "heading" ? t.searchSections : entry.group;
       map.set(g, [...(map.get(g) ?? []), entry]);
     }
     return [...map.entries()];
@@ -73,11 +75,11 @@ export default function Search(props: { entries: SearchEntry[] }) {
 
   return (
     <>
-      <SearchButton label="Search docs" onClick={() => show(true)} class="max-sm:size-7 sm:w-56" />
+      <SearchButton label={t.searchDocs} onClick={() => show(true)} class="max-sm:size-7 sm:w-56" />
       <CommandDialog
         open={open()}
         onOpenChange={show}
-        title="Search docs"
+        title={t.searchDocs}
         class="max-w-xl"
         commandProps={{
           get search() {
@@ -88,9 +90,9 @@ export default function Search(props: { entries: SearchEntry[] }) {
           loop: true,
         }}
       >
-        <CommandInput placeholder="Search docs and components…" class="text-ui-lg" />
+        <CommandInput placeholder={t.searchPlaceholder} class="text-ui-lg" />
         <CommandList class="max-h-[min(60vh,28rem)]">
-          <CommandEmpty>No results for “{query()}”</CommandEmpty>
+          <CommandEmpty>{t.searchEmpty}: “{query()}”</CommandEmpty>
           <For each={groups()}>
             {([group, items]) => (
               <CommandGroup heading={group}>
@@ -121,15 +123,15 @@ export default function Search(props: { entries: SearchEntry[] }) {
           <span class="flex items-center gap-1.5">
             <Kbd keys="up" />
             <Kbd keys="down" />
-            Navigate
+            {t.searchNavigate}
           </span>
           <span class="flex items-center gap-1.5">
             <Kbd keys="enter" />
-            Open
+            {t.searchOpen}
           </span>
           <span class="flex items-center gap-1.5">
             <Kbd keys="esc" />
-            Close
+            {t.searchClose}
           </span>
         </div>
       </CommandDialog>

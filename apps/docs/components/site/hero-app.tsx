@@ -117,11 +117,11 @@ function useAgentLoop() {
   return { steps, answer, phase, bind };
 }
 
-export default function HeroApp(props: { class?: string }) {
+export default function HeroApp(props: { class?: string; caption?: string }) {
   const agent = useAgentLoop();
   return (
     <figure ref={agent.bind} class={props.class}>
-      <figcaption class="sr-only">An example analytics app built from AshlarUI components, with an agent answering a question.</figcaption>
+      <figcaption class="sr-only">{props.caption ?? "An example analytics app built from AshlarUI components, with an agent answering a question."}</figcaption>
       {/* A picture of an app, not a working one: kept out of the tab order and the accessibility tree. */}
       <WindowFrame variant="glass" aria-hidden="true" inert class="w-full">
         <WindowFrameBar>

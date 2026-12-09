@@ -11,8 +11,11 @@ import { AshlarMark } from "@/components/site/logo";
 import { ArrowRightIcon } from "@ashlar-ui/ui/icons";
 import { getGroups, getItems } from "@/lib/docs";
 import { CHANGELOG_HREF, COMPONENTS_HREF, REPO_URL } from "@/lib/pages";
-import { withBase } from "@/lib/url";
+import { fmt, getLocale, localize, ui } from "@/lib/i18n";
 
+const locale = getLocale(Astro.url);
+const t = ui(locale);
+const withBase = (href: string) => localize(href, locale);
 const count = getItems().length;
 const categories = getGroups().length;
 
@@ -37,12 +40,7 @@ const wall = [
 ];
 const stack = ["SolidJS 2", "Tailwind CSS 4", "Kobalte", "shadcn CLI"];
 
-const principles = [
-  { title: "Desktop density", body: "28px controls, 13px text and a tight rhythm, so working screens fit the data instead of the padding." },
-  { title: "Keyboard first", body: "Built on Kobalte: focus, arrow keys, typeahead and screen reader names come with every part." },
-  { title: "Tokens, not overrides", body: "Colour, radius, motion and type are CSS variables. Change the theme once and every part follows." },
-  { title: "Yours to edit", body: "Copy the source in with the shadcn CLI. No wrapper package to fight when your design moves on." },
-];
+const principles = t.principles.map(([title, body]) => ({ title, body }));
 
 const btn =
   "inline-flex h-9 items-center gap-1.5 rounded-control px-3.5 text-ui-lg font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring";
@@ -62,40 +60,40 @@ const btn =
           style="--i:0"
           class="landing-in group inline-flex h-7 items-center gap-2 rounded-full border border-border bg-background/70 ps-1 pe-3 text-ui-sm text-muted-foreground backdrop-blur outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span class="rounded-full bg-secondary px-2 py-0.5 font-medium text-foreground">New</span>
-          Agent parts: chat, logs and loaders
+          <span class="rounded-full bg-secondary px-2 py-0.5 font-medium text-foreground">{t.newBadge}</span>
+          {t.heroBadge}
           <ArrowRightIcon class="size-3 transition-transform group-hover:translate-x-0.5" />
         </a>
         <h1 style="--i:1" class="landing-in mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-          Calm, dense components for
-          <span class="block text-muted-foreground"><HeroWord client:load words={["dashboards.", "agent apps.", "admin tools.", "data apps."]} /></span>
+          {t.heroTitle}
+          <span class="block text-foreground"><HeroWord client:load words={t.heroWords} /></span>
         </h1>
         <p style="--i:2" class="landing-in mt-5 max-w-xl text-ui-lg text-pretty text-muted-foreground sm:text-lg">
-          {count} accessible parts at native desktop density, themed entirely by tokens. Copy them in, then make them yours.
+          {fmt(t.heroLede, count)}
         </p>
         <div style="--i:3" class="landing-in mt-8 flex flex-wrap justify-center gap-2">
           <a href={withBase("/docs/installation/")} class={btn + " bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover"}>
-            Get started <ArrowRightIcon class="size-3.5" />
+            {t.getStarted} <ArrowRightIcon class="size-3.5" />
           </a>
-          <a href={withBase(COMPONENTS_HREF)} class={btn + " bg-secondary hover:bg-foreground/8"}>Browse components</a>
+          <a href={withBase(COMPONENTS_HREF)} class={btn + " bg-secondary hover:bg-foreground/8"}>{t.browseComponents}</a>
           <a href={REPO_URL} class={btn + " hover:bg-secondary"}>GitHub</a>
         </div>
       </div>
-      <ul style="--i:4" aria-label="Built with" class="landing-in mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-ui-sm text-muted-foreground">
+      <ul style="--i:4" aria-label={t.builtWith} class="landing-in mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-ui-sm text-muted-foreground">
         {stack.map((t) => (
           <li class="flex items-center gap-1.5"><span class="size-1 rounded-full bg-current opacity-50"></span>{t}</li>
         ))}
       </ul>
       <div style="--i:5" class="landing-in landing-wall mt-14 lg:mt-16">
-        <div class="landing-wall-track mx-auto grid max-w-6xl grid-cols-1 items-start gap-3 px-3 sm:px-8 xl:w-[150vw] xl:max-w-none xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,3fr)_minmax(0,1fr)_minmax(0,1fr)] xl:px-0">
+        <div class="landing-wall-track mx-auto grid max-w-6xl grid-cols-1 items-start gap-3 px-3 sm:px-8 2xl:w-[150vw] 2xl:max-w-none 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,3fr)_minmax(0,1fr)_minmax(0,1fr)] 2xl:px-0">
           {wall.slice(0, 2).map((col) => (
-            <div aria-hidden="true" inert class="landing-col hidden flex-col gap-3 xl:flex" style={`--drift:${col.drift}px`}>
+            <div aria-hidden="true" inert class="landing-col hidden flex-col gap-3 2xl:flex" style={`--drift:${col.drift}px`}>
               {col.ids.map((id) => <div class="landing-card"><Demo client:visible id={id} /></div>)}
             </div>
           ))}
-          <div class="landing-hero relative z-10"><HeroApp client:load /></div>
+          <div class="landing-hero relative z-10"><HeroApp client:load caption={t.heroCaption} /></div>
           {wall.slice(2).map((col) => (
-            <div aria-hidden="true" inert class="landing-col hidden flex-col gap-3 xl:flex" style={`--drift:${col.drift}px`}>
+            <div aria-hidden="true" inert class="landing-col hidden flex-col gap-3 2xl:flex" style={`--drift:${col.drift}px`}>
               {col.ids.map((id) => <div class="landing-card"><Demo client:visible id={id} /></div>)}
             </div>
           ))}
@@ -104,13 +102,13 @@ const btn =
     </section>
 
     {/* Numbers */}
-    <section aria-label="At a glance" class="mx-auto mt-20 max-w-6xl px-5 sm:px-8">
+    <section aria-label={t.atAGlance} class="mx-auto mt-20 max-w-6xl px-5 sm:px-8">
       <dl class="reveal grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
         {[
-          [String(count), "components and blocks"],
-          [String(categories), "categories"],
-          ["2", "themes, 6 accents"],
-          ["MIT", "licence, free forever"],
+          [String(count), t.statComponents],
+          [String(categories), t.statCategories],
+          ["2", t.statThemes],
+          ["MIT", t.statLicence],
         ].map(([n, label]) => (
           <div class="flex flex-col gap-1 bg-background px-5 py-5">
             <dt class="order-2 text-ui-sm text-muted-foreground">{label}</dt>
@@ -124,25 +122,25 @@ const btn =
     <section aria-labelledby="live" class="mx-auto mt-28 max-w-6xl px-5 sm:px-8">
       <div class="reveal flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div class="flex max-w-xl flex-col gap-3">
-          <h2 id="live" class="text-3xl font-semibold tracking-tight">Every tile is the real thing.</h2>
-          <p class="text-ui-lg text-muted-foreground">Click, type and tab through them. They are the same parts you copy into your app.</p>
+          <h2 id="live" class="text-3xl font-semibold tracking-tight">{t.liveTitle}</h2>
+          <p class="text-ui-lg text-muted-foreground">{t.liveLede}</p>
         </div>
         <a href={withBase(COMPONENTS_HREF)} class="group inline-flex items-center gap-1 text-ui font-medium text-muted-foreground hover:text-foreground">
-          All {count} components <ArrowRightIcon class="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          {fmt(t.allCount, count)} <ArrowRightIcon class="size-3.5 transition-transform group-hover:translate-x-0.5" />
         </a>
       </div>
       <div class="mt-10 grid auto-rows-[minmax(15rem,auto)] grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {tiles.map((t, i) => (
-          <article style={`--i:${i % 4}`} class={"reveal group/tile flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-raised " + (t.span ?? "")}>
+        {tiles.map((tile, i) => (
+          <article style={`--i:${i % 4}`} class={"reveal group/tile flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-raised " + (tile.span ?? "")}>
             <div class="flex min-h-0 flex-1 items-center justify-center p-5">
-              <Demo client:visible id={t.id} />
+              <Demo client:visible id={tile.id} />
             </div>
             <a
-              href={withBase(`/docs/${t.name}/`)}
+              href={withBase(`/docs/${tile.name}/`)}
               class="flex items-center gap-2 border-t border-border px-4 py-2.5 text-ui-sm outline-none hover:bg-fill-hover focus-visible:bg-fill-hover"
             >
-              <span class="font-medium">{t.title}</span>
-              <span class="text-muted-foreground">{t.category}</span>
+              <span class="font-medium">{tile.title}</span>
+              <span class="text-muted-foreground">{t.cat[tile.category] ?? tile.category}</span>
               <ArrowRightIcon class="ms-auto size-3.5 text-muted-foreground opacity-0 transition group-hover/tile:translate-x-0.5 group-hover/tile:opacity-100" />
             </a>
           </article>
@@ -152,7 +150,7 @@ const btn =
 
     {/* Principles */}
     <section aria-labelledby="why" class="mx-auto mt-28 max-w-6xl px-5 sm:px-8">
-      <h2 id="why" class="reveal max-w-xl text-3xl font-semibold tracking-tight">Made for tools people use all day.</h2>
+      <h2 id="why" class="reveal max-w-xl text-3xl font-semibold tracking-tight">{t.whyTitle}</h2>
       <div class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
         {principles.map((p, i) => (
           <div style={`--i:${i}`} class="reveal flex flex-col gap-2 border-t border-border pt-5">
@@ -167,16 +165,16 @@ const btn =
     <section aria-labelledby="theme" class="mx-auto mt-28 max-w-6xl px-5 sm:px-8">
       <div class="reveal grid items-center gap-10 overflow-hidden rounded-3xl border border-border bg-shell p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div class="flex flex-col gap-5">
-          <h2 id="theme" class="text-3xl font-semibold tracking-tight">One set of tokens. Every colour follows.</h2>
+          <h2 id="theme" class="text-3xl font-semibold tracking-tight">{t.themeTitle}</h2>
           <p class="text-ui-lg text-muted-foreground">
-            Pick an accent or switch the theme: this whole page re-colours, because every part reads the same CSS variables.
+            {t.themeLede}
           </p>
           <div class="flex flex-wrap items-center gap-4">
-            <AccentPicker client:idle size="lg" />
-            <ThemeSwitch client:idle />
+            <AccentPicker client:idle size="lg" locale={locale} />
+            <ThemeSwitch client:idle locale={locale} />
           </div>
           <a href={withBase("/docs/theming/")} class="group inline-flex w-fit items-center gap-1 text-ui font-medium text-muted-foreground hover:text-foreground">
-            How theming works <ArrowRightIcon class="size-3.5 transition-transform group-hover:translate-x-0.5" />
+            {t.themeLink} <ArrowRightIcon class="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </a>
         </div>
         <div class="grid gap-3 sm:grid-cols-2">
@@ -190,13 +188,13 @@ const btn =
     {/* Install */}
     <section aria-labelledby="start" class="mx-auto mt-28 mb-24 flex max-w-3xl flex-col items-center px-5 text-center sm:px-8">
       <AshlarMark size={36} class="reveal text-foreground" />
-      <h2 id="start" class="reveal mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">Start with the theme.</h2>
-      <p class="reveal mt-3 text-ui-lg text-muted-foreground">Add the tokens once, then pull in components as you need them.</p>
+      <h2 id="start" class="reveal mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">{t.startTitle}</h2>
+      <p class="reveal mt-3 text-ui-lg text-muted-foreground">{t.startLede}</p>
       <div class="reveal mt-8 w-full max-w-xl text-start">
         <PmCommand client:visible command="pnpm dlx shadcn@latest add https://sinhong2011.github.io/r/theme.json" />
       </div>
       <a href={withBase("/docs/installation/")} class={"reveal mt-6 " + btn + " bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover"}>
-        Read the installation guide <ArrowRightIcon class="size-3.5" />
+        {t.startLink} <ArrowRightIcon class="size-3.5" />
       </a>
     </section>
   </main>
@@ -204,11 +202,11 @@ const btn =
   <footer class="border-t border-border">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-6 text-ui-sm text-muted-foreground sm:px-8">
       <span class="flex items-center gap-2 font-medium text-foreground"><AshlarMark size={16} /> AshlarUI</span>
-      <span>MIT licensed.</span>
-      <nav aria-label="Footer" class="ms-auto flex gap-4">
-        <a class="hover:text-foreground" href={withBase("/docs/")}>Docs</a>
-        <a class="hover:text-foreground" href={withBase(COMPONENTS_HREF)}>Components</a>
-        <a class="hover:text-foreground" href={withBase(CHANGELOG_HREF)}>Changelog</a>
+      <span>{t.licensed}</span>
+      <nav aria-label={t.footer} class="ms-auto flex gap-4">
+        <a class="hover:text-foreground" href={withBase("/docs/")}>{t.docs}</a>
+        <a class="hover:text-foreground" href={withBase(COMPONENTS_HREF)}>{t.components}</a>
+        <a class="hover:text-foreground" href={withBase(CHANGELOG_HREF)}>{t.changelog}</a>
         <a class="hover:text-foreground" href={REPO_URL}>GitHub</a>
       </nav>
     </div>

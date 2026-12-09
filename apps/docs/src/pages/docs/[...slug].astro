@@ -17,13 +17,15 @@ import { inline } from "@/lib/inline";
 import { SITE } from "@/lib/site";
 import { demoPath, readSource } from "@/lib/source";
 import { withBase } from "@/lib/url";
+import { getLocale, localize, ui } from "@/lib/i18n";
+import { docPaths } from "@/lib/doc-paths";
 
 export function getStaticPaths() {
-  return [
-    ...guides.map((g) => ({ params: { slug: g.slug === "index" ? undefined : g.slug } })),
-    ...getItems().map((i) => ({ params: { slug: i.name } })),
-  ];
+  return docPaths();
 }
+
+const locale = getLocale(Astro.url);
+const t = ui(locale);
 
 const slug = Astro.params.slug ?? "index";
 const guide = guides.find((g) => g.slug === slug);
@@ -33,7 +35,7 @@ const doc = item ? docs[`../../../content/docs/${item.name}.ts`]?.default : unde
 
 const entries: StudioEntry[] = item
   ? [
-      { key: item.name, title: "Default", source: readSource(demoPath(item.name)).trim() },
+      { key: item.name, title: t.defaultExample, source: readSource(demoPath(item.name)).trim() },
       ...(doc?.examples ?? []).map((ex) => ({
         key: `${item.name}/${ex.id}`,
         title: ex.title,
@@ -48,11 +50,11 @@ const Content = guide?.default;
 const category = item?.meta?.category ?? "Display";
 const toc = doc
   ? [
-      ...(doc.whenToUse || doc.whenNotToUse ? [{ depth: 2, slug: "when-to-use", text: "When to use" }] : []),
-      ...(doc.examples.length ? [{ depth: 2, slug: "examples", text: "Examples" }, ...doc.examples.map((e) => ({ depth: 3, slug: `example-${e.id}`, text: e.title }))] : []),
-      { depth: 2, slug: "api", text: "API reference" },
-      ...(doc.accessibility ? [{ depth: 2, slug: "accessibility", text: "Accessibility" }] : []),
-      ...(doc.notes?.length ? [{ depth: 2, slug: "notes", text: "Notes" }] : []),
+      ...(doc.whenToUse || doc.whenNotToUse ? [{ depth: 2, slug: "when-to-use", text: t.whenToUse }] : []),
+      ...(doc.examples.length ? [{ depth: 2, slug: "examples", text: t.examples }, ...doc.examples.map((e) => ({ depth: 3, slug: `example-${e.id}`, text: e.title }))] : []),
+      { depth: 2, slug: "api", text: t.api },
+      ...(doc.accessibility ? [{ depth: 2, slug: "accessibility", text: t.accessibility }] : []),
+      ...(doc.notes?.length ? [{ depth: 2, slug: "notes", text: t.notes }] : []),
     ]
   : [];
 ---
@@ -78,29 +80,30 @@ const toc = doc
           title={item.title}
           summary={item.description}
           install={install}
-          backHref={withBase(`/docs/components/#${(item.meta?.category ?? "display").toLowerCase()}`)}
+          backHref={localize(`/docs/components/#${(item.meta?.category ?? "display").toLowerCase()}`, locale)}
           markdownUrl={withBase(`/docs/${item.name}.md`)}
           pageUrl={`${SITE}/docs/${item.name}/`}
           entries={entries}
+          locale={locale}
         >
           <div slot="usage" class="flex flex-col">
-            <UsageSection id="install" title="Install" open>
+            <UsageSection id="install" title={t.install} open>
               <PmCommand client:visible command={install} />
               {item.dependencies?.length ? (
-                <p class="text-ui-sm text-muted-foreground">Also installs {item.dependencies.map((d, i) => <>{i > 0 && ", "}<code class="font-mono">{d}</code></>)}.</p>
+                <p class="text-ui-sm text-muted-foreground">{t.alsoInstalls} {item.dependencies.map((d, i) => <>{i > 0 && ", "}<code class="font-mono">{d}</code></>)}.</p>
               ) : null}
             </UsageSection>
             {doc && (
-              <UsageSection id="usage" title="Usage" open>
+              <UsageSection id="usage" title={t.usage} open>
                 <Code code={doc.usage.imports} />
                 <Code code={doc.usage.code} />
               </UsageSection>
             )}
-            <UsageSection id="code" title="Code">
+            <UsageSection id="code" title={t.code}>
               {files.map((f) => <Code title={f.path} code={f.source} lang={f.path.endsWith(".css") ? "css" : f.path.endsWith(".ts") ? "ts" : "tsx"} lineNumbers />)}
             </UsageSection>
             {doc?.composition && (
-              <UsageSection id="composition" title="Composition">
+              <UsageSection id="composition" title={t.composition}>
                 <Code code={doc.composition} lang="text" />
               </UsageSection>
             )}
@@ -112,23 +115,24 @@ const toc = doc
     <div class="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-5 pt-10 pb-12 sm:px-8 lg:px-10 xl:grid-cols-[minmax(0,1fr)_13rem]">
       <article class="flex min-w-0 max-w-3xl flex-col gap-12">
         <header class="flex flex-col gap-3">
-          <Breadcrumbs items={[{ title: "Components", href: "/docs/components/" }, { title: category, href: `/docs/components/#${category.toLowerCase()}` }, { title: item.title }]} />
+          <Breadcrumbs items={[{ title: t.components, href: "/docs/components/" }, { title: t.cat[category] ?? category, href: `/docs/components/#${category.toLowerCase()}` }, { title: item.title }]} />
           <h2 class="text-3xl font-semibold tracking-tight">{item.title}</h2>
-          <p class="max-w-xl text-ui-lg text-muted-foreground">{item.description}</p>
+          <p lang="en" class="max-w-xl text-ui-lg text-muted-foreground">{item.description}</p>
+          {locale !== "en" && <p class="w-fit rounded-control-md bg-secondary px-2.5 py-1 text-ui-sm text-muted-foreground">{t.untranslated}</p>}
         </header>
-        <div class="-mt-6 xl:hidden"><TocPopover client:idle items={toc} /></div>
+        <div class="-mt-6 xl:hidden"><TocPopover client:idle items={toc} locale={locale} /></div>
 
         {(doc?.whenToUse || doc?.whenNotToUse) && (
           <section id="when-to-use" class="grid scroll-mt-20 gap-3 sm:grid-cols-2">
             {doc?.whenToUse && (
               <div class="flex flex-col gap-2.5 rounded-xl bg-card p-4 shadow-raised">
-                <h3 class="flex items-center gap-2 text-ui font-medium"><span class="grid size-5 place-items-center rounded-full bg-success-subtle text-success-text">✓</span>When to use</h3>
+                <h3 class="flex items-center gap-2 text-ui font-medium"><span class="grid size-5 place-items-center rounded-full bg-success-subtle text-success-text">✓</span>{t.whenToUse}</h3>
                 <ul class="flex flex-col gap-1.5 text-ui text-muted-foreground">{doc.whenToUse.map((l) => <li class="flex gap-2"><span class="text-fg-tertiary">–</span><span set:html={inline(l)} /></li>)}</ul>
               </div>
             )}
             {doc?.whenNotToUse && (
               <div class="flex flex-col gap-2.5 rounded-xl bg-card p-4 shadow-raised">
-                <h3 class="flex items-center gap-2 text-ui font-medium"><span class="grid size-5 place-items-center rounded-full bg-destructive-subtle text-destructive-text">✕</span>When not to use</h3>
+                <h3 class="flex items-center gap-2 text-ui font-medium"><span class="grid size-5 place-items-center rounded-full bg-destructive-subtle text-destructive-text">✕</span>{t.whenNotToUse}</h3>
                 <ul class="flex flex-col gap-1.5 text-ui text-muted-foreground">{doc.whenNotToUse.map((l) => <li class="flex gap-2"><span class="text-fg-tertiary">–</span><span set:html={inline(l)} /></li>)}</ul>
               </div>
             )}
@@ -137,7 +141,7 @@ const toc = doc
 
         {doc && doc.examples.length > 0 && (
           <section id="examples" class="flex scroll-mt-20 flex-col gap-8">
-            <h2 class="text-xl font-semibold tracking-tight">Examples</h2>
+            <h2 class="text-xl font-semibold tracking-tight">{t.examples}</h2>
             {doc.examples.map((ex) => (
               <div id={`example-${ex.id}`} class="flex scroll-mt-20 flex-col gap-3">
                 <h3 class="text-lg font-medium">{ex.title}</h3>
@@ -153,22 +157,22 @@ const toc = doc
 
         {doc && (
           <section id="api" class="flex scroll-mt-20 flex-col gap-6">
-            <h2 class="text-xl font-semibold tracking-tight">API reference</h2>
+            <h2 class="text-xl font-semibold tracking-tight">{t.api}</h2>
             {doc.api.map((part) => (
               <div class="flex flex-col gap-3">
                 <div class="flex items-baseline gap-2">
                   <h3 class="font-mono text-ui-lg font-medium">{part.name}</h3>
-                  {part.extends && <span class="text-ui-sm text-muted-foreground">extends <code class="font-mono">{part.extends}</code></span>}
+                  {part.extends && <span class="text-ui-sm text-muted-foreground">{t.extends} <code class="font-mono">{part.extends}</code></span>}
                 </div>
                 {part.description && <p class="text-ui text-muted-foreground" set:html={inline(part.description)} />}
                 <div class="overflow-x-auto rounded-xl bg-card shadow-raised">
                   <table class="w-full text-ui">
                     <thead>
                       <tr class="border-b border-border text-ui-sm text-muted-foreground">
-                        <th class="px-4 py-2 text-start font-medium">Prop</th>
-                        <th class="px-4 py-2 text-start font-medium">Type</th>
-                        <th class="px-4 py-2 text-start font-medium">Default</th>
-                        <th class="px-4 py-2 text-start font-medium">Description</th>
+                        <th class="px-4 py-2 text-start font-medium">{t.prop}</th>
+                        <th class="px-4 py-2 text-start font-medium">{t.type}</th>
+                        <th class="px-4 py-2 text-start font-medium">{t.default}</th>
+                        <th class="px-4 py-2 text-start font-medium">{t.description}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -195,14 +199,14 @@ const toc = doc
 
         {doc?.accessibility && (
           <section id="accessibility" class="flex scroll-mt-20 flex-col gap-4">
-            <h2 class="text-xl font-semibold tracking-tight">Accessibility</h2>
+            <h2 class="text-xl font-semibold tracking-tight">{t.accessibility}</h2>
             <ul class="flex flex-col gap-2 text-ui text-muted-foreground">{doc.accessibility.map((l) => <li class="flex gap-2"><span class="text-fg-tertiary">–</span><span set:html={inline(l)} /></li>)}</ul>
           </section>
         )}
 
         {doc?.notes?.length ? (
           <section id="notes" class="flex scroll-mt-20 flex-col gap-4">
-            <h2 class="text-xl font-semibold tracking-tight">Notes</h2>
+            <h2 class="text-xl font-semibold tracking-tight">{t.notes}</h2>
             <div class="grid gap-3 sm:grid-cols-2">
               {doc.notes.map((n) => (
                 <div class="flex flex-col gap-1.5 rounded-xl bg-card px-4 py-3.5 shadow-raised">
@@ -217,7 +221,7 @@ const toc = doc
         <Pager />
       </article>
       <aside class="hidden xl:block">
-        <div class="sticky top-20"><Toc client:idle items={toc} /></div>
+        <div class="sticky top-20"><Toc client:idle items={toc} locale={locale} /></div>
       </aside>
     </div>
   </Docs>
