@@ -57,6 +57,7 @@ export function Bar(props: BarProps) {
     domainKeys: props.baseKey ? [props.baseKey] : undefined,
     stack: props.baseKey ? false : undefined,
     formatValue: props.formatValue,
+    colorOf: props.fillBy,
   }));
   const color = () => chart.seriesOf(props.dataKey)?.color ?? "var(--chart-1)";
   const dim = useSeriesDim(() => props.dataKey);

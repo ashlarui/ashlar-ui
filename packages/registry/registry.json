@@ -934,6 +934,211 @@
    "meta": {
     "category": "Charts"
    }
+  },
+  {
+   "name": "area-chart",
+   "type": "registry:ui",
+   "title": "Area Chart",
+   "description": "Plots series over time as filled areas, alone or stacked.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart",
+    "line-chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/area.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/area.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/charts/area-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/area-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "bar-chart",
+   "type": "registry:ui",
+   "title": "Bar Chart",
+   "description": "Compares values across categories as bars, grouped or stacked.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/bar.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/bar.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/charts/bar-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/bar-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "candlestick-chart",
+   "type": "registry:ui",
+   "title": "Candlestick Chart",
+   "description": "Shows open, high, low and close per period as candles, with optional volume.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart",
+    "bar-chart",
+    "line-chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/candlestick.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/candlestick.tsx"
+    },
+    {
+     "path": "packages/ui/src/components/charts/candlestick-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/candlestick-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "profit-loss-line",
+   "type": "registry:ui",
+   "title": "Profit Loss Line",
+   "description": "A P&L line that changes colour where it crosses zero.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart",
+    "line-chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/profit-loss-line.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/profit-loss-line.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "composed-chart",
+   "type": "registry:ui",
+   "title": "Composed Chart",
+   "description": "Mixes bars, lines and areas on one time axis, with up to two value axes.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart",
+    "line-chart",
+    "area-chart",
+    "bar-chart",
+    "profit-loss-line"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/composed-chart.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/composed-chart.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "sparkline",
+   "type": "registry:ui",
+   "title": "Sparkline",
+   "description": "A word-sized trend line, area or bar strip with no axes.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/sparkline.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/sparkline.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
+  },
+  {
+   "name": "heatmap",
+   "type": "registry:ui",
+   "title": "Heatmap",
+   "description": "A calendar of days shaded by value, like a daily P&L or activity calendar.",
+   "dependencies": [
+    "d3-scale",
+    "d3-shape",
+    "d3-array"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "chart"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/charts/heatmap.tsx",
+     "type": "registry:ui",
+     "target": "components/ui/charts/heatmap.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Charts"
+   }
   }
  ]
 }

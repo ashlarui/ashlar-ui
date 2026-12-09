@@ -29,7 +29,7 @@ export interface ChartTooltipProps {
 }
 
 /** Default rows: one per visible series, or what a series supplies (candles list open, high, low, close). */
-export function defaultTooltipRows(series: ResolvedSeries[], row: Row, format: (v: number, s: ResolvedSeries, r: Row) => string): TooltipRow[] {
+export function defaultTooltipRows(series: ResolvedSeries[], row: Row, index: number, format: (v: number, s: ResolvedSeries, r: Row) => string): TooltipRow[] {
   const out: TooltipRow[] = [];
   for (const s of series) {
     if (s.tooltip === false) continue;
@@ -38,7 +38,7 @@ export function defaultTooltipRows(series: ResolvedSeries[], row: Row, format: (
       continue;
     }
     const v = num(row[s.dataKey]);
-    out.push({ label: s.label, color: s.color, value: isFiniteNumber(v) ? format(v, s, row) : "–" });
+    out.push({ label: s.label, color: s.colorOf ? s.colorOf(row, index) : s.color, value: isFiniteNumber(v) ? format(v, s, row) : "–" });
   }
   return out;
 }
@@ -182,7 +182,7 @@ export function ChartTooltip(props: ChartTooltipProps) {
   const rows = () => {
     const a = active();
     if (!a) return [];
-    return props.rows ? props.rows(a.row, a.index) : defaultTooltipRows(chart.visibleSeries(), a.row, chart.formatValue);
+    return props.rows ? props.rows(a.row, a.index) : defaultTooltipRows(chart.visibleSeries(), a.row, a.index, chart.formatValue);
   };
 
   chart.registerSlot("overlay", () => (

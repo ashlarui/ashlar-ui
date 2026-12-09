@@ -87,6 +87,8 @@ export interface SeriesConfig {
   tooltip?: boolean;
   /** Formats this series' values in the tooltip. */
   formatValue?: (value: number, row: Row) => string;
+  /** Per-row colour, when a series colours its marks by row (gains and losses). */
+  colorOf?: (row: Row, index: number) => string;
   /** Replaces this series' single tooltip row, e.g. open, high, low and close for a candle. */
   tooltipRows?: (row: Row) => { label: string; value: string; color?: string }[];
 }
