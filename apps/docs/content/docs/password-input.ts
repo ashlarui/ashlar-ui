@@ -9,7 +9,7 @@ export default {
     "One-time codes: use InputOTP.",
   ],
   accessibility: [
-    "The reveal button is a toggle (`aria-pressed`) named “Show password” / “Hide password”.",
+    "Built on Kobalte's PasswordInput. The reveal button is a toggle named “Show password”; `aria-pressed` says whether the password is shown, and `aria-controls` points at the field.",
     "Revealing changes the input type only; focus stays in the field.",
   ],
   usage: {
@@ -39,7 +39,7 @@ export default {
         {
           name: "labels",
           type: "{ show?: string; hide?: string }",
-          description: "Names of the reveal button.",
+          description: "`show` names the reveal button in both states (`hide` is kept for compatibility).",
         },
         {
           name: "size",

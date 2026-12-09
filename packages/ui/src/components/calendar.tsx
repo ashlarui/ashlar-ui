@@ -1,12 +1,14 @@
+import { Calendar as KCalendar } from "@kobalte/core/calendar";
 import type { JSX } from "@solidjs/web";
-import { For, createEffect, createMemo, createSignal, createUniqueId, omit, onSettled, untrack } from "solid-js";
+import { For, Show, createEffect, createMemo, createSignal, omit, onSettled, untrack } from "solid-js";
 import { ChevronLeftIcon, ChevronRightIcon } from "../icons";
 import { cn } from "../lib/utils";
 
 /*
- * A month grid for picking one date or a range. Arrow keys move by day and week, Home/End
- * to the week's edges, PageUp/PageDown by month (Shift for a year). Weeks start on the
- * locale's first day unless `weekStartsOn` says otherwise.
+ * A month grid for picking one date or a range, built on Kobalte's Calendar. Arrow keys move by
+ * day and week, Home/End to the week's edges, PageUp/PageDown by month (Shift for a year). Weeks
+ * start on the locale's first day unless `weekStartsOn` says otherwise. In range mode the first
+ * click sets the start and the second the end; `onChange` fires once the range is complete.
  */
 export type DateRange = { from?: Date; to?: Date };
 
@@ -20,20 +22,19 @@ export function addMonths(d: Date, n: number) {
 }
 export const dayNum = (d: Date) => Math.round((startOfDay(d).getTime() - startOfDay(d).getTimezoneOffset() * 6e4) / 864e5);
 export const sameDay = (a?: Date | null, b?: Date | null) => !!a && !!b && dayNum(a) === dayNum(b);
-const sameMonth = (a: Date, b: Date) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth();
 const monthIndex = (d: Date) => d.getFullYear() * 12 + d.getMonth();
 export const isoKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-function localeWeekStart(locale?: string): number {
+const FW = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+/** Adds a first-day-of-week extension (`-u-fw-mon`) so Kobalte lays weeks out from that day. */
+function withWeekStart(locale: string | undefined, weekStartsOn: number | undefined) {
+  if (weekStartsOn === undefined) return locale;
   try {
-    const loc = new Intl.Locale(locale ?? navigator.language) as Intl.Locale & {
-      getWeekInfo?: () => { firstDay: number };
-      weekInfo?: { firstDay: number };
-    };
-    const info = loc.getWeekInfo?.() ?? loc.weekInfo;
-    if (info) return info.firstDay % 7;
-  } catch {}
-  return 0;
+    const base = new Intl.Locale(locale ?? (typeof navigator === "undefined" ? "en-US" : navigator.language));
+    return new Intl.Locale(base.baseName, { firstDayOfWeek: FW[((weekStartsOn % 7) + 7) % 7] } as Intl.LocaleOptions).toString();
+  } catch {
+    return locale;
+  }
 }
 
 type CommonProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> & {
@@ -76,6 +77,23 @@ export type CalendarProps = CalendarSingleProps | CalendarRangeProps;
 const navButton =
   "inline-flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4";
 
+const dayTrigger = cn(
+  "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-lg tabular-nums outline-none transition-colors duration-instant select-none",
+  "hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring",
+  "data-outside-month:text-muted-foreground/60",
+  "data-today:not-data-selected:font-semibold data-today:not-data-selected:underline data-today:not-data-selected:underline-offset-4",
+  "data-unavailable:cursor-not-allowed data-unavailable:text-muted-foreground/40 data-unavailable:line-through data-unavailable:hover:bg-transparent",
+  "data-disabled:cursor-not-allowed data-disabled:text-muted-foreground/40 data-disabled:hover:bg-transparent",
+);
+// Single: the selected day is a filled tile. Range: days between the ends get a tint, the ends are filled.
+const singleSelected = "data-selected:animate-pop data-selected:bg-primary data-selected:font-semibold data-selected:text-primary-foreground data-selected:hover:bg-primary";
+const rangeSelected = cn(
+  "data-selected:rounded-none data-selected:bg-foreground/8 data-selected:hover:bg-foreground/12",
+  "data-selection-start:rounded-s-lg data-selection-end:rounded-e-lg",
+  "data-selection-start:bg-primary data-selection-start:font-semibold data-selection-start:text-primary-foreground data-selection-start:hover:bg-primary",
+  "data-selection-end:bg-primary data-selection-end:font-semibold data-selection-end:text-primary-foreground data-selection-end:hover:bg-primary",
+);
+
 export function Calendar(props: CalendarProps) {
   const isRange = () => props.mode === "range";
   // en-US on the server and the first client render, so hydration prints the same text.
@@ -83,117 +101,75 @@ export function Calendar(props: CalendarProps) {
   onSettled(() => {
     setMounted(true);
   });
-  const locale = () => props.locale ?? (mounted() ? undefined : "en-US");
-
-  const [innerSingle, setInnerSingle] = createSignal<Date | null>(untrack(() => (isRange() ? null : ((props.defaultValue as Date | null) ?? null))));
-  const [innerRange, setInnerRange] = createSignal<DateRange>(untrack(() => (isRange() ? ((props.defaultValue as DateRange) ?? {}) : {})));
-  const single = () => (!isRange() && props.value !== undefined ? (props.value as Date | null) : innerSingle());
-  const range = () => (isRange() && props.value !== undefined ? (props.value as DateRange) : innerRange());
-  const setSingle = (d: Date | null) => {
-    setInnerSingle(d);
-    (props.onChange as ((d: Date | null) => void) | undefined)?.(d);
-  };
-  const setRange = (r: DateRange) => {
-    setInnerRange(r);
-    (props.onChange as ((r: DateRange) => void) | undefined)?.(r);
-  };
-
-  const anchor = untrack(() => (isRange() ? range().from : single()) ?? undefined);
-  const [innerMonth, setInnerMonth] = createSignal(startOfMonth(untrack(() => props.defaultMonth) ?? anchor ?? new Date()));
-  const month = () => (props.month ? startOfMonth(props.month) : innerMonth());
-  const setMonth = (m: Date) => {
-    setInnerMonth(startOfMonth(m));
-    props.onMonthChange?.(startOfMonth(m));
-  };
+  const locale = () => withWeekStart(props.locale ?? (mounted() ? undefined : "en-US"), props.weekStartsOn);
   const count = () => props.numberOfMonths ?? 1;
+  const hideOutside = () => props.showOutsideDays === false || count() > 1;
 
-  const [focused, setFocusedState] = createSignal(startOfDay(anchor ?? new Date()));
-  const [hovered, setHovered] = createSignal<Date>();
-  let focusRequest = false;
-  const weekStartsOn = () => props.weekStartsOn ?? (mounted() ? localeWeekStart(props.locale) : 0);
-
-  const isDisabled = (d: Date) =>
-    (!!props.min && dayNum(d) < dayNum(props.min)) || (!!props.max && dayNum(d) > dayNum(props.max)) || !!props.isDateDisabled?.(d);
-
-  const setFocused = (d: Date, move = false) => {
-    setFocusedState(d);
-    const mi = monthIndex(d);
-    if (mi < monthIndex(month())) setMonth(d);
-    else if (mi >= monthIndex(month()) + count()) setMonth(addMonths(d, -(count() - 1)));
-    if (move) focusRequest = true;
-  };
-
-  const select = (d: Date) => {
-    if (!isRange()) return setSingle(sameDay(single(), d) ? null : d);
-    const r = range();
-    if (!r.from || r.to || dayNum(d) < dayNum(r.from)) return setRange({ from: d, to: undefined });
-    setRange({ from: r.from, to: d });
-  };
-
-  let root: HTMLDivElement | undefined;
+  const anchor = untrack(() => {
+    const v = props.value !== undefined ? props.value : props.defaultValue;
+    return (isRange() ? (v as DateRange | undefined)?.from : (v as Date | null | undefined)) ?? undefined;
+  });
+  // The first visible month. Kobalte owns paging; this follows it so titles and onMonthChange agree.
+  const [start, setStart] = createSignal(startOfMonth(untrack(() => props.month ?? props.defaultMonth) ?? anchor ?? new Date()));
+  const [focused, setFocused] = createSignal(startOfDay(untrack(() => props.month ?? props.defaultMonth) ?? anchor ?? new Date()));
+  // A month set from outside that is not on screen remounts the grid there (Kobalte has no controlled page).
+  const [epoch, setEpoch] = createSignal(0);
   createEffect(
-    () => [focused(), month()] as const,
-    ([f]) => {
-      if (!focusRequest) return;
-      queueMicrotask(() => {
-        const btn = root?.querySelector<HTMLButtonElement>(`button[data-date="${isoKey(f)}"]:not([data-outside])`);
-        if (btn) {
-          focusRequest = false;
-          btn.focus({ preventScroll: true });
-        }
-      });
+    () => (props.month ? monthIndex(props.month) : undefined),
+    (mi) => {
+      if (mi === undefined || mi === monthIndex(untrack(start))) return;
+      const m = startOfMonth(untrack(() => props.month!));
+      setStart(m);
+      setFocused(m);
+      setEpoch((n) => n + 1);
     },
   );
 
-  const months = createMemo(() => Array.from({ length: count() }, (_, i) => addMonths(month(), i)));
-  const canPrev = () => !props.min || monthIndex(month()) > monthIndex(props.min);
-  const canNext = () => !props.max || monthIndex(months()[months().length - 1]) < monthIndex(props.max);
-  const fmt = createMemo(() => ({
-    title: new Intl.DateTimeFormat(locale(), { month: "long", year: "numeric" }),
-    weekday: new Intl.DateTimeFormat(locale(), { weekday: "short" }),
-    narrow: new Intl.DateTimeFormat(locale(), { weekday: "narrow" }),
-    label: new Intl.DateTimeFormat(locale(), { weekday: "long", month: "long", day: "numeric", year: "numeric" }),
-  }));
-  const today = startOfDay(new Date());
-  const baseId = createUniqueId();
+  let root: HTMLDivElement | undefined;
+  const readStart = () =>
+    queueMicrotask(() => {
+      const first = root?.querySelector<HTMLElement>("table [data-type=day]:not([data-outside-month])")?.dataset.value;
+      if (!first) return;
+      const [y, mo] = first.split("-").map(Number);
+      const m = new Date(y, mo - 1, 1);
+      if (monthIndex(m) === monthIndex(start())) return;
+      setStart(m);
+      props.onMonthChange?.(m);
+    });
 
-  const tabbable = () => {
-    const visible = monthIndex(focused()) >= monthIndex(month()) && monthIndex(focused()) < monthIndex(month()) + count();
-    return visible ? focused() : month();
+  const kValue = () => {
+    if (props.value === undefined) return undefined;
+    if (!isRange()) return (props.value as Date | null) ?? null;
+    const r = props.value as DateRange;
+    return r.from && r.to ? { start: r.from, end: r.to } : null;
   };
-
-  const bounds = createMemo(() => {
-    if (!isRange()) return { lo: undefined, hi: undefined };
-    const r = range();
-    const h = hovered();
-    const previewEnd = r.from && !r.to && h && dayNum(h) >= dayNum(r.from) && !isDisabled(h) ? h : undefined;
-    return {
-      lo: r.from ? dayNum(r.from) : undefined,
-      hi: r.to ? dayNum(r.to) : previewEnd ? dayNum(previewEnd) : undefined,
-    };
+  const kDefault = untrack(() => {
+    if (props.defaultValue === undefined) return undefined;
+    if (!isRange()) return (props.defaultValue as Date | null) ?? null;
+    const r = props.defaultValue as DateRange;
+    return r.from && r.to ? { start: r.from, end: r.to } : null;
   });
-
-  const onKeyDown = (e: KeyboardEvent, d: Date) => {
-    const dow = (d.getDay() - weekStartsOn() + 7) % 7;
-    // In right-to-left the week runs right to left, so the horizontal arrows swap.
-    const step = getComputedStyle(e.currentTarget as Element).direction === "rtl" ? -1 : 1;
-    const map: Record<string, () => Date> = {
-      ArrowLeft: () => addDays(d, -step),
-      ArrowRight: () => addDays(d, step),
-      ArrowUp: () => addDays(d, -7),
-      ArrowDown: () => addDays(d, 7),
-      Home: () => addDays(d, -dow),
-      End: () => addDays(d, 6 - dow),
-      PageUp: () => addMonths(d, e.shiftKey ? -12 : -1),
-      PageDown: () => addMonths(d, e.shiftKey ? 12 : 1),
-    };
-    const fn = map[e.key];
-    if (!fn) return;
-    e.preventDefault();
-    const next = fn();
-    setFocused(next, true);
-    if (isRange() && range().from && !range().to) setHovered(next);
+  const onChange = (v: Date | { start: Date; end: Date }) => {
+    if (isRange()) {
+      const r = v as { start: Date; end: Date };
+      (props.onChange as ((r: DateRange) => void) | undefined)?.({ from: r.start, to: r.end });
+    } else (props.onChange as ((d: Date | null) => void) | undefined)?.(v as Date);
   };
+
+  // Getters, so a new value updates Kobalte in place instead of handing it a new props object.
+  const selection = {
+    get selectionMode() {
+      return isRange() ? "range" : "single";
+    },
+    get value() {
+      return kValue();
+    },
+    defaultValue: kDefault,
+    onChange,
+  };
+
+  const fmt = createMemo(() => new Intl.DateTimeFormat(props.locale ?? (mounted() ? undefined : "en-US"), { month: "long", year: "numeric" }));
+  const offsets = createMemo(() => Array.from({ length: count() }, (_, i) => i));
 
   const rest = omit(
     props as CalendarSingleProps,
@@ -202,129 +178,73 @@ export function Calendar(props: CalendarProps) {
   );
 
   return (
-    <div
-      ref={root}
-      data-slot="calendar"
-      data-mode={props.mode ?? "single"}
-      class={cn("relative flex w-fit gap-4 text-ui", props.class)}
-      onPointerLeave={() => setHovered(undefined)}
-      {...rest}
-    >
-      <button
-        type="button"
-        aria-label={props.labels?.previousMonth ?? "Previous month"}
-        disabled={!canPrev()}
-        onClick={() => setMonth(addMonths(month(), -1))}
-        class={cn(navButton, "absolute start-0 top-0 z-10")}
-      >
-        <ChevronLeftIcon class="rtl:rotate-180" />
-      </button>
-      <button
-        type="button"
-        aria-label={props.labels?.nextMonth ?? "Next month"}
-        disabled={!canNext()}
-        onClick={() => setMonth(addMonths(month(), 1))}
-        class={cn(navButton, "absolute end-0 top-0 z-10")}
-      >
-        <ChevronRightIcon class="rtl:rotate-180" />
-      </button>
-      <For each={months()} keyed={false}>
-        {(m: () => Date, mi: number) => {
-          const weeks = createMemo(() => {
-            const first = startOfMonth(m());
-            const lead = (first.getDay() - weekStartsOn() + 7) % 7;
-            const gridStart = addDays(first, -lead);
-            return Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_, c) => addDays(gridStart, w * 7 + c)));
-          });
-          const hideOutside = () => props.showOutsideDays === false || count() > 1;
-          return (
-            <div class="flex flex-col gap-1">
-              <div id={`${baseId}-${mi}`} aria-live="polite" class="flex h-7 items-center justify-center font-semibold">
-                {fmt().title.format(m())}
-              </div>
-              <div role="grid" aria-labelledby={`${baseId}-${mi}`} class="flex flex-col gap-0.5">
-                <div role="row" class="grid grid-cols-7">
-                  <For each={weeks()[0]}>
-                    {(d) => (
-                      <div role="columnheader" aria-label={fmt().weekday.format(d)} class="flex h-6 items-center justify-center text-ui-xs font-medium text-muted-foreground">
-                        {fmt().narrow.format(d)}
-                      </div>
-                    )}
-                  </For>
+    <For each={[epoch()]}>
+      {() => (
+        <KCalendar
+          ref={root}
+          data-slot="calendar"
+          data-mode={props.mode ?? "single"}
+          class={cn("relative flex w-fit gap-4 text-ui", props.class)}
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          {...(selection as any)}
+          locale={locale()}
+          visibleDuration={{ months: count() }}
+          minValue={props.min && startOfDay(props.min)}
+          maxValue={props.max && startOfDay(props.max)}
+          isDateUnavailable={props.isDateDisabled}
+          focusedValue={focused()}
+          onFocusChange={(d: Date) => {
+            setFocused(d);
+            readStart();
+          }}
+          {...rest}
+        >
+          <KCalendar.PrevTrigger aria-label={props.labels?.previousMonth ?? "Previous month"} class={cn(navButton, "absolute start-0 top-0 z-10")}>
+            <ChevronLeftIcon class="rtl:rotate-180" />
+          </KCalendar.PrevTrigger>
+          <KCalendar.NextTrigger aria-label={props.labels?.nextMonth ?? "Next month"} class={cn(navButton, "absolute end-0 top-0 z-10")}>
+            <ChevronRightIcon class="rtl:rotate-180" />
+          </KCalendar.NextTrigger>
+          <For each={offsets()}>
+            {(i) => (
+              <div class="flex flex-col gap-1">
+                <div aria-hidden="true" class="flex h-7 items-center justify-center font-semibold">
+                  {fmt().format(addMonths(start(), i))}
                 </div>
-                <For each={weeks()}>
-                  {(week) => (
-                    <div role="row" class="grid grid-cols-7">
-                      <For each={week}>
-                        {(d) => {
-                          const outside = () => !sameMonth(d, m());
-                          const n = dayNum(d);
-                          const selected = () => {
-                            if (!isRange()) return sameDay(single(), d);
-                            const { lo, hi } = bounds();
-                            return lo === n || (hi === n && !!range().to);
-                          };
-                          const inRange = () => {
-                            const { lo, hi } = bounds();
-                            return lo !== undefined && hi !== undefined && n > lo && n < hi;
-                          };
-                          const edge = (which: "lo" | "hi") => {
-                            const { lo, hi } = bounds();
-                            return lo !== undefined && hi !== undefined && lo !== hi && n === (which === "lo" ? lo : hi);
-                          };
-                          const preview = () => isRange() && !range().to && bounds().hi === n && bounds().lo !== n;
-                          return outside() && hideOutside() ? (
-                            <div role="gridcell" class="size-8" />
-                          ) : (
-                            <div
-                              role="gridcell"
-                              aria-selected={selected() || (inRange() && !!range().to) ? "true" : undefined}
-                              data-in-range={inRange() ? "" : undefined}
-                              data-range-start={edge("lo") ? "" : undefined}
-                              data-range-end={edge("hi") ? "" : undefined}
-                              class="relative flex size-8 items-center justify-center data-in-range:bg-foreground/8 data-range-start:rounded-s-lg data-range-start:bg-foreground/8 data-range-end:rounded-e-lg data-range-end:bg-foreground/8"
-                            >
-                              <button
-                                type="button"
-                                data-date={isoKey(d)}
-                                tabindex={sameDay(d, tabbable()) && !outside() ? 0 : -1}
-                                disabled={isDisabled(d)}
-                                aria-label={fmt().label.format(d)}
-                                aria-current={sameDay(d, today) ? "date" : undefined}
-                                aria-pressed={selected() ? "true" : undefined}
-                                data-outside={outside() ? "" : undefined}
-                                data-selected={selected() ? "" : undefined}
-                                data-preview={preview() ? "" : undefined}
-                                onClick={() => {
-                                  setFocused(d);
-                                  select(d);
-                                }}
-                                onPointerEnter={() => isRange() && range().from && !range().to && setHovered(d)}
-                                onKeyDown={(e) => onKeyDown(e, d)}
-                                class={cn(
-                                  "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-lg tabular-nums outline-none transition-colors duration-instant",
-                                  "hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring",
-                                  "data-outside:text-muted-foreground/60",
-                                  "data-preview:shadow-[inset_0_0_0_1.5px_var(--primary)]",
-                                  "data-selected:animate-pop data-selected:bg-primary data-selected:font-semibold data-selected:text-primary-foreground data-selected:hover:bg-primary",
-                                  "disabled:cursor-not-allowed disabled:text-muted-foreground/40 disabled:line-through disabled:hover:bg-transparent",
-                                  "aria-[current=date]:not-data-selected:font-semibold aria-[current=date]:not-data-selected:underline aria-[current=date]:not-data-selected:underline-offset-4",
-                                )}
-                              >
-                                {d.getDate()}
-                              </button>
-                            </div>
-                          );
-                        }}
-                      </For>
-                    </div>
-                  )}
-                </For>
+                <KCalendar.Grid offset={{ months: i }} weekDayFormat="narrow" class="border-separate border-spacing-y-0.5">
+                  <KCalendar.GridHeader>
+                    <KCalendar.GridHeaderRow>
+                      {(day) => <KCalendar.GridHeaderCell class="h-6 w-8 text-ui-xs font-medium text-muted-foreground">{day()}</KCalendar.GridHeaderCell>}
+                    </KCalendar.GridHeaderRow>
+                  </KCalendar.GridHeader>
+                  <KCalendar.GridBody>
+                    {(week) => (
+                      <KCalendar.GridBodyRow weekIndex={week()}>
+                        {(date) => (
+                          <Show when={date()} fallback={<td class="size-8 p-0" />}>
+                            {(d) => {
+                              // With several months (or outside days off) a neighbouring month's day is blank and inert,
+                              // so only the grid that owns the date can take focus.
+                              const hidden = () => hideOutside() && monthIndex(d()) !== monthIndex(start()) + i;
+                              return (
+                              <KCalendar.GridBodyCell date={d()} class={cn("size-8 p-0", hidden() && "invisible")}>
+                                <KCalendar.GridBodyCellTrigger disabled={hidden() || undefined} class={cn(dayTrigger, isRange() ? rangeSelected : singleSelected)}>
+                                  {d().getDate()}
+                                </KCalendar.GridBodyCellTrigger>
+                              </KCalendar.GridBodyCell>
+                              );
+                            }}
+                          </Show>
+                        )}
+                      </KCalendar.GridBodyRow>
+                    )}
+                  </KCalendar.GridBody>
+                </KCalendar.Grid>
               </div>
-            </div>
-          );
-        }}
-      </For>
-    </div>
+            )}
+          </For>
+        </KCalendar>
+      )}
+    </For>
   );
 }

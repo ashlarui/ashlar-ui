@@ -10,10 +10,10 @@ export default {
     "Dates far in the past such as a birthday: a text input with a format hint is faster.",
   ],
   accessibility: [
-    "Each month is a `grid` labelled by its title; days are buttons named with the full date.",
-    "Arrows move by day and week, Home/End to the week's edges, Page Up/Down by month (Shift: by year).",
-    "Today has `aria-current=date`; selected days are `aria-pressed` and their cells `aria-selected`.",
-    "The month title is a polite live region, so paging is announced.",
+    "Built on Kobalte's Calendar. Each month is a `grid` labelled by its month; days are named with the full date, and today and the selection are part of the name.",
+    "Arrows move by day and week, Home/End to the week's edges, Page Up/Down by the months on screen (Shift: by year). Only one day is in the tab order.",
+    "Today's cell has `aria-current=date`; selected cells are `aria-selected`; ruled-out days are `aria-disabled` and stay in place.",
+    "Paging and picking are announced through a polite live region.",
   ],
   usage: {
     imports: `import { Calendar } from "@/components/ui/calendar"`,
@@ -30,7 +30,7 @@ export default {
       props: [
         { name: "mode", type: `"single" | "range"`, default: `"single"` },
         { name: "value / defaultValue", type: "Date | null | { from?: Date; to?: Date }" },
-        { name: "onChange", type: "(value) => void" },
+        { name: "onChange", type: "(value) => void", description: "In range mode, called once both ends are picked." },
         { name: "month / defaultMonth / onMonthChange", type: "Date", description: "The first month shown." },
         { name: "numberOfMonths", type: "number", default: "1" },
         { name: "min / max", type: "Date" },

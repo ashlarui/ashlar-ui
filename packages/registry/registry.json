@@ -3594,7 +3594,9 @@
    "type": "registry:ui",
    "title": "Calendar",
    "description": "A month grid for picking a date or a range.",
-   "dependencies": [],
+   "dependencies": [
+    "@kobalte/core"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -3640,13 +3642,16 @@
    "type": "registry:ui",
    "title": "Password Input",
    "description": "A password field with a show and hide button.",
-   "dependencies": [],
+   "dependencies": [
+    "@kobalte/core"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
     "control-size",
     "icons",
-    "input"
+    "input",
+    "field"
    ],
    "files": [
     {
