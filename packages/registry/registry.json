@@ -1944,6 +1944,30 @@
    "meta": {
     "category": "Navigation"
    }
+  },
+  {
+   "name": "file-tree",
+   "type": "registry:ui",
+   "title": "File Tree",
+   "description": "Files and folders like an editor's explorer, with guides, typeahead and tree keyboard navigation.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "locale-provider"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/file-tree.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Navigation"
+   }
   }
  ]
 }
