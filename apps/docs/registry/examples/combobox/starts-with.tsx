@@ -4,8 +4,8 @@ const languages = ["Go", "Haskell", "JavaScript", "Kotlin", "Python", "Ruby", "R
 
 export default function ComboboxStartsWith() {
   return (
-    <Combobox options={languages} defaultFilter="startsWith" placeholder="Language" class="w-64 max-w-full">
-      <ComboboxInput aria-label="Language" showSearchIcon={false} />
+    <Combobox options={languages} defaultFilter="startsWith" placeholder="Language">
+      <ComboboxInput aria-label="Language" showSearchIcon={false} class="w-64 max-w-full" />
       <ComboboxContent />
     </Combobox>
   );
