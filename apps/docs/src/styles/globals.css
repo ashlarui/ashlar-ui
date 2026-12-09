@@ -250,3 +250,57 @@ html:not([data-vt="theme"])::view-transition-new(docs-sidebar) {
 .landing-shader[data-ready] {
   opacity: 1;
 }
+
+/* ── Hero wall ───────────────────────────────────────────────────────────────────────── */
+/* Live demos either side of the app window, wider than the screen and centred, so the outer
+   columns run off both edges. Each column drifts at its own pace as the page scrolls. */
+.landing-wall {
+  overflow-x: clip;
+}
+.landing-wall-track {
+  margin-inline: auto;
+}
+@media (min-width: 80rem) {
+  .landing-wall-track {
+    translate: -25vw 0;
+  }
+}
+.landing-card {
+  display: grid;
+  place-items: center;
+  min-height: 11rem;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-raised, 0 1px 2px rgb(0 0 0 / 0.08));
+}
+.landing-card > astro-island {
+  display: contents;
+}
+.landing-col {
+  opacity: 0.85;
+}
+@supports (animation-timeline: scroll()) {
+  .landing-col {
+    animation: landing-drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 120vh;
+  }
+}
+@keyframes landing-drift {
+  from {
+    transform: translateY(calc(var(--drift) * -0.4));
+  }
+  to {
+    transform: translateY(var(--drift));
+  }
+}
+.landing-word {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-col {
+    animation: none;
+  }
+}

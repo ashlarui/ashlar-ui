@@ -4,6 +4,7 @@ import Header from "@/components/astro/Header.astro";
 import { Demo } from "@/components/docs/demo";
 import HeroApp from "@/components/site/hero-app";
 import HeroShader from "@/components/site/hero-shader";
+import HeroWord from "@/components/site/hero-word";
 import PmCommand from "@/components/site/pm-command";
 import { AccentPicker, ThemeSwitch } from "@/components/site/theme-controls";
 import { AshlarMark } from "@/components/site/logo";
@@ -18,14 +19,23 @@ const categories = getGroups().length;
 /* Live demos for the bento: `span` widens a tile on large screens. */
 const tiles = [
   { id: "calendar", name: "calendar", title: "Calendar", category: "Forms", span: "lg:row-span-2" },
-  { id: "chat-history", name: "chat-history", title: "Chat History", category: "Agents" },
+  { id: "timeline", name: "timeline", title: "Timeline", category: "Display" },
   { id: "toast/types", name: "toast", title: "Toast", category: "Overlays" },
   { id: "switch/settings-row", name: "switch", title: "Switch", category: "Forms" },
-  { id: "area-chart", name: "area-chart", title: "Area Chart", category: "Charts", span: "sm:col-span-2" },
+  { id: "line-chart", name: "line-chart", title: "Line Chart", category: "Charts", span: "sm:col-span-2" },
   { id: "thinking-loader", name: "thinking-loader", title: "Thinking Loader", category: "Agents" },
   { id: "segmented-control/sizes", name: "segmented-control", title: "Segmented Control", category: "Navigation" },
   { id: "glow-border", name: "glow-border", title: "Glow Border", category: "Motion", span: "sm:col-span-2 lg:col-span-3" },
 ];
+
+/* The hero wall: live demos either side of the app, each column drifting at its own pace. */
+const wall = [
+  { drift: -60, ids: ["ring-chart", "rating", "stepper"] },
+  { drift: 40, ids: ["empty-state", "toggle-group", "tag-input"] },
+  { drift: 70, ids: ["calendar", "input-otp"] },
+  { drift: -40, ids: ["line-chart", "progress-tracker", "slider"] },
+];
+const stack = ["SolidJS 2", "Tailwind CSS 4", "Kobalte", "shadcn CLI"];
 
 const principles = [
   { title: "Desktop density", body: "28px controls, 13px text and a tight rhythm, so working screens fit the data instead of the padding." },
@@ -56,8 +66,9 @@ const btn =
           Agent parts: chat, logs and loaders
           <ArrowRightIcon class="size-3 transition-transform group-hover:translate-x-0.5" />
         </a>
-        <h1 style="--i:1" class="landing-in mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-          Calm, dense components for SolidJS apps.
+        <h1 style="--i:1" class="landing-in mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+          Calm, dense components for
+          <span class="block text-muted-foreground"><HeroWord client:load words={["dashboards.", "agent apps.", "admin tools.", "data apps."]} /></span>
         </h1>
         <p style="--i:2" class="landing-in mt-5 max-w-xl text-ui-lg text-pretty text-muted-foreground sm:text-lg">
           {count} accessible parts at native desktop density, themed entirely by tokens. Copy them in, then make them yours.
@@ -70,8 +81,25 @@ const btn =
           <a href={REPO_URL} class={btn + " hover:bg-secondary"}>GitHub</a>
         </div>
       </div>
-      <div style="--i:5" class="landing-in landing-hero mx-auto mt-14 max-w-6xl px-3 sm:px-8 lg:mt-20">
-        <HeroApp client:load />
+      <ul style="--i:4" aria-label="Built with" class="landing-in mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-ui-sm text-muted-foreground">
+        {stack.map((t) => (
+          <li class="flex items-center gap-1.5"><span class="size-1 rounded-full bg-current opacity-50"></span>{t}</li>
+        ))}
+      </ul>
+      <div style="--i:5" class="landing-in landing-wall mt-14 lg:mt-16">
+        <div class="landing-wall-track mx-auto grid max-w-6xl grid-cols-1 items-start gap-3 px-3 sm:px-8 xl:w-[150vw] xl:max-w-none xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,3fr)_minmax(0,1fr)_minmax(0,1fr)] xl:px-0">
+          {wall.slice(0, 2).map((col) => (
+            <div aria-hidden="true" inert class="landing-col hidden flex-col gap-3 xl:flex" style={`--drift:${col.drift}px`}>
+              {col.ids.map((id) => <div class="landing-card"><Demo client:visible id={id} /></div>)}
+            </div>
+          ))}
+          <div class="landing-hero relative z-10"><HeroApp client:load /></div>
+          {wall.slice(2).map((col) => (
+            <div aria-hidden="true" inert class="landing-col hidden flex-col gap-3 xl:flex" style={`--drift:${col.drift}px`}>
+              {col.ids.map((id) => <div class="landing-card"><Demo client:visible id={id} /></div>)}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 

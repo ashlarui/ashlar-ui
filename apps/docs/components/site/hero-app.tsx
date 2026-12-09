@@ -35,8 +35,8 @@ import { BookIcon, BoxIcon, FileTextIcon, SettingsIcon, SparklesIcon } from "@as
  */
 
 const STATS = [
-  { label: "Active users", value: "18,240", delta: 6.2, trend: [12, 13, 12, 14, 15, 15, 17, 18] },
-  { label: "Conversion", value: "4.8%", delta: 0.6, trend: [4.1, 4.3, 4.2, 4.4, 4.6, 4.5, 4.7, 4.8] },
+  { label: "Users", value: "18,240", delta: 6.2, trend: [12, 13, 12, 14, 15, 15, 17, 18] },
+  { label: "Trials", value: "312", delta: 8.4, trend: [240, 252, 249, 270, 281, 290, 301, 312] },
   { label: "Churn", value: "1.9%", delta: 0.4, invert: true, trend: [1.4, 1.5, 1.5, 1.6, 1.7, 1.8, 1.8, 1.9] },
 ];
 
