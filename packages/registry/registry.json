@@ -1896,6 +1896,28 @@
    "meta": {
     "category": "Foundations"
    }
+  },
+  {
+   "name": "brand-icon",
+   "type": "registry:ui",
+   "title": "Brand Icon",
+   "description": "A third-party logo at icon size, in its own colours or the current text colour, with light and dark pairs.",
+   "dependencies": [
+    "class-variance-authority"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/brand-icon.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Foundations"
+   }
   }
  ]
 }
