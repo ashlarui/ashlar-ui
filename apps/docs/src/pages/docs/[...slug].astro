@@ -7,7 +7,7 @@ import Pager from "@/components/astro/Pager.astro";
 import UsageSection from "@/components/astro/UsageSection.astro";
 import Breadcrumbs from "@/components/astro/Breadcrumbs.astro";
 import { Demo } from "@/components/docs/demo";
-import Toc from "@/components/site/toc";
+import Toc, { TocPopover } from "@/components/site/toc";
 import PmCommand from "@/components/site/pm-command";
 import ComponentStudio, { type StudioEntry } from "@/components/docs/component-studio";
 import { getItem, getItems } from "@/lib/docs";
@@ -116,6 +116,7 @@ const toc = doc
           <h2 class="text-3xl font-semibold tracking-tight">{item.title}</h2>
           <p class="max-w-xl text-ui-lg text-muted-foreground">{item.description}</p>
         </header>
+        <div class="-mt-6 xl:hidden"><TocPopover client:idle items={toc} /></div>
 
         {(doc?.whenToUse || doc?.whenNotToUse) && (
           <section id="when-to-use" class="grid scroll-mt-20 gap-3 sm:grid-cols-2">

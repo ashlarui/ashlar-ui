@@ -4,7 +4,7 @@ import Docs from "./Docs.astro";
 import Pager from "@/components/astro/Pager.astro";
 import Breadcrumbs from "@/components/astro/Breadcrumbs.astro";
 import CopyPage from "@/components/site/copy-page";
-import Toc from "@/components/site/toc";
+import Toc, { TocPopover } from "@/components/site/toc";
 import { SITE } from "@/lib/site";
 
 type Props = { title: string; description: string; headings: { depth: number; slug: string; text: string }[]; markdownPath: string };
@@ -24,6 +24,7 @@ const pageUrl = `${SITE}${Astro.url.pathname}`;
         </div>
         <p class="max-w-xl text-ui-lg text-muted-foreground">{description}</p>
       </header>
+      <div class="-mt-4 xl:hidden"><TocPopover client:idle items={toc} /></div>
       <div class="typeset [&_table]:text-ui"><slot /></div>
       <Pager />
     </article>

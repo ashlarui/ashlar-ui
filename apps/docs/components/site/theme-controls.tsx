@@ -2,7 +2,7 @@ import { createSignal, For, onSettled } from "solid-js";
 import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
 import { cn } from "@ashlar-ui/ui/lib/utils";
 import { ACCENTS, applyAccent, applyTheme, storedAccent, storedTheme, type Accent, type ThemeMode } from "@/lib/theme";
-import { MonitorIcon, MoonIcon, SunIcon } from "./icons";
+import { MonitorIcon, MoonIcon, SunIcon } from "@ashlar-ui/ui/icons";
 
 /** Swatch colour per accent preset; neutral shows the foreground ink. */
 const SWATCH: Record<Accent, string> = {

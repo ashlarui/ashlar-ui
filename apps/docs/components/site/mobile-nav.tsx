@@ -2,7 +2,7 @@ import { createSignal, For } from "solid-js";
 import { Button } from "@ashlar-ui/ui/components/button";
 import { Dialog } from "@ashlar-ui/ui/components/dialog";
 import { cn } from "@ashlar-ui/ui/lib/utils";
-import { MenuIcon, XIcon } from "./icons";
+import { MenuIcon, XIcon } from "@ashlar-ui/ui/icons";
 
 export type NavGroup = { title: string; links: { href: string; title: string }[] };
 

@@ -4,7 +4,7 @@ import { Button } from "@ashlar-ui/ui/components/button";
 import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
 import { cn } from "@ashlar-ui/ui/lib/utils";
 import CopyPage from "../site/copy-page";
-import { CheckIcon, CodeIcon, CopyIcon, EyeIcon, LinkIcon, MonitorIcon, XIcon } from "../site/icons";
+import { CheckIcon, CodeIcon, CopyIcon, EyeIcon, LinkIcon, MonitorIcon, XIcon } from "@ashlar-ui/ui/icons";
 import { Demo } from "./demo";
 
 /** One thing the stage can show: the main demo or a named example, with its source. */

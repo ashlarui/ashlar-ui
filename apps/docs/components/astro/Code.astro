@@ -1,6 +1,6 @@
 ---
-import { CopyButton } from "@/components/site/copy-button";
-import { FileIcon } from "@/components/site/icons";
+import { CodeCopyButton } from "@ashlar-ui/ui/components/code-block";
+import { FileIcon } from "@ashlar-ui/ui/icons";
 import { highlight } from "@/lib/highlight";
 
 type Props = {
@@ -24,11 +24,11 @@ const html = await highlight(code, lang);
         <FileIcon class="size-3.5 text-muted-foreground" />{title}
       </span>
       <span class="ms-auto rounded-sm px-1.5 font-mono text-ui-2xs text-muted-foreground shadow-chip">{lang}</span>
-      <CopyButton client:visible text={code.trim()} label="Copy code" />
+      <CodeCopyButton client:visible value={code.trim()} label="Copy code" />
     </figcaption>
   ) : (
     <div class="absolute end-1.5 top-1.5 z-10">
-      <CopyButton client:visible text={code.trim()} label="Copy code" />
+      <CodeCopyButton client:visible value={code.trim()} label="Copy code" />
     </div>
   )}
   <div class:list={["overflow-x-auto px-4 py-3.5", !title && "pe-12", numbered && "line-numbers"]} set:html={html} />
