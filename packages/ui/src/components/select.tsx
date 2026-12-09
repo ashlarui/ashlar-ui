@@ -70,6 +70,24 @@ const SelectTextContext = createContext<(option: unknown) => string>((o) => opti
 // Kobalte names the trigger only from an aria-label on the trigger itself, so the root hands its label down.
 const SelectLabelContext = createContext<() => string | undefined>(() => undefined);
 
+/**
+ * Naming props for a select trigger. Kobalte points the trigger's aria-labelledby at its value,
+ * which would override a Field's <label for>, so the Field label is added to it; a Select's own
+ * aria-label goes on the trigger. Either way it reads as "Model, Balanced".
+ */
+export function useSelectTriggerLabel() {
+  const label = useContext(SelectLabelContext);
+  const field = useField();
+  return {
+    get "aria-label"() {
+      return label();
+    },
+    get "aria-labelledby"() {
+      return label() ? undefined : field?.labelId;
+    },
+  };
+}
+
 // Kobalte's root props are a union over single and multiple selection; keep them as is.
 export type SelectProps<Option, OptGroup = never> = SelectRootProps<Option, OptGroup> & {
   children?: JSX.Element;
@@ -113,12 +131,12 @@ export type SelectTriggerProps = KobalteAttrs<JSX.ButtonHTMLAttributes<HTMLButto
 export function SelectTrigger(props: SelectTriggerProps) {
   const size = useControlSize(() => props.size);
   const field = useFieldControl();
-  const label = useContext(SelectLabelContext);
+  const naming = useSelectTriggerLabel();
   const rest = omit(props, "class", "size", "children");
   return (
     <KSelect.Trigger
       data-slot="select-trigger"
-      aria-label={label()}
+      {...naming}
       data-size={size()}
       id={field.id}
       aria-describedby={field["aria-describedby"]}

@@ -6,7 +6,7 @@ import { ChevronDownIcon } from "../icons";
 import { DURATION, EASE_OUT, reducedMotion } from "../lib/motion";
 import { cn, type KobalteAttrs } from "../lib/utils";
 import { useFieldControl } from "./field";
-import { Select, SelectValue, type SelectProps } from "./select";
+import { Select, SelectValue, useSelectTriggerLabel, type SelectProps } from "./select";
 
 /*
  * MorphSelect: a select whose trigger grows into the option list. The popup is laid over the
@@ -39,6 +39,7 @@ export function MorphSelect<Option, OptGroup = never>(props: SelectProps<Option,
 export function MorphSelectTrigger(props: KobalteAttrs<JSX.ButtonHTMLAttributes<HTMLButtonElement>>) {
   const ctx = useContext(MorphContext);
   const field = useFieldControl();
+  const naming = useSelectTriggerLabel();
   const rest = omit(props, "class", "children");
   let el!: HTMLButtonElement;
   onSettled(() => {
@@ -48,6 +49,7 @@ export function MorphSelectTrigger(props: KobalteAttrs<JSX.ButtonHTMLAttributes<
     <KSelect.Trigger
       ref={el}
       data-slot="morph-select-trigger"
+      {...naming}
       id={field.id}
       aria-describedby={field["aria-describedby"]}
       class={cn(
