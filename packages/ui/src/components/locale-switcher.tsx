@@ -1,8 +1,8 @@
 import { createMemo, For, Show } from "solid-js";
 import { CheckIcon, GlobeIcon } from "../icons";
 import { cn } from "../lib/utils";
-import { NavMenu, NavMenuContent, NavMenuGroup, NavMenuItem, NavMenuLabel, NavMenuTrigger } from "../lib/nav-menu";
-import { buttonVariants } from "./button";
+import { Button } from "./button";
+import { Menu, MenuContent, MenuLinkItem, MenuTrigger } from "./menu";
 import { useLocale } from "./locale-provider";
 
 /*
@@ -17,9 +17,9 @@ import { useLocale } from "./locale-provider";
  *     ]}
  *   />
  *
- * shortcut: the menu is Kobalte's DropdownMenu styled by lib/nav-menu; switch to the shared Menu
- * component once it lands. Without scripts the menu cannot open; link the languages elsewhere on
- * the page (a footer) if the site must work without JavaScript.
+ * The current language carries a check; the others show their short code. Without scripts the menu
+ * cannot open; link the languages elsewhere on the page (a footer) if the site must work without
+ * JavaScript.
  */
 
 export type LocaleOption = {
@@ -52,21 +52,22 @@ export type LocaleSwitcherProps = {
 export function LocaleSwitcher(props: LocaleSwitcherProps) {
   const locale = useLocale();
   const size = () => props.size ?? "default";
-  const align = () => props.align ?? "end";
   const current = createMemo(() => props.locales.find((l) => l.code === props.value) ?? props.locales[0]);
   const tag = (l: LocaleOption) => l.lang ?? l.code;
   return (
     <Show when={current()}>
       {(cur) => (
-        <NavMenu placement={(align() === "center" ? "bottom" : `bottom-${align()}`) as "bottom"}>
-          <NavMenuTrigger
+        <Menu align={props.align ?? "end"}>
+          <MenuTrigger
+            as={Button}
+            variant="ghost"
+            size={size() === "icon" ? "icon-sm" : "sm"}
             data-slot="locale-switcher"
             data-size={size()}
             id={props.id}
             disabled={props.disabled}
             aria-label={locale.labels.languageCurrent(cur().label)}
             class={cn(
-              buttonVariants({ variant: "ghost", size: size() === "icon" ? "icon-sm" : "sm" }),
               "data-expanded:bg-secondary",
               size() !== "icon" && "text-muted-foreground hover:text-foreground data-expanded:text-foreground",
               // Below `sm` the same square as the icon size.
@@ -80,33 +81,32 @@ export function LocaleSwitcher(props: LocaleSwitcherProps) {
                 {cur().label}
               </span>
             </Show>
-          </NavMenuTrigger>
-          <NavMenuContent class="min-w-40">
-            <NavMenuGroup>
-              <NavMenuLabel>{locale.labels.language}</NavMenuLabel>
-              <For each={props.locales}>
-                {(l) => (
-                  <NavMenuItem
+          </MenuTrigger>
+          <MenuContent aria-label={locale.labels.language} class="min-w-44">
+            <For each={props.locales}>
+              {(l) => {
+                const on = () => l.code === cur().code;
+                return (
+                  <MenuLinkItem
                     href={l.href}
                     hreflang={tag(l)}
                     lang={tag(l)}
-                    textValue={l.label}
-                    aria-current={l.code === cur().code ? "page" : undefined}
+                    aria-current={on() ? "page" : undefined}
                     onClick={(e: MouseEvent) => props.onSelect?.(l, e)}
-                    class="ps-7"
+                    class={cn(on() && "font-medium text-foreground")}
                   >
-                    <Show when={l.code === cur().code}>
-                      <span class="absolute start-2 flex size-4 items-center justify-center">
-                        <CheckIcon class="text-foreground!" />
-                      </span>
+                    <span dir={l.dir} class="flex-1">
+                      {l.label}
+                    </span>
+                    <Show when={on()} fallback={<span class="font-mono text-ui-xs text-muted-foreground uppercase">{l.code.split("-")[0]}</span>}>
+                      <CheckIcon class="size-3.5 text-foreground" />
                     </Show>
-                    <span dir={l.dir}>{l.label}</span>
-                  </NavMenuItem>
-                )}
-              </For>
-            </NavMenuGroup>
-          </NavMenuContent>
-        </NavMenu>
+                  </MenuLinkItem>
+                );
+              }}
+            </For>
+          </MenuContent>
+        </Menu>
       )}
     </Show>
   );
