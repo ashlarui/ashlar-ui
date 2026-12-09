@@ -40,7 +40,7 @@ const jsonLd = [
       {lead && (
         <a href={withBase(lead.href)} class="group grid gap-6 rounded-2xl border border-border bg-card p-6 transition-colors hover:bg-fill-hover sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div class="flex flex-col gap-3">
-            <span class="w-fit rounded-full bg-secondary px-2 py-0.5 text-ui-xs font-medium text-muted-foreground">Latest</span>
+            <span class="w-fit rounded-full bg-secondary px-2 py-0.5 text-ui-xs font-medium text-muted-foreground">{lead.frontmatter.category ?? "Latest"}</span>
             <h2 class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{lead.frontmatter.title}</h2>
             <p class="text-ui-lg text-muted-foreground">{lead.frontmatter.description}</p>
           </div>
@@ -57,7 +57,10 @@ const jsonLd = [
           {rest.map((p) => (
             <li class="border-b border-border last:border-b-0">
               <a href={withBase(p.href)} class="group grid gap-2 py-6 sm:grid-cols-[10rem_1fr] sm:gap-8">
-                <time datetime={p.frontmatter.date} class="text-ui-sm text-muted-foreground tabular-nums sm:pt-1">{formatDate(p.frontmatter.date)}</time>
+                <div class="flex flex-col gap-1 text-ui-sm text-muted-foreground sm:pt-1">
+                  <time datetime={p.frontmatter.date} class="tabular-nums">{formatDate(p.frontmatter.date)}</time>
+                  {p.frontmatter.category && <span class="text-ui-xs font-medium text-foreground/80">{p.frontmatter.category}</span>}
+                </div>
                 <div class="flex flex-col gap-2">
                   <h2 class="text-xl font-semibold tracking-tight group-hover:underline underline-offset-4">{p.frontmatter.title}</h2>
                   <p class="text-ui text-muted-foreground">{p.frontmatter.description}</p>

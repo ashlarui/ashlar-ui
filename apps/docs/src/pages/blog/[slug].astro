@@ -14,7 +14,10 @@ export function getStaticPaths() {
 const { post } = Astro.props as { post: Post };
 const fm = post.frontmatter;
 const Content = post.default;
-const toc = post.getHeadings().filter((h) => h.depth === 2 || h.depth === 3);
+const toc = [
+  ...post.getHeadings().filter((h) => h.depth === 2 || h.depth === 3),
+  ...(post.frontmatter.faq?.length ? [{ depth: 2, slug: "faq", text: "FAQ" }] : []),
+];
 const more = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
 const url = `${SITE}${post.href}`;
 const jsonLd = [
@@ -32,6 +35,15 @@ const jsonLd = [
     author: { "@type": "Organization", name: fm.author ?? "AshlarUI team", url: `${SITE}/` },
     publisher: { "@type": "Organization", name: "AshlarUI", url: `${SITE}/` },
   },
+  ...(fm.faq?.length
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: fm.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        },
+      ]
+    : []),
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -50,8 +62,9 @@ const jsonLd = [
     <main class="mx-auto grid w-full max-w-6xl grid-cols-1 gap-12 px-5 pt-12 pb-24 sm:px-8 lg:px-10 lg:pt-16 xl:grid-cols-[minmax(0,1fr)_13rem]">
       <article class="flex min-w-0 max-w-3xl flex-col gap-10">
         <header class="flex flex-col gap-4 border-b border-border pb-8">
-          <nav aria-label="Breadcrumb" class="text-ui-sm text-muted-foreground">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-ui-sm text-muted-foreground">
             <a href={withBase("/blog/")} class="hover:text-foreground">← Blog</a>
+            {fm.category && <><span aria-hidden="true">/</span><span>{fm.category}</span></>}
           </nav>
           <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{fm.title}</h1>
           <p class="max-w-2xl text-ui-lg text-muted-foreground">{fm.description}</p>
@@ -65,6 +78,23 @@ const jsonLd = [
           </div>
         </header>
         <div class="typeset"><Content /></div>
+
+        {fm.faq?.length && (
+          <section id="faq" class="flex scroll-mt-20 flex-col gap-4">
+            <h2 class="text-xl font-semibold tracking-tight">Frequently asked questions</h2>
+            <div class="flex flex-col divide-y divide-border rounded-xl border border-border">
+              {fm.faq.map((f) => (
+                <details class="group px-4 py-3 [&_summary::-webkit-details-marker]:hidden">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-ui font-medium">
+                    {f.q}
+                    <span aria-hidden="true" class="text-muted-foreground transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p class="pt-2 text-ui text-muted-foreground">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
         <aside class="flex flex-col gap-3 rounded-2xl border border-border bg-card p-6">
           <p class="text-ui-lg font-semibold">Try AshlarUI in your app</p>

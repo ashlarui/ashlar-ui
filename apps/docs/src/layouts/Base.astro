@@ -48,7 +48,12 @@ const abs = (href: string) => new URL(href, origin).href;
     {published && <meta property="article:published_time" content={published} />}
     {modified && <meta property="article:modified_time" content={modified} />}
     {tags.map((tag) => <meta property="article:tag" content={tag} />)}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={abs(`${base}/og.png`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AshlarUI: calm, dense components for SolidJS 2." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={abs(`${base}/og.png`)} />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}

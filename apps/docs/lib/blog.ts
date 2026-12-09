@@ -9,6 +9,10 @@ export type PostFrontmatter = {
   updated?: string;
   tags?: string[];
   author?: string;
+  /** Shown above the title, e.g. "Comparisons". */
+  category?: string;
+  /** Questions and answers, rendered at the end of the post and as FAQPage structured data. */
+  faq?: { q: string; a: string }[];
   /** Leads the index when posts share a date. */
   featured?: boolean;
 };
