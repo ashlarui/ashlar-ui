@@ -3,7 +3,7 @@ import Base from "@/src/layouts/Base.astro";
 import Header from "@/components/astro/Header.astro";
 import { Demo } from "@/components/docs/demo";
 import HeroApp from "@/components/site/hero-app";
-import HeroRays from "@/components/site/hero-rays";
+import HeroWall from "@/components/site/hero-wall";
 import HeroWord from "@/components/site/hero-word";
 import LandingFigures from "@/components/site/landing-figures";
 import PmCommand from "@/components/site/pm-command";
@@ -12,7 +12,6 @@ import { AshlarMark } from "@/components/site/logo";
 import { ArrowRightIcon } from "@ashlar-ui/ui/icons";
 import { Badge } from "@ashlar-ui/ui/components/badge";
 import { buttonVariants } from "@ashlar-ui/ui/components/button";
-import { GridBackground } from "@ashlar-ui/ui/components/grid-background";
 import { getGroups, getItem, getItems } from "@/lib/docs";
 import { CHANGELOG_HREF, COMPONENTS_HREF, REPO_URL } from "@/lib/pages";
 import { SITE } from "@/lib/site";
@@ -72,18 +71,10 @@ const partName = (id: string) => getItem(id)?.title ?? id;
 >
   <Header />
   <main class="relative overflow-x-clip">
-    {/* Hero: a library page, so the type is centred over a quiet grid and the product sits below it. */}
+    {/* Hero: a library page, so the type is centred over a wall of stone (the mark) and the product sits below it. */}
     <section class="relative isolate">
-      <GridBackground
-        client:load
-        aria-hidden="true"
-        size={56}
-        speed={0}
-        fade={62}
-        class="landing-grid-box pointer-events-none absolute inset-x-0 top-0 -z-10 h-[44rem]"
-      />
-      <div aria-hidden="true" class="landing-rays pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem]">
-        <HeroRays client:idle class="size-full" />
+      <div aria-hidden="true" class="landing-wall-bg pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem]">
+        <HeroWall client:idle class="size-full" />
       </div>
       <div class="mx-auto flex max-w-6xl flex-col items-center px-5 pt-16 text-center sm:px-8 lg:pt-24">
         <Badge
