@@ -113,6 +113,18 @@
    ]
   },
   {
+   "name": "tint",
+   "type": "registry:lib",
+   "title": "Tint",
+   "description": "Tinted colours for scheduled items.",
+   "files": [
+    {
+     "path": "packages/ui/src/lib/tint.ts",
+     "type": "registry:lib"
+    }
+   ]
+  },
+  {
    "name": "control-size",
    "type": "registry:lib",
    "title": "Control size",
@@ -935,12 +947,37 @@
     "utils",
     "icons",
     "dates",
+    "tint",
     "button",
     "segmented-control"
    ],
    "files": [
     {
      "path": "packages/ui/src/components/event-calendar.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Data"
+   }
+  },
+  {
+   "name": "gantt",
+   "type": "registry:ui",
+   "title": "Gantt",
+   "description": "A task tree beside a zoomable timeline, with dependency arrows and bars you drag to reschedule.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "dates",
+    "tint",
+    "button",
+    "segmented-control"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/gantt.tsx",
      "type": "registry:ui"
     }
    ],

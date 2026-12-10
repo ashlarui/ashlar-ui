@@ -17,6 +17,7 @@ import {
   startOfMonth,
   startOfWeek,
 } from "../lib/dates";
+import { tintStyle } from "../lib/tint";
 import { cn } from "../lib/utils";
 import { Button } from "./button";
 import { SegmentedControl } from "./segmented-control";
@@ -104,14 +105,8 @@ const VIEW_LABEL: Record<EventCalendarView, string> = { month: "Month", week: "W
 const DRAG_START = 4;
 const HOLD_MS = 350;
 
-/** Tinted background, solid edge, readable text for an event colour. */
-export function eventColorStyle(color: CalendarEvent["color"]): JSX.CSSProperties {
-  const c = typeof color === "string" ? color : `var(--chart-${Math.min(8, Math.max(1, color ?? 1))})`;
-  return {
-    "--event": c,
-    "background-color": `color-mix(in oklab, ${c} 16%, var(--card))`,
-  } as JSX.CSSProperties;
-}
+/** Tinted background and `--event` edge colour for an event; see lib/tint. */
+export const eventColorStyle = tintStyle;
 
 type Draft = { id: string; start: Date; end: Date; allDay: boolean };
 type Placed<T> = { event: T; top: number; height: number; col: number; cols: number; startsBefore: boolean; endsAfter: boolean };
@@ -769,7 +764,7 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
                             type="button"
                             data-event-id={event.id}
                             data-slot="event-calendar-event"
-                            style={{ "--event": eventColorStyle(event.color)["--event" as keyof JSX.CSSProperties] } as JSX.CSSProperties}
+                            style={{ "--event": tintStyle(event.color)["--event" as keyof JSX.CSSProperties] } as JSX.CSSProperties}
                             class="flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-start text-ui outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
                             onClick={(e) => click(event, e)}
                           >
