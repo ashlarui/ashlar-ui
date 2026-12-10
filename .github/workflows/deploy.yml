@@ -1,0 +1,39 @@
+name: Deploy docs
+
+# Builds the docs site and publishes it to Cloudflare Pages (project "ashlarui", ashlarui.pages.dev)
+# on every push to dev. Needs the CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID
+# secrets. The Pro checkout is private, so this build shows Pro pages with their placeholder.
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push replaces a queued one.
+concurrency:
+  group: deploy-docs
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # --branch names the Pages production branch, so a dev push updates ashlarui.pages.dev itself
+      # rather than a preview URL. Set the CF_PAGES_PRODUCTION_BRANCH variable if the project's
+      # production branch is not "main".
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/docs/dist --project-name=ashlarui --branch=${{ vars.CF_PAGES_PRODUCTION_BRANCH || 'main' }} --commit-hash=${{ github.sha }}
