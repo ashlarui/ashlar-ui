@@ -8,7 +8,7 @@ export default function CardInsetCode() {
         <span class="text-xs text-muted-foreground">pnpm</span>
       </CardFooter>
       <CardPanel class="px-4 font-mono text-xs">
-        pnpm dlx shadcn@latest add https://ashlarui.github.io/r/card.json
+        pnpm dlx shadcn@latest add https://ashlarui.pages.dev/r/card.json
       </CardPanel>
     </Card>
   );
