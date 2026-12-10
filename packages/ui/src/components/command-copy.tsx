@@ -118,7 +118,9 @@ export function CommandGroup(props: CommandGroupProps) {
   };
 
   // Restore the remembered tab and follow other groups that share the key.
+  const [hydrated, setHydrated] = createSignal(false, { ownedWrite: true });
   onSettled(() => {
+    setHydrated(true);
     const key = props.storageKey;
     if (!key) return;
     const stored = readStored(key, values());
@@ -142,6 +144,8 @@ export function CommandGroup(props: CommandGroupProps) {
     <Show when={active()}>
       <div
         data-slot="command-group"
+        data-storage-key={props.storageKey}
+        data-hydrated={hydrated() ? "" : undefined}
         class={cn("frame-xl frame-p-1.5 overflow-hidden bg-surface-sunken text-ui text-card-foreground shadow-border", props.class)}
         {...rest}
       >
@@ -152,6 +156,7 @@ export function CommandGroup(props: CommandGroupProps) {
                 {(item) => (
                   <KTabs.Trigger
                     value={item.value}
+                    data-value={item.value}
                     class="inline-flex h-7 shrink-0 cursor-pointer items-center rounded-inner px-3 font-mono text-ui-sm text-muted-foreground transition-colors duration-quick ease-ash outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-selected:bg-card data-selected:text-foreground data-selected:shadow-raised"
                   >
                     {item.label ?? item.value}
@@ -163,7 +168,8 @@ export function CommandGroup(props: CommandGroupProps) {
           </div>
           <For each={props.items}>
             {(item) => (
-              <KTabs.Content value={item.value} class="outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              // Every panel is in the page, so the head script can show the remembered one before hydration.
+              <KTabs.Content forceMount value={item.value} data-value={item.value} class="hidden outline-none focus-visible:ring-2 focus-visible:ring-ring data-selected:block">
                 <div class="flex min-h-11 items-center rounded-inner bg-card px-3.5 py-2 shadow-raised">
                   <Command command={item.command} prompt={props.prompt} />
                 </div>
@@ -212,4 +218,14 @@ export function PromptCopy(props: PromptCopyProps) {
       </div>
     </div>
   );
+}
+
+/**
+ * An inline script for the page `<head>` that shows the remembered tab of every CommandGroup with
+ * this `storageKey` before it hydrates, so the page never paints the default and then flips. It
+ * adds one style rule scoped to groups not yet hydrated, and only where the remembered value is
+ * one of the group's tabs. `<script is:inline set:html={commandGroupScript("package-manager")} />`
+ */
+export function commandGroupScript(storageKey: string) {
+  return `(function(){try{var k=${JSON.stringify(storageKey)},v=localStorage.getItem(k);if(!v)return;if(/["\\\\]/.test(v))return;var e=v;var g='[data-storage-key="'+k+'"]:not([data-hydrated]):has([role=tabpanel][data-value="'+e+'"]) ';var s=document.createElement("style");s.textContent=g+'[role=tabpanel]{display:none!important}'+g+'[role=tabpanel][data-value="'+e+'"]{display:block!important}'+g+'[role=tab][data-selected]{background:transparent!important;color:var(--color-muted-foreground)!important;box-shadow:none!important}'+g+'[role=tab][data-value="'+e+'"]{background:var(--color-card)!important;color:var(--color-foreground)!important;box-shadow:var(--shadow-raised)!important}';document.head.appendChild(s)}catch(_){}})()`;
 }

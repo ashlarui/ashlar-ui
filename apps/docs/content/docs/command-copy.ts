@@ -73,7 +73,7 @@ export default {
           name: "storageKey",
           type: "string",
           description:
-            "Remember the picked tab in localStorage under this key and keep groups with the same key in sync.",
+            "Remember the picked tab in localStorage under this key and keep groups with the same key in sync. Add `commandGroupScript(key)` as an inline script in the page `<head>` so the remembered tab shows before hydration instead of flipping to it.",
         },
         {
           name: "prompt",
