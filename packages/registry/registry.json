@@ -2770,6 +2770,26 @@
    }
   },
   {
+   "name": "auto-height",
+   "type": "registry:ui",
+   "title": "Auto Height",
+   "description": "A box that eases to the height of its content whenever that content changes.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/auto-height.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Motion"
+   }
+  },
+  {
    "name": "sortable-stack",
    "type": "registry:ui",
    "title": "Sortable Stack",
