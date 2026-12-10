@@ -2,7 +2,7 @@
 import Docs from "@/src/layouts/Docs.astro";
 import PageHeader from "@/components/astro/PageHeader.astro";
 import { Demo } from "@/components/docs/demo";
-import { demos } from "@/components/docs/demos";
+import { hasDemo } from "@/components/docs/demos";
 import { getGroups, getItems } from "@/lib/docs";
 import { fmt, getLocale, localize, ui } from "@/lib/i18n";
 
@@ -28,7 +28,7 @@ const t = ui(locale);
       <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {g.items.map((item) => (
           <article class="flex flex-col overflow-hidden rounded-xl bg-card shadow-raised">
-            {item.meta?.category === "Templates" && demos[item.name] ? (
+            {item.meta?.category === "Templates" && hasDemo(item.name) ? (
               <div class="pointer-events-none relative h-52 overflow-hidden" inert aria-hidden="true">
                 <div class="absolute start-0 top-0 h-[333.4%] w-[333.4%] origin-top-left scale-[0.3] p-6 rtl:origin-top-right">
                   <Demo client:visible id={item.name} pro={item.meta?.pro} />
