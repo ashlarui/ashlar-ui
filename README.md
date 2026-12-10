@@ -1,11 +1,8 @@
-<img src="assets/brand/ashlar-mark.svg" width="56" height="56" alt="" />
-
-# solid-ashlar
+# AshlarUI
 
 Dense, calm, accessible UI components for **SolidJS 2.0**, with design tokens you own.
 
-solid-ashlar is a SolidJS port of the design system of [PaneUI](https://github.com/taimatsuorg/paneui) (MIT).
-It follows the same principles:
+Principles:
 
 - **Open code.** A shadcn-compatible registry: copy components into your app and edit them, or import them from the workspace packages.
 - **Native desktop density.** 32px default controls, a 13px UI type scale, flat fills, no press scale.
@@ -17,33 +14,36 @@ It follows the same principles:
 
 | Package | Contents |
 | --- | --- |
-| `@solid-ashlar/tokens` | `globals.css` (theme tokens, utilities), `theme-accents.css`, `typeset.css`, `fonts.css` |
-| `@solid-ashlar/core` | Shared primitives (`ControlSizeContext`, `useControlSize`) |
-| `@solid-ashlar/ui` | Components (`button`, `segmented-control`, …) and libs (`cn`, motion presets) |
+| `@ashlar-ui/tokens` | `globals.css` (theme tokens, utilities), `theme-accents.css`, `typeset.css`, `fonts.css` |
+| `@ashlar-ui/core` | Shared primitives (`ControlSizeContext`, `useControlSize`) |
+| `@ashlar-ui/ui` | Components (`button`, `segmented-control`, …) and libs (`cn`, motion presets) |
 | `packages/registry` | `registry.json` for the shadcn CLI |
-| `apps/playground` | Vite playground |
+| `apps/docs` | Astro documentation site with live component pages |
 
 ## Development
+
+Start with [AGENTS.md](./AGENTS.md) and [docs/CONTRIBUTING.md](./docs/CONTRIBUTING.md).
 
 ```bash
 pnpm install
 pnpm typecheck
-pnpm --dir apps/playground dev   # http://localhost:5280
+pnpm dev        # docs site on http://localhost:4321
+pnpm build
 ```
 
 ## Usage
 
 ```css
 /* app.css */
-@import "@solid-ashlar/tokens/styles/globals.css";
-@source "../node_modules/@solid-ashlar/ui/src";
+@import "@ashlar-ui/tokens/styles/globals.css";
+@source "../node_modules/@ashlar-ui/ui/src";
 ```
 
 ```tsx
-import { Button } from "@solid-ashlar/ui/components/button";
-import { SegmentedControl } from "@solid-ashlar/ui/components/segmented-control";
+import { Button } from "@ashlar-ui/ui/components/button";
+import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
 ```
 
 ## License
 
-MIT. Includes design tokens and component designs adapted from PaneUI; see [NOTICE](./NOTICE).
+MIT. Third-party material and its licences are listed in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).

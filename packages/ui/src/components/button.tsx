@@ -1,13 +1,13 @@
 import type { JSX } from "@solidjs/web";
 import { omit } from "solid-js";
 import { cva, type VariantProps } from "class-variance-authority";
-import { useControlSize } from "@solid-ashlar/core/control-size";
+import { useControlSize } from "@ashlar-ui/core/control-size";
 import { cn } from "../lib/utils";
 
 // Native desktop density: 32px default, 13px label, flat fills, and hover changes only the fill.
 // No press scale, because native controls do not shrink. An icon marked data-icon="inline-start" or
 // "inline-end" takes 2px off that side's padding so the label and glyph look centred.
-// Ported from PaneUI's Button (MIT).
+
 export const buttonVariants = cva(
   "group/button relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-control text-ui font-medium whitespace-nowrap transition-[box-shadow,background-color,color,opacity] duration-150 ease-out outline-none select-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-64 aria-invalid:ring-2 aria-invalid:ring-destructive/30 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='opacity-'])]:opacity-80",
   {
