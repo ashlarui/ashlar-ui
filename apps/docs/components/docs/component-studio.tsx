@@ -122,7 +122,7 @@ export default function ComponentStudio(props: StudioProps) {
               data-framed={viewport() === "fit" ? undefined : ""}
               style={{ "max-width": VIEWPORTS[viewport()] }}
             >
-              <div class="p-8">
+              <div class="min-w-0 max-w-full p-8">
                 <Demo id={entry().key} />
               </div>
             </div>

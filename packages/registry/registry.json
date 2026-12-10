@@ -101,6 +101,18 @@
    ]
   },
   {
+   "name": "dates",
+   "type": "registry:lib",
+   "title": "Dates",
+   "description": "Local-time date helpers for the scheduling components.",
+   "files": [
+    {
+     "path": "packages/ui/src/lib/dates.ts",
+     "type": "registry:lib"
+    }
+   ]
+  },
+  {
    "name": "control-size",
    "type": "registry:lib",
    "title": "Control size",
@@ -886,6 +898,49 @@
    "files": [
     {
      "path": "packages/ui/src/components/data-table.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Data"
+   }
+  },
+  {
+   "name": "kanban",
+   "type": "registry:ui",
+   "title": "Kanban",
+   "description": "A board of columns with cards you drag, or move from the keyboard, between them.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/kanban.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Data"
+   }
+  },
+  {
+   "name": "event-calendar",
+   "type": "registry:ui",
+   "title": "Event Calendar",
+   "description": "Month, week, day and agenda views with drag to move, resize and create events.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "dates",
+    "button",
+    "segmented-control"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/event-calendar.tsx",
      "type": "registry:ui"
     }
    ],
