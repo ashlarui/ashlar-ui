@@ -1,10 +1,11 @@
 name: Deploy docs
 
-# Builds the docs site and publishes it to Cloudflare Pages (project "ashlarui", ashlarui.pages.dev)
-# on every push to dev. Needs the CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID
-# secrets. The Pro checkout is private, so this build shows Pro pages with their placeholder.
+# Builds the docs site and deploys it with Cloudflare's `cf` CLI as an assets-only Worker named
+# "ashlarui" (apps/docs/cloudflare.config.ts). Pull requests get a dry run with no credentials;
+# a push to dev deploys. The Pro checkout is private, so Pro pages show their placeholder.
 
 on:
+  pull_request:
   push:
     branches: [dev]
   workflow_dispatch:
@@ -12,14 +13,16 @@ on:
 permissions:
   contents: read
 
-# One deploy at a time; a newer push replaces a queued one.
+# One deploy at a time.
 concurrency:
-  group: deploy-docs
+  group: deploy-docs-${{ github.event_name == 'pull_request' && github.ref || 'dev' }}
   cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      CF_SEND_TELEMETRY: "false"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -28,12 +31,18 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # SITE_URL (a repository variable) sets canonical links, the sitemap and llms.txt;
+      # when unset, astro.config.mjs keeps its default.
       - run: pnpm build
-      # --branch names the Pages production branch, so a dev push updates ashlarui.pages.dev itself
-      # rather than a preview URL. Set the CF_PAGES_PRODUCTION_BRANCH variable if the project's
-      # production branch is not "main".
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy apps/docs/dist --project-name=ashlarui --branch=${{ vars.CF_PAGES_PRODUCTION_BRANCH || 'main' }} --commit-hash=${{ github.sha }}
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - name: Check the deployment (no credentials)
+        working-directory: apps/docs
+        run: pnpm exec cf deploy ./dist --dry-run
+      - name: Deploy
+        if: github.event_name != 'pull_request'
+        working-directory: apps/docs
+        run: pnpm exec cf deploy ./dist
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
