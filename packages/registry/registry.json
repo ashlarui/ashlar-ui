@@ -2790,6 +2790,30 @@
    }
   },
   {
+   "name": "pinned-list",
+   "type": "registry:ui",
+   "title": "Pinned List",
+   "description": "A list with a pinned section on top; pinned items glide into it and back.",
+   "dependencies": [
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion",
+    "icons"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/pinned-list.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Motion"
+   }
+  },
+  {
    "name": "sortable-stack",
    "type": "registry:ui",
    "title": "Sortable Stack",
