@@ -18,7 +18,7 @@ pnpm dev        # docs site on http://localhost:4321 (keep one instance running)
 | Refactor | `refactor/<slug>` | `dev` |
 | Docs, chore, tests | `<type>/<slug>` | `dev` |
 | Hotfix | `hotfix/<slug>` | `main` (merge into `main` and `dev`) |
-| Release | `dev` → `main` PR | `main` |
+| Release | `dev` → `main` PR, merge commit ([`RELEASING.md`](RELEASING.md)) | `main` |
 
 One branch, one kind. Never commit or push directly to `main`.
 
