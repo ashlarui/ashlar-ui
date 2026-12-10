@@ -18,5 +18,6 @@ Each item can be checked mechanically. Cite the decision a finding breaks.
 - [ ] Payment and licence code goes through Stripe Managed Payments and Komori, and `/r/pro/*` checks the key signature and revocation list without calling Komori per request (`D-017`).
 - [ ] Pro source reaches the browser only from the Worker for a signed-in entitled buyer, with `private, no-store`; entitlement writes are idempotent; licence-key claim exists on `/account` (`D-018`).
 - [ ] No login, licence or gating code in this repository, and docs do not describe how keys are checked or revoked; templates ship from their own private repositories, never `ashlar-ui-pro` (`D-019`).
+- [ ] Release changes follow `D-020`: squash into `dev`, merge commit into `main`, version only in the `vX.Y.Z` tag, one set of notes for changelog, GitHub release and tag, and production deploys only from `main`.
 - [ ] New components have a registry item, a demo, a `content/docs/<name>.ts` page, and keyboard support.
 - [ ] `pnpm typecheck && pnpm build` pass; visual changes come with light and dark screenshots.
