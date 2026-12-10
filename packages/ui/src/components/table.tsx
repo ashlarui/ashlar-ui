@@ -414,6 +414,8 @@ export function Table<T>(props: TableProps<T>) {
 
   const [widthOverrides, setWidthOverrides] = createSignal<Record<string, number>>({});
   const [viewportWidth, setViewportWidth] = createSignal(0);
+  /** Thickness of a classic (space-taking) horizontal scrollbar; 0 with overlay scrollbars or no overflow. */
+  const [scrollbarX, setScrollbarX] = createSignal(0);
   const [isRtl, setIsRtl] = createSignal(false);
 
   onSettled(() => {
@@ -421,6 +423,7 @@ export function Table<T>(props: TableProps<T>) {
     if (!el) return;
     const update = () => {
       setViewportWidth(el.clientWidth);
+      setScrollbarX(Math.max(0, el.offsetHeight - el.clientHeight));
       setIsRtl(getComputedStyle(el).direction === "rtl");
       const offset = Math.abs(el.scrollLeft);
       const max = Math.max(0, el.scrollWidth - el.clientWidth);
@@ -1066,7 +1069,8 @@ export function Table<T>(props: TableProps<T>) {
         "[--table-bg:var(--card)] [--table-head-bg:color-mix(in_oklab,var(--foreground)_3.5%,var(--table-bg))] [--table-hover:color-mix(in_oklab,var(--foreground)_3%,var(--table-bg))] [--table-selected:color-mix(in_oklab,var(--foreground)_6%,var(--table-bg))] [--table-selected-hover:color-mix(in_oklab,var(--foreground)_9%,var(--table-bg))]",
         props.class,
       )}
-      style={{ height: px(height()) }}
+      // The scrollbar sits inside the box, so grow by its thickness to keep `height` for header and rows.
+      style={{ height: px(height() + scrollbarX()) }}
     >
       <div
         ref={scroller}
