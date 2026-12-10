@@ -125,6 +125,21 @@
    ]
   },
   {
+   "name": "recurrence",
+   "type": "registry:lib",
+   "title": "Recurrence",
+   "description": "Repeating-event rules: daily, weekly, monthly and yearly.",
+   "registryDependencies": [
+    "dates"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/lib/recurrence.ts",
+     "type": "registry:lib"
+    }
+   ]
+  },
+  {
    "name": "control-size",
    "type": "registry:lib",
    "title": "Control size",
@@ -947,6 +962,7 @@
     "utils",
     "icons",
     "dates",
+    "recurrence",
     "tint",
     "button",
     "segmented-control"

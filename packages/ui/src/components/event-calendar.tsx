@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import { For, Show, createEffect, createMemo, createSignal, createUniqueId, flush, onCleanup, onSettled, untrack } from "solid-js";
-import { ChevronLeftIcon, ChevronRightIcon } from "../icons";
+import { ChevronLeftIcon, ChevronRightIcon, RefreshIcon } from "../icons";
 import {
   addDays,
   addMinutes,
@@ -17,6 +17,7 @@ import {
   startOfMonth,
   startOfWeek,
 } from "../lib/dates";
+import { describeRecurrence, expandRecurrence, shiftLike, shiftRecurrence, type Recurrence } from "../lib/recurrence";
 import { tintStyle } from "../lib/tint";
 import { cn } from "../lib/utils";
 import { Button } from "./button";
@@ -47,6 +48,10 @@ export type CalendarEvent = {
   /** 1–8 for the chart palette, or any CSS colour. Default 1. */
   color?: number | string;
   location?: string;
+  /** Repeat the event; drag or move any occurrence to shift the whole series. */
+  recurrence?: Recurrence;
+  /** Set by the calendar on the occurrences it passes to callbacks: the series' id. */
+  occurrenceOf?: string;
 };
 
 export type EventCalendarView = "month" | "week" | "day" | "agenda";
@@ -108,7 +113,10 @@ const HOLD_MS = 350;
 /** Tinted background and `--event` edge colour for an event; see lib/tint. */
 export const eventColorStyle = tintStyle;
 
-type Draft = { id: string; start: Date; end: Date; allDay: boolean };
+type Draft = { id: string; start: Date; end: Date; allDay: boolean; recurrence?: Recurrence };
+
+/** The series an event or occurrence belongs to. */
+const seriesId = (e: CalendarEvent) => e.occurrenceOf ?? e.id;
 type Placed<T> = { event: T; top: number; height: number; col: number; cols: number; startsBefore: boolean; endsAfter: boolean };
 
 /** Side-by-side columns for overlapping timed events in one day. */
@@ -182,23 +190,12 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
   const shown = createMemo(() => {
     const d = draft();
     if (!d) return events();
-    return events().map((e) => (e.id === d.id ? ({ ...e, start: d.start, end: d.end, allDay: d.allDay } as T) : e));
+    return events().map((e) => (e.id === d.id ? ({ ...e, start: d.start, end: d.end, allDay: d.allDay, recurrence: d.recurrence } as T) : e));
   });
 
   const isAllDayRow = (e: CalendarEvent) => !!e.allDay || diffDays(e.start, lastDayOf(e.start, e.end)) > 0;
 
-  /** Events touching each day, by day key, in start order. */
-  const byDay = createMemo(() => {
-    const map = new Map<string, T[]>();
-    const sorted = [...shown()].sort((a, b) => +a.start - +b.start || +b.end - +a.end);
-    for (const e of sorted) for (const d of eachDay(e.start, lastDayOf(e.start, e.end))) {
-      const k = dayKey(d);
-      const list = map.get(k);
-      if (list) list.push(e);
-      else map.set(k, [e]);
-    }
-    return map;
-  });
+
 
   /* range ------------------------------------------------------------------------------------- */
 
@@ -210,12 +207,43 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
     const first = startOfWeek(startOfMonth(date()), ws());
     return eachDay(first, addDays(first, 41));
   });
+  /** Shown events with repeating ones expanded into the occurrences in view. */
+  const expanded = createMemo(() => {
+    const list = days();
+    const from = list[0];
+    const to = addDays(list[list.length - 1], 1);
+    const out: T[] = [];
+    for (const e of shown()) {
+      if (!e.recurrence) {
+        out.push(e);
+        continue;
+      }
+      for (const o of expandRecurrence(e.start, e.end, e.recurrence, from, to))
+        out.push({ ...e, id: `${e.id}#${o.index}`, start: o.start, end: o.end, occurrenceOf: e.id } as T);
+    }
+    return out;
+  });
+  /** Events touching each day, by day key, in start order. */
+  const byDay = createMemo(() => {
+    const map = new Map<string, T[]>();
+    const sorted = [...expanded()].sort((a, b) => +a.start - +b.start || +b.end - +a.end);
+    for (const e of sorted) for (const d of eachDay(e.start, lastDayOf(e.start, e.end))) {
+      const k = dayKey(d);
+      const list = map.get(k);
+      if (list) list.push(e);
+      else map.set(k, [e]);
+    }
+    return map;
+  });
+
 
   const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale(), o);
   const timeFmt = createMemo(() => fmt({ hour: "numeric", minute: "2-digit" }));
   const hourFmt = createMemo(() => fmt({ hour: "numeric" }));
   const time = (d: Date) => timeFmt().format(d);
   const range = (e: CalendarEvent) => (e.allDay ? "All day" : `${time(e.start)} – ${time(e.end)}`);
+  const eventLabel = (e: CalendarEvent) =>
+    `${e.title}, ${range(e)}${e.recurrence ? `, ${describeRecurrence(e.recurrence, locale()).replace(/^E/, "e")}` : ""}`;
   const dayLabel = (d: Date) => fmt({ weekday: "long", month: "long", day: "numeric" }).format(d);
 
   const title = createMemo(() => {
@@ -244,16 +272,31 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
 
   /* committing --------------------------------------------------------------------------------- */
 
-  const commit = (id: string, start: Date, end: Date, allDay: boolean, resized = false) => {
+  /** Where `event` (or the series behind an occurrence) goes when the shown event moves to these times. */
+  const place = (event: T, start: Date, end: Date, allDay: boolean): Draft => {
+    const series = event.occurrenceOf ? events().find((e) => e.id === event.occurrenceOf) : undefined;
+    if (!series) return { id: event.id, start, end, allDay, recurrence: event.recurrence };
+    return {
+      id: series.id,
+      start: shiftLike(series.start, event.start, start),
+      end: shiftLike(series.end, event.end, end),
+      allDay,
+      recurrence: series.recurrence && shiftRecurrence(series.recurrence, diffDays(event.start, start)),
+    };
+  };
+
+  const commit = (d: Draft, resized = false) => {
+    const { id, start, end, allDay } = d;
     const event = events().find((e) => e.id === id);
     if (!event) return false;
     if (+event.start === +start && +event.end === +end && !!event.allDay === allDay) return false;
-    const next = events().map((e) => (e.id === id ? ({ ...e, start, end, allDay } as T) : e));
+    const next = events().map((e) => (e.id === id ? ({ ...e, start, end, allDay, ...(e.recurrence ? { recurrence: d.recurrence } : {}) } as T) : e));
     if (props.events === undefined) setOwnEvents(next);
     props.onEventsChange?.(next);
     props.onEventChange?.({ event, start, end, allDay });
     const when = allDay ? fmt({ weekday: "short", month: "short", day: "numeric" }).format(start) : `${fmt({ weekday: "short" }).format(start)} ${time(start)} – ${time(end)}`;
-    setAnnouncement(resized ? `${event.title} now ${when}` : `${event.title} moved to ${when}`);
+    const name = event.recurrence ? `${event.title}, every occurrence,` : event.title;
+    setAnnouncement(resized ? `${name} now ${when}` : `${name} moved to ${when}`);
     return true;
   };
 
@@ -352,19 +395,19 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
         if (mode === "resize") {
           const end = addMinutes(event.end, minutes);
           const min = addMinutes(event.start, step());
-          setDraft({ id: event.id, start: event.start, end: end < min ? min : end, allDay: false });
+          setDraft(place(event, event.start, end < min ? min : end, false));
           return;
         }
         const cell = dayAt(x, y);
         if (cell?.dataset.timed !== undefined) dayOffset = diffDays(originDay, fromDayKey(cell.dataset.day!));
         const start = addDays(addMinutes(event.start, minutes), dayOffset);
-        setDraft({ id: event.id, start, end: new Date(+start + duration), allDay: false });
+        setDraft(place(event, start, new Date(+start + duration), false));
       },
       onEnd: (cancelled, moved) => {
         const d = draft();
         setDraft(null);
         if (!moved || cancelled || !d) return;
-        commit(event.id, d.start, d.end, false, mode === "resize");
+        commit(d, mode === "resize");
       },
     });
   };
@@ -378,13 +421,13 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
         const cell = dayAt(x, y);
         if (!cell || cell.dataset.timed !== undefined) return;
         const offset = diffDays(fromDayKey(fromDay), fromDayKey(cell.dataset.day!));
-        setDraft({ id: event.id, start: addDays(event.start, offset), end: addDays(event.end, offset), allDay: !!event.allDay });
+        setDraft(place(event, addDays(event.start, offset), addDays(event.end, offset), !!event.allDay));
       },
       onEnd: (cancelled, moved) => {
         const d = draft();
         setDraft(null);
         if (!moved || cancelled || !d) return;
-        commit(event.id, d.start, d.end, d.allDay);
+        commit(d);
       },
     });
   };
@@ -443,7 +486,7 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
       }
     } else return;
     e.preventDefault();
-    if (commit(event.id, start, end, !!event.allDay, resized)) refocus(event.id);
+    if (commit(place(event, start, end, !!event.allDay), resized)) refocus(event.id);
   };
 
   const click = (event: T, e: MouseEvent) => {
@@ -460,8 +503,8 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
         type="button"
         data-event-id={p.event.id}
         data-slot="event-calendar-event"
-        data-dragging={draft()?.id === p.event.id ? "" : undefined}
-        aria-label={`${p.event.title}, ${range(p.event)}`}
+        data-dragging={draft()?.id === seriesId(p.event) ? "" : undefined}
+        aria-label={eventLabel(p.event)}
         aria-describedby={editable() ? instructions : undefined}
         style={eventColorStyle(p.event.color)}
         class={cn(
@@ -479,6 +522,9 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
               <span class="shrink-0 text-muted-foreground tabular-nums">{time(p.event.start)}</span>
             </Show>
             <span class="min-w-0 truncate font-medium">{p.event.title}</span>
+            <Show when={p.event.recurrence}>
+              <RefreshIcon class="ms-auto size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
+            </Show>
           </>
         }>
           {props.renderEvent!(p.event, view())}
@@ -511,7 +557,7 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
                         aria-label={dayLabel(day)}
                         data-day={dayKey(day)}
                         data-outside={outside() ? "" : undefined}
-                        data-drop={draft() && list().some((e) => e.id === draft()!.id) ? "" : undefined}
+                        data-drop={draft() && list().some((e) => seriesId(e) === draft()!.id) ? "" : undefined}
                         class="flex min-h-0 min-w-0 flex-col gap-0.5 overflow-hidden border-e border-border-subtle p-1 transition-colors duration-quick last:border-e-0 data-drop:bg-muted/60 data-outside:bg-muted/30"
                         onClick={(e) => {
                           if (e.target !== e.currentTarget || !props.onSelectSlot || props.readOnly) return;
@@ -658,8 +704,8 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
                           type="button"
                           data-event-id={p.event.id}
                           data-slot="event-calendar-event"
-                          data-dragging={draft()?.id === p.event.id ? "" : undefined}
-                          aria-label={`${p.event.title}, ${range(p.event)}`}
+                          data-dragging={draft()?.id === seriesId(p.event) ? "" : undefined}
+                          aria-label={eventLabel(p.event)}
                           aria-describedby={editable() ? instructions : undefined}
                           style={{
                             ...eventColorStyle(p.event.color),
@@ -682,7 +728,12 @@ export function EventCalendar<T extends CalendarEvent>(props: EventCalendarProps
                         >
                           <Show when={props.renderEvent} fallback={
                             <>
-                              <span class="truncate font-medium">{p.event.title}</span>
+                              <span class="flex min-w-0 items-center gap-1 font-medium">
+                                <span class="truncate">{p.event.title}</span>
+                                <Show when={p.event.recurrence}>
+                                  <RefreshIcon class="size-3 shrink-0 text-muted-foreground" aria-hidden="true" />
+                                </Show>
+                              </span>
                               <Show when={p.height >= 34}>
                                 <span class="truncate text-muted-foreground tabular-nums">{range(p.event)}</span>
                               </Show>

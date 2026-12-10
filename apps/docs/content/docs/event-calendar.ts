@@ -14,14 +14,21 @@ export default {
     "Alt and the arrow keys move the focused event; Alt, Shift and Up or Down change its length. Each change is announced and focus stays on the event.",
     "Day numbers and headers are buttons that open that day.",
     "On touch, an event moves only after a short hold, so the grid still scrolls under a finger.",
+    "Repeating events say how they repeat in their name, and moving one announces that every occurrence moved.",
   ],
   usage: {
     imports: `import { EventCalendar } from "@/components/ui/event-calendar"`,
     code: `<EventCalendar events={events()} onEventsChange={setEvents} onSelectSlot={openNewEvent} />`,
   },
   examples: [
-    { id: "month", title: "Month", description: "Month and agenda only. Drag a chip to another day; busy days collapse into +N more." },
+    { id: "month", title: "Month", description: "Month and agenda only, with a monthly and a fortnightly series. Drag a chip to another day; busy days collapse into +N more." },
     { id: "read-only", title: "Read Only", description: "A single room's day, with working hours only." },
+  ],
+  notes: [
+    {
+      title: "Repeating events",
+      body: "Give an event `recurrence: { freq, interval?, byWeekday?, count?, until?, exceptions? }`: daily, weekly (on chosen weekdays), monthly or yearly on the same date; months without that date are skipped. Dragging or moving any occurrence shifts the whole series, and a weekly rule's weekdays move with it. Callbacks receive occurrences with `occurrenceOf` set to the series id, while `onEventsChange` returns the series itself. To cancel one occurrence, add its date to `exceptions`.",
+    },
   ],
   keyboard: [
     { keys: "Enter", action: "Open the focused event" },
@@ -34,7 +41,7 @@ export default {
     {
       name: "EventCalendar",
       props: [
-        { name: "events", type: "T[]", description: "Each with id, title, start, end, and optional allDay, color (1–8 or a CSS colour) and location." },
+        { name: "events", type: "T[]", description: "Each with id, title, start, end, and optional allDay, color (1–8 or a CSS colour), location and recurrence." },
         { name: "defaultEvents", type: "T[]" },
         { name: "onEventsChange", type: "(events: T[]) => void", description: "The whole list after a move or resize." },
         { name: "onEventChange", type: "(change: EventChange<T>) => void", description: "The single change: the event as it was and its new start, end and allDay." },

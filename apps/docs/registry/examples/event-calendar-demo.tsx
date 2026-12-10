@@ -9,7 +9,7 @@ const at = (day: number, h: number, m = 0) => {
 
 export default function EventCalendarDemo() {
   const [events, setEvents] = createSignal<CalendarEvent[]>([
-    { id: "1", title: "Team standup", start: at(1, 9), end: at(1, 9, 30), color: 1 },
+    { id: "1", title: "Team standup", start: at(1, 9), end: at(1, 9, 30), color: 1, recurrence: { freq: "weekly", byWeekday: [1, 2, 3, 4, 5] } },
     { id: "2", title: "Design review", start: at(1, 11), end: at(1, 12, 30), color: 3, location: "Room 4B" },
     { id: "3", title: "Lunch with Priya", start: at(2, 12, 30), end: at(2, 13, 30), color: 5 },
     { id: "4", title: "Quarterly planning", start: at(3, 10), end: at(3, 13), color: 2, location: "Main hall" },
