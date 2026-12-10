@@ -4862,6 +4862,38 @@
    "meta": {
     "category": "Forms"
    }
+  },
+  {
+   "name": "auth-split",
+   "type": "registry:block",
+   "title": "Auth Split",
+   "description": "A sign-in screen with a live product panel, plus sign-up, password reset and two-step code views.",
+   "dependencies": [],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "alert",
+    "badge",
+    "button",
+    "candlestick-chart",
+    "field",
+    "input",
+    "input-otp",
+    "light-rays",
+    "password-input",
+    "separator",
+    "stat-card"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/auth-split.tsx",
+     "type": "registry:block",
+     "target": "components/ui/auth-split.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Blocks"
+   }
   }
  ]
 }

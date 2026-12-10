@@ -50,9 +50,42 @@ export function StatCardLabel(props: JSX.HTMLAttributes<HTMLDivElement>) {
   );
 }
 
-export function StatCardValue(props: JSX.HTMLAttributes<HTMLDivElement>) {
-  const rest = omit(props, "class");
-  return <div data-slot="stat-card-value" class={cn("truncate text-2xl leading-tight font-semibold tracking-tight tabular-nums", props.class)} {...rest} />;
+export type StatCardValueProps = JSX.HTMLAttributes<HTMLDivElement> & {
+  /** `hero` is the one headline number on a card: larger, tighter and centred in the space left. Default `default`. */
+  size?: "default" | "lg" | "hero";
+  /**
+   * Colours a signed amount by its sign, for values where the sign is the meaning (P&L, net flow).
+   * Leave it off for counts and totals: their change belongs in `StatCardDelta`. A hero value also gets a soft halo.
+   */
+  tone?: "positive" | "negative";
+};
+
+const valueSize = {
+  default: "text-2xl leading-tight tracking-tight",
+  lg: "text-[2.375rem] leading-none tracking-[-0.03em]",
+  hero: "my-auto self-center py-2 text-center text-[2.6875rem] leading-none tracking-[-0.04em]",
+};
+
+export function StatCardValue(props: StatCardValueProps) {
+  const rest = omit(props, "class", "size", "tone");
+  const size = () => props.size ?? "default";
+  return (
+    <div
+      data-slot="stat-card-value"
+      data-size={size()}
+      data-tone={props.tone}
+      class={cn(
+        "truncate font-semibold tabular-nums",
+        valueSize[size()],
+        props.tone === "positive" && "text-success-text",
+        props.tone === "negative" && "text-destructive-text",
+        size() === "hero" && props.tone === "positive" && "drop-shadow-[0_0_28px_color-mix(in_oklab,var(--success)_35%,transparent)]",
+        size() === "hero" && props.tone === "negative" && "drop-shadow-[0_0_28px_color-mix(in_oklab,var(--destructive)_30%,transparent)]",
+        props.class,
+      )}
+      {...rest}
+    />
+  );
 }
 
 export type StatCardDeltaProps = Omit<BadgeProps, "children" | "variant" | "count"> & {
