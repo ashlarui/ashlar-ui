@@ -32,9 +32,9 @@ const proAliases = HAS_PRO
     ]
   : [];
 
-// Static site served at the domain root. BASE_PATH supports subpath previews (e.g. GitHub Pages).
+// Static site served at the domain root (https://ashlarui.com). BASE_PATH supports subpath previews (e.g. GitHub Pages).
 export default defineConfig({
-  site: process.env.SITE_URL || "https://ashlarui.pages.dev",
+  site: process.env.SITE_URL || "https://ashlarui.com",
   base: process.env.BASE_PATH || "/",
   trailingSlash: "always",
   build: { format: "directory" },

@@ -32,6 +32,10 @@ import { SITE } from "@/lib/site";
   Each command copies the component, and the libs it depends on, into your project.
 
   <Pm command={`pnpm dlx shadcn@latest add ${SITE}/r/segmented-control.json`} />
+
+  <Callout title="Existing files with the same name">
+    Components install as lowercase files in `components/ui` (`dialog.tsx`, `drawer.tsx`). On macOS and Windows a file of yours that differs only in case, such as `Dialog.tsx`, is the same file, and `--overwrite` replaces it. Rename or move your own copy first.
+  </Callout>
 </Step>
 <Step title="Use them">
   Import from the path your `components.json` aliases point to.

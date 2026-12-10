@@ -1,7 +1,10 @@
 import type { ComponentDoc } from "@/lib/doc-types";
 
 export default {
-  whenToUse: ["A row of KPIs at the top of a dashboard."],
+  whenToUse: [
+    "A row of KPIs at the top of a dashboard.",
+    "A headline result, such as a period's net P&L, with `size=\"hero\"`.",
+  ],
   whenNotToUse: [
     "A full chart: use the chart components.",
     "A quota: use `UsageMeter`.",
@@ -23,6 +26,7 @@ export default {
   examples: [
     { id: "row", title: "A row of KPIs", description: "Four cards across, the usual top of a dashboard." },
     { id: "sparkline", title: "Sparkline only", description: "Drop the delta when the trend line says enough." },
+    { id: "hero", title: "Hero number", description: "One headline value per card, larger and centred; `tone` colours a signed amount like P&L." },
     { id: "live", title: "Your own data", description: "Values are plain props, so a signal or a query result drives them directly." },
   ],
   api: [
@@ -40,7 +44,19 @@ export default {
     },
     {
       name: "StatCardValue",
-      props: [],
+      props: [
+        {
+          name: "size",
+          type: '"default" | "lg" | "hero"',
+          default: '"default"',
+          description: "`lg` for a tile's single number; `hero` for the one headline number on a card, centred in the space left.",
+        },
+        {
+          name: "tone",
+          type: '"positive" | "negative"',
+          description: "Colours a signed amount by its sign (P&L, net flow). Leave it off for counts and totals; their change goes in the delta. A hero value also gets a soft halo.",
+        },
+      ],
     },
     {
       name: "StatCardDelta",
