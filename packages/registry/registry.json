@@ -8,6 +8,9 @@
    "type": "registry:style",
    "title": "Theme",
    "description": "Shared design tokens for every component: neutral surfaces, translucent fills, ten accent roles, status colours, chart palette, shadows and concentric radii.",
+   "dependencies": [
+    "tw-animate-css"
+   ],
    "files": [
     {
      "path": "packages/tokens/styles/globals.css",
@@ -18,11 +21,6 @@
      "path": "packages/tokens/styles/theme-accents.css",
      "type": "registry:file",
      "target": "src/styles/ashlar/theme-accents.css"
-    },
-    {
-     "path": "packages/tokens/styles/strict-tokens.css",
-     "type": "registry:file",
-     "target": "src/styles/ashlar/strict-tokens.css"
     },
     {
      "path": "packages/tokens/styles/typeset.css",
@@ -1012,6 +1010,11 @@
     "d3-array",
     "motion"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1065,6 +1068,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1095,6 +1103,11 @@
     "d3-scale",
     "d3-shape",
     "d3-array"
+   ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
    ],
    "registryDependencies": [
     "theme",
@@ -1128,6 +1141,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1158,6 +1176,11 @@
     "d3-scale",
     "d3-shape",
     "d3-array"
+   ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
    ],
    "registryDependencies": [
     "theme",
@@ -1192,6 +1215,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1218,6 +1246,11 @@
     "d3-scale",
     "d3-shape",
     "d3-array"
+   ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
    ],
    "registryDependencies": [
     "theme",
@@ -1249,6 +1282,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1275,6 +1313,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1300,6 +1343,11 @@
     "d3-scale",
     "d3-shape",
     "d3-array"
+   ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
    ],
    "registryDependencies": [
     "theme",
@@ -1328,6 +1376,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1353,6 +1406,11 @@
     "d3-scale",
     "d3-shape",
     "d3-array"
+   ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
    ],
    "registryDependencies": [
     "theme",
@@ -1380,6 +1438,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1405,6 +1468,11 @@
     "d3-scale",
     "d3-shape",
     "d3-array"
+   ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
    ],
    "registryDependencies": [
     "theme",
@@ -1433,6 +1501,11 @@
     "d3-scale",
     "d3-shape",
     "d3-array"
+   ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
    ],
    "registryDependencies": [
     "theme",
@@ -1465,6 +1538,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1491,6 +1569,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1516,6 +1599,11 @@
     "d3-scale",
     "d3-shape",
     "d3-array"
+   ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
    ],
    "registryDependencies": [
     "theme",
@@ -1544,6 +1632,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1571,6 +1664,12 @@
     "d3-array",
     "d3-sankey"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array",
+    "@types/d3-sankey"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1596,6 +1695,11 @@
     "d3-scale",
     "d3-shape",
     "d3-array"
+   ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
    ],
    "registryDependencies": [
     "theme",
@@ -1623,6 +1727,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1649,6 +1758,11 @@
     "d3-shape",
     "d3-array"
    ],
+   "devDependencies": [
+    "@types/d3-scale",
+    "@types/d3-shape",
+    "@types/d3-array"
+   ],
    "registryDependencies": [
     "theme",
     "utils",
@@ -1674,6 +1788,10 @@
    "description": "Shades regions on a map by a value, with optional markers and zoom.",
    "dependencies": [
     "d3-geo"
+   ],
+   "devDependencies": [
+    "@types/d3-geo",
+    "@types/geojson"
    ],
    "registryDependencies": [
     "theme",
