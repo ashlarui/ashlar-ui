@@ -22,6 +22,8 @@ export type StudioProps = {
   entries: StudioEntry[];
   /** Static Usage view rendered by Astro (install, usage, code, API, notes), passed as a named slot. */
   usage?: JSX.Element;
+  /** A Pro item (D-011): its stage shows a placeholder when the Pro checkout wasn't in the build. */
+  pro?: boolean;
   locale?: Locale;
 };
 
@@ -123,7 +125,7 @@ export default function ComponentStudio(props: StudioProps) {
               style={{ "max-width": VIEWPORTS[viewport()] }}
             >
               <div class="min-w-0 max-w-full p-8">
-                <Demo id={entry().key} />
+                <Demo id={entry().key} pro={props.pro} />
               </div>
             </div>
           </div>
@@ -183,12 +185,14 @@ export default function ComponentStudio(props: StudioProps) {
             </Show>
             {copied() === "share" ? t.linkCopied : t.share}
           </Button>
-          <Button onClick={() => copy(props.install, "install")}>
-            <Show when={copied() === "install"} fallback={<CopyIcon data-icon="inline-start" />}>
-              <CheckIcon data-icon="inline-start" />
-            </Show>
-            {copied() === "install" ? t.copied : t.copyInstall}
-          </Button>
+          <Show when={props.install}>
+            <Button onClick={() => copy(props.install, "install")}>
+              <Show when={copied() === "install"} fallback={<CopyIcon data-icon="inline-start" />}>
+                <CheckIcon data-icon="inline-start" />
+              </Show>
+              {copied() === "install" ? t.copied : t.copyInstall}
+            </Button>
+          </Show>
         </div>
       </aside>
     </div>

@@ -5,6 +5,9 @@
 @source "../../../../packages/ui/src";
 @source "../../components";
 @source "../../registry";
+/* The private Pro checkout, when it sits beside this repo (CI and local); ignored when missing. */
+@source "../../../../../ashlar-ui-pro/src";
+@source "../../../../../ashlar-ui-pro/examples";
 
 /* Highlighted code: Shiki emits both themes as CSS variables; pick one per mode. */
 .shiki,

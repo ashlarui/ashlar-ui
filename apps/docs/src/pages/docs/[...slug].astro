@@ -19,6 +19,7 @@ import { demoPath, readSource } from "@/lib/source";
 import { withBase } from "@/lib/url";
 import { getLocale, localize, ui } from "@/lib/i18n";
 import { docPaths } from "@/lib/doc-paths";
+import { docFor } from "@/lib/doc-content";
 
 export function getStaticPaths() {
   return docPaths();
@@ -30,22 +31,24 @@ const t = ui(locale);
 const slug = Astro.params.slug ?? "index";
 const guide = guides.find((g) => g.slug === slug);
 const item = guide ? undefined : getItem(slug);
-const docs = import.meta.glob<{ default: ComponentDoc }>("../../../content/docs/*.ts", { eager: true });
-const doc = item ? docs[`../../../content/docs/${item.name}.ts`]?.default : undefined;
+const doc = item ? docFor(item.name) : undefined;
+/* A Pro item's source stays in the private repo: no code, install command or example source here (D-011). */
+const pro = !!item?.meta?.pro;
+const src = (path: string) => (pro ? "" : readSource(path).trim());
 
 const entries: StudioEntry[] = item
   ? [
-      { key: item.name, title: t.defaultExample, source: readSource(demoPath(item.name)).trim() },
+      { key: item.name, title: t.defaultExample, source: src(demoPath(item.name)) },
       ...(doc?.examples ?? []).map((ex) => ({
         key: `${item.name}/${ex.id}`,
         title: ex.title,
         description: ex.description,
-        source: readSource(demoPath(item.name, ex.id)).trim(),
+        source: src(demoPath(item.name, ex.id)),
       })),
     ]
   : [];
 const files = item ? item.files.map((f) => ({ path: f.path.split("/").pop()!, source: readSource(f.path) })) : [];
-const install = item ? `pnpm dlx shadcn@latest add ${SITE}/r/${item.name}.json` : "";
+const install = item && !pro ? `pnpm dlx shadcn@latest add ${SITE}/r/${item.name}.json` : "";
 const Content = guide?.default;
 const category = item?.meta?.category ?? "Display";
 const RTL_CATEGORIES = new Set(["Forms", "Navigation", "Overlays", "Data"]);
@@ -87,22 +90,24 @@ const toc = doc
           markdownUrl={withBase(`/docs/${item.name}.md`)}
           pageUrl={`${SITE}/docs/${item.name}/`}
           entries={entries}
+          pro={pro}
           locale={locale}
         >
           <div slot="usage" class="flex flex-col">
-            <UsageSection id="install" title={t.install} open>
+            {!pro && <UsageSection id="install" title={t.install} open>
               <PmCommand client:visible command={install} />
               {item.dependencies?.length ? (
                 <p class="text-ui-sm text-muted-foreground">{t.alsoInstalls} {item.dependencies.map((d, i) => <>{i > 0 && ", "}<code class="font-mono">{d}</code></>)}.</p>
               ) : null}
-            </UsageSection>
+            </UsageSection>}
             {doc && (
               <UsageSection id="usage" title={t.usage} open>
                 <Code code={doc.usage.imports} />
                 <Code code={doc.usage.code} />
               </UsageSection>
             )}
-            <UsageSection id="code" title={t.code}>
+            <UsageSection id="code" title={t.code} open={pro}>
+              {pro && <p class="text-ui text-muted-foreground"><span class="font-medium text-foreground">{t.getPro}.</span> {t.proCode}</p>}
               {files.map((f) => <Code title={f.path} code={f.source} lang={f.path.endsWith(".css") ? "css" : f.path.endsWith(".ts") ? "ts" : "tsx"} lineNumbers />)}
             </UsageSection>
             {doc?.composition && (
@@ -153,9 +158,9 @@ const toc = doc
                 <h3 class="text-lg font-medium">{ex.title}</h3>
                 {ex.description && <p class="text-ui text-muted-foreground" set:html={inline(ex.description)} />}
                 <div class="flex min-h-40 items-center justify-center rounded-xl bg-card p-8 shadow-raised">
-                  <Demo client:visible id={`${item.name}/${ex.id}`} />
+                  <Demo client:visible id={`${item.name}/${ex.id}`} pro={pro} />
                 </div>
-                <Code title="example.tsx" code={readSource(demoPath(item.name, ex.id))} />
+                {!pro && <Code title="example.tsx" code={readSource(demoPath(item.name, ex.id))} />}
               </div>
             ))}
           </section>
@@ -166,7 +171,7 @@ const toc = doc
             <h2 class="text-xl font-semibold tracking-tight">{t.rtl}</h2>
             <p class="text-ui text-muted-foreground" set:html={inline(t.rtlNote)} />
             <div dir="rtl" class="flex min-h-40 items-center justify-center rounded-xl bg-card p-8 shadow-raised">
-              <Demo client:visible id={item.name} />
+              <Demo client:visible id={item.name} pro={pro} />
             </div>
           </section>
         )}

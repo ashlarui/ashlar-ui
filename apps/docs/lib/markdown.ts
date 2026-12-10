@@ -40,7 +40,10 @@ function tidy(md: string): string {
 
 /** A component page as Markdown: summary, install, usage, examples with source, notes and API. */
 export function componentMarkdown(item: RegistryItem, doc: ComponentDoc | undefined, sources: { title: string; source: string }[]): string {
-  const out = [`# ${item.title}`, "", item.description ?? "", "", "## Install", "", "```bash", `pnpm dlx shadcn@latest add ${SITE}/r/${item.name}.json`, "```", ""];
+  const install = item.meta?.pro
+    ? ["## Get Pro", "", "This is an AshlarUI Pro item. Its source comes with AshlarUI Pro, which is not on sale yet.", ""]
+    : ["## Install", "", "```bash", `pnpm dlx shadcn@latest add ${SITE}/r/${item.name}.json`, "```", ""];
+  const out = [`# ${item.title}`, "", item.description ?? "", "", ...install];
   const list = (title: string, lines?: string[]) => lines?.length && out.push(`## ${title}`, "", ...lines.map((l) => `- ${l}`), "");
   list("When to use", doc?.whenToUse);
   list("When not to use", doc?.whenNotToUse);
@@ -48,7 +51,7 @@ export function componentMarkdown(item: RegistryItem, doc: ComponentDoc | undefi
     out.push("## Usage", "", "```tsx", doc.usage.imports, "```", "", "```tsx", doc.usage.code, "```", "");
     if (doc.composition) out.push("## Composition", "", "```text", doc.composition, "```", "");
   }
-  out.push("## Examples", "");
+  if (sources.length) out.push("## Examples", "");
   for (const s of sources) out.push(`### ${s.title}`, "", "```tsx", s.source, "```", "");
   if (doc?.notes?.length) {
     out.push("## Notes", "");

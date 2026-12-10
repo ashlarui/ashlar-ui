@@ -1,4 +1,5 @@
 import registry from "../../../packages/registry/registry.json";
+import proItems from "../content/pro-items.json";
 import { guides } from "./guides";
 
 /** Category order in the sidebar and the components gallery. */
@@ -28,7 +29,12 @@ export type RegistryItem = {
   meta?: { category?: string; /** A paid AshlarUI Pro item (D-010). */ pro?: boolean };
 };
 
-const items = registry.items as RegistryItem[];
+/**
+ * Free items from the registry, plus the Pro items listed by name in content/pro-items.json (D-011).
+ * Pro items carry no files here: their source lives in the private Pro checkout, and their pages show
+ * a live demo only when that checkout is present at build time.
+ */
+const items: RegistryItem[] = [...(registry.items as RegistryItem[]), ...(proItems as Omit<RegistryItem, "files">[]).map((i) => ({ ...i, files: [] }))];
 
 /** Items that get their own docs page: components and blocks, not libs or the theme. */
 export function getItems(): RegistryItem[] {
