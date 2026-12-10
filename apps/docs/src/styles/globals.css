@@ -147,32 +147,20 @@
   }
 }
 
-/* The hero's stone wall (hero-wall.tsx) fades out towards the edges and into the page below. */
-.landing-wall-bg {
-  mask-image: radial-gradient(ellipse 62% 85% at 50% 0%, black 30%, transparent 78%);
-  animation: landing-fade 1.6s var(--ease-ash) 0.2s both;
+/* The hero grid (GridBackground) also fades out into the page below. */
+.landing-grid-box {
+  mask-image: linear-gradient(to bottom, black 50%, transparent 95%);
+}
+/* Light rays behind the headline: they fade in once drawing and thin out towards the edges and the window. */
+.landing-rays {
+  mask-image: radial-gradient(ellipse 60% 80% at 50% 0%, black 35%, transparent 80%);
+  animation: landing-fade 2s var(--ease-ash) 0.4s both;
 }
 @keyframes landing-fade {
   from {
     opacity: 0;
   }
 }
-.landing-stone {
-  fill: color-mix(in oklab, var(--foreground) 3.5%, transparent);
-  stroke: color-mix(in oklab, var(--foreground) 6%, transparent);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  transition:
-    fill 2.4s var(--ease-ash),
-    stroke 2.4s var(--ease-ash);
-}
-/* A stone being set: lit in the accent (a quiet grey when neutral), easing in fast and settling slowly. */
-.landing-stone[data-lit] {
-  fill: color-mix(in oklab, var(--primary) 16%, transparent);
-  stroke: color-mix(in oklab, var(--primary) 34%, transparent);
-  transition-duration: 0.9s;
-}
-
 /* The headline's ink fades from foreground into muted at its foot. */
 .landing-ink {
   background: linear-gradient(to bottom, var(--foreground) 45%, color-mix(in oklab, var(--foreground) 62%, transparent));
@@ -202,7 +190,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .landing-in,
-  .landing-wall-bg,
+  .landing-rays,
   .landing-hero > *,
   .reveal {
     animation: none;
