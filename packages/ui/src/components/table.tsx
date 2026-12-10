@@ -1,6 +1,6 @@
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
-import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon } from "../icons";
+import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon, GripVerticalIcon } from "../icons";
 import { reducedMotion } from "../lib/motion";
 import { cn } from "../lib/utils";
 import { createVirtualizer } from "../lib/virtual";
@@ -102,6 +102,8 @@ export type TableLabels = {
   reorderHint: string;
   sortedBy: (column: string, direction: SortDirection) => string;
   sortingRemoved: string;
+  reorderRow: (row: number) => string;
+  rowMoved: (position: number, total: number) => string;
 };
 
 export const TABLE_LABELS: TableLabels = {
@@ -115,6 +117,8 @@ export const TABLE_LABELS: TableLabels = {
   reorderHint: "Alt plus arrow keys moves the column",
   sortedBy: (column, direction) => `Sorted by ${column}, ${direction === "desc" ? "descending" : "ascending"}`,
   sortingRemoved: "Sorting removed",
+  reorderRow: (n) => `Move row ${n}. Up and Down arrow keys move it.`,
+  rowMoved: (position, total) => `Row moved to position ${position} of ${total}`,
 };
 
 export type TableProps<T> = {
@@ -145,6 +149,14 @@ export type TableProps<T> = {
   columnOrder?: readonly string[];
   defaultColumnOrder?: readonly string[];
   onColumnOrderChange?: (keys: string[]) => void;
+
+  /**
+   * Rows drag by a grip in a leading lane, or move with Up/Down on the focused grip. Needs
+   * `getRowId`, and is off while a sort is active (the shown order is then not the data's).
+   */
+  rowReorderable?: boolean;
+  /** A row was dropped at a new place: reorder `data` to match. Indices are into `data`. */
+  onRowReorder?: (move: { rowId: string; from: number; to: number }) => void;
 
   rowHeight?: number;
   headerHeight?: number;
@@ -361,6 +373,11 @@ export function Table<T>(props: TableProps<T>) {
 
   let scroller: HTMLDivElement | undefined;
   let body: HTMLDivElement | undefined;
+  // The default row-grip lane for `rowReorderable`; made on first use (hoisted, so any memo may ask).
+  let grip: NonNullable<TableProps<T>["gutter"]> | undefined;
+  function gutterDef() {
+    return props.gutter ?? (props.rowReorderable ? (grip ??= makeGripGutter()) : undefined);
+  }
   let header: HTMLDivElement | undefined;
 
   /* rows ------------------------------------------------------------------- */
@@ -414,7 +431,7 @@ export function Table<T>(props: TableProps<T>) {
     };
   });
 
-  const leadWidth = () => (props.gutter?.width ?? 0) + (props.selectable ? SELECT_WIDTH : 0);
+  const leadWidth = () => (gutterDef()?.width ?? 0) + (props.selectable ? SELECT_WIDTH : 0);
   const widths = createMemo(() => {
     const result: Record<string, number> = {};
     const overrides = widthOverrides();
@@ -777,7 +794,7 @@ export function Table<T>(props: TableProps<T>) {
   const isDragging = (key: string) => drag()?.active === true && drag()?.key === key;
   const cellMotion = (key: string) => (!animate() || resizingKey() != null || isDragging(key) ? "" : MOVE);
   const cellRole = () => (role() === "grid" ? "gridcell" : "cell");
-  const leadCount = () => (props.gutter ? 1 : 0) + (props.selectable ? 1 : 0);
+  const leadCount = () => (gutterDef() ? 1 : 0) + (props.selectable ? 1 : 0);
   const showSkeleton = () => !!props.loading && rows().length === 0;
   const footer = createMemo(() => props.footer ?? (props.loading && rows().length > 0 ? <TableLoadingFooter label={labels().loadingMore} /> : null));
   const footerHeight = () => (footer() ? rowHeight() : 0);
@@ -880,6 +897,121 @@ export function Table<T>(props: TableProps<T>) {
     };
   };
 
+  /* row reordering ------------------------------------------------------- */
+  const [rowDrag, setRowDrag] = createSignal<{ id: string; from: number; to: number; dy: number } | null>(null);
+  const canReorderRows = () => !!props.rowReorderable && !sort();
+
+  const startRowDrag = (e: PointerEvent, from: number, id: string) => {
+    const el = scroller;
+    if (!canReorderRows() || e.button !== 0 || !el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const sy = e.clientY;
+    const s0 = el.scrollTop;
+    const n = sortedRows().length;
+    let y = sy;
+    let started = false;
+    let frame = 0;
+    const update = () => {
+      const dy = y - sy + (el.scrollTop - s0);
+      setRowDrag({ id, from, to: Math.max(0, Math.min(n - 1, from + Math.round(dy / rowHeight()))), dy });
+    };
+    // Scroll while the pointer rests near the top or bottom edge.
+    const tick = () => {
+      const r = el.getBoundingClientRect();
+      const top = r.top + headerHeight();
+      if (y < top + 32) el.scrollTop -= Math.ceil((top + 32 - y) / 4);
+      else if (y > r.bottom - 32) el.scrollTop += Math.ceil((y - (r.bottom - 32)) / 4);
+      update();
+      frame = requestAnimationFrame(tick);
+    };
+    const move = (ev: PointerEvent) => {
+      y = ev.clientY;
+      if (!started) {
+        if (Math.abs(y - sy) < DRAG_THRESHOLD) return;
+        started = true;
+        frame = requestAnimationFrame(tick);
+      }
+      update();
+    };
+    const end = (cancel: boolean) => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", onCancel);
+      window.removeEventListener("keydown", key, true);
+      cancelAnimationFrame(frame);
+      const d = rowDrag();
+      if (started && !cancel && d && d.to !== d.from) {
+        props.onRowReorder?.({ rowId: id, from: d.from, to: d.to });
+        setAnnouncement(labels().rowMoved(d.to + 1, n));
+      }
+      setRowDrag(null);
+    };
+    const up = () => end(false);
+    const onCancel = () => end(true);
+    const key = (ev: KeyboardEvent) => {
+      if (ev.key !== "Escape" || !started) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      end(true);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", onCancel);
+    window.addEventListener("keydown", key, true);
+  };
+
+  /** How far a row sits from its slot while another row is dragged over it. */
+  const rowShift = (index: number, id: string) => {
+    const d = rowDrag();
+    if (!d) return 0;
+    if (id === d.id) return d.dy;
+    if (d.from < d.to && index > d.from && index <= d.to) return -rowHeight();
+    if (d.to < d.from && index >= d.to && index < d.from) return rowHeight();
+    return 0;
+  };
+
+  /** Where a row is now; the grip reads it at event time rather than from a stale context. */
+  const indexOfRow = (id: string) => sortedRows().findIndex((e) => e.id === id);
+
+  const moveRowBy = (e: KeyboardEvent, id: string) => {
+    const by = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
+    if (!by || !canReorderRows()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const n = sortedRows().length;
+    const from = indexOfRow(id);
+    const to = from + by;
+    if (from < 0 || to < 0 || to >= n) return;
+    props.onRowReorder?.({ rowId: id, from, to });
+    setAnnouncement(labels().rowMoved(to + 1, n));
+    // Bring the row into view and keep focus on its grip, which may be redrawn.
+    queueMicrotask(() => {
+      virtualizer.instance.scrollToIndex(to, { align: "auto" });
+      scroller?.querySelector<HTMLElement>(`[data-row-id="${CSS.escape(id)}"] [data-slot="table-row-grip"]`)?.focus({ preventScroll: true });
+    });
+  };
+
+  function makeGripGutter(): NonNullable<TableProps<T>["gutter"]> {
+    return {
+      width: 32,
+      cell: (ctx) => (
+        <button
+          type="button"
+          data-slot="table-row-grip"
+          aria-label={labels().reorderRow(indexOfRow(ctx.rowId) + 1)}
+          disabled={!canReorderRows()}
+          class="inline-flex h-7 w-5 cursor-grab touch-none items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
+          onPointerDown={(e) => startRowDrag(e, indexOfRow(ctx.rowId), ctx.rowId)}
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => moveRowBy(e, ctx.rowId)}
+        >
+          <GripVerticalIcon class="size-3.5" />
+        </button>
+      ),
+    };
+  }
+
   const rowContext = (entry: Entry<T>, index: number): TableRowContext<T> => ({
     row: entry.row,
     rowId: entry.id,
@@ -931,7 +1063,7 @@ export function Table<T>(props: TableProps<T>) {
             style={{ height: px(headerHeight()) }}
           >
             <div role="row" aria-rowindex={1} class={cn("relative h-full", hasPinned() && "flex")}>
-              <Show when={props.gutter}>
+              <Show when={gutterDef()}>
                 {(gutter) => (
                   <div
                     role="columnheader"
@@ -952,7 +1084,7 @@ export function Table<T>(props: TableProps<T>) {
                   class={cn(
                     hasPinned() ? cn("sticky z-30 flex shrink-0 items-center justify-center", pinnedHeadBg()) : "absolute inset-y-0 flex items-center justify-center",
                   )}
-                  style={{ "inset-inline-start": px(props.gutter?.width ?? 0), width: px(SELECT_WIDTH) }}
+                  style={{ "inset-inline-start": px(gutterDef()?.width ?? 0), width: px(SELECT_WIDTH) }}
                 >
                   <Checkbox
                     checked={selectionSummary().all}
@@ -1106,7 +1238,7 @@ export function Table<T>(props: TableProps<T>) {
                         height={rowHeight()}
                         cellPaddingClass={cellPaddingClass()}
                         cells={[
-                          ...(props.gutter ? [props.gutter.width] : []),
+                          ...(gutterDef() ? [gutterDef()!.width] : []),
                           ...(props.selectable ? [SELECT_WIDTH] : []),
                           ...baseOrder().map((k) => widths()[k] ?? DEFAULT_COLUMN_WIDTH),
                         ]}
@@ -1140,6 +1272,7 @@ export function Table<T>(props: TableProps<T>) {
                         aria-selected={role() === "grid" && props.selectable ? (isSelected() ? "true" : "false") : undefined}
                         data-row-id={entry().id}
                         data-selected={isSelected() ? "" : undefined}
+                        data-row-dragging={rowDrag()?.id === entry().id ? "" : undefined}
                         onClick={(e) => props.onRowClick?.(ctx(), e)}
                         class={cn(
                           "group/row absolute inset-x-0 top-0 bg-(--table-bg) focus-within:z-10 hover:z-10 hover:bg-(--table-hover)",
@@ -1148,11 +1281,12 @@ export function Table<T>(props: TableProps<T>) {
                           "data-selected:bg-(--table-selected) data-selected:hover:bg-(--table-selected-hover)",
                           animate() && "transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                           props.onRowClick && "cursor-pointer",
+                          "data-row-dragging:z-20 data-row-dragging:shadow-surface data-row-dragging:transition-none",
                           props.rowClass?.(ctx()),
                         )}
-                        style={{ height: px(rowHeight()), transform: `translateY(${item().start - headerHeight()}px)` }}
+                        style={{ height: px(rowHeight()), transform: `translateY(${item().start - headerHeight() + rowShift(item().index, entry().id)}px)` }}
                       >
-                        <Show when={props.gutter}>
+                        <Show when={gutterDef()}>
                           {(gutter) => (
                             <div
                               role={cellRole()}
@@ -1175,7 +1309,7 @@ export function Table<T>(props: TableProps<T>) {
                                 ? cn("sticky z-10 flex shrink-0 items-center justify-center", pinnedBodyBg)
                                 : "absolute inset-y-0 flex items-center justify-center",
                             )}
-                            style={{ "inset-inline-start": px(props.gutter?.width ?? 0), width: px(SELECT_WIDTH) }}
+                            style={{ "inset-inline-start": px(gutterDef()?.width ?? 0), width: px(SELECT_WIDTH) }}
                             onClick={(e) => e.stopPropagation()}
                             onPointerDown={(e) => (shiftHeld = e.shiftKey)}
                             onKeyDown={(e) => (shiftHeld = e.shiftKey)}

@@ -43,6 +43,11 @@ export default {
         'Pin leading columns and toggle `size="sm"` for dense operational tables.',
     },
     {
+      id: "reorder-rows",
+      title: "Reorder Rows",
+      description: "Drag a row by its grip, or focus the grip and press Up or Down. Sorting by Due turns it off until the sort is cleared.",
+    },
+    {
       id: "loading-empty",
       title: "Loading and Empty",
       description:
@@ -209,6 +214,16 @@ export default {
           name: "onColumnOrderChange",
           type: "(keys: string[]) => void",
           description: "Called after a reorder.",
+        },
+        {
+          name: "rowReorderable",
+          type: "boolean",
+          description: "Rows drag by a grip in a leading lane, or move with Up and Down on the focused grip. Needs getRowId; off while a sort is active.",
+        },
+        {
+          name: "onRowReorder",
+          type: "(move: { rowId: string; from: number; to: number }) => void",
+          description: "A row was dropped at a new place: reorder data to match. Indices are into data.",
         },
         {
           name: "rowHeight",
