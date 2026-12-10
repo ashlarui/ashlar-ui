@@ -4779,6 +4779,35 @@
     "category": "Templates",
     "pro": true
    }
+  },
+  {
+   "name": "query-builder",
+   "type": "registry:ui",
+   "title": "Query Builder",
+   "description": "Builds filters from rules and nested all or any groups.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "control-size",
+    "icons",
+    "button",
+    "date-picker",
+    "input",
+    "multi-select",
+    "number-input",
+    "segmented-control",
+    "select"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/query-builder.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Data",
+    "pro": true
+   }
   }
  ]
 }
