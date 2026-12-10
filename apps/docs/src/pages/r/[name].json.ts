@@ -10,8 +10,13 @@ import { readSource } from "@/lib/source";
 type File = { path: string; type: string; target?: string };
 
 const REWRITES: [RegExp, string][] = [
-  [/(["'])\.\.\/lib\/(utils|motion)\1/g, '"@/lib/$2"'],
-  [/(["'])\.\.\/\.\.\/lib\/(utils|motion)\1/g, '"@/lib/$2"'],
+  // nav-menu is a lib in the workspace but installs beside the components (its registry target).
+  [/(["'])(?:\.\.\/)+lib\/nav-menu\1/g, '"@/components/ui/nav-menu"'],
+  // Every other lib installs under the consumer's `@/lib`, wherever the importing file sits.
+  [/(["'])(?:\.\.\/)+lib\/([\w-]+)\1/g, '"@/lib/$2"'],
+  // Site-only guard: strict-tokens.css drops Tailwind's default palette, which an app still needs.
+  [/^@import "\.\/strict-tokens\.css";\n/m, ""],
+  [/^\/\* The desktop example has its own install; never scan it for classes\. \*\/\n@source not "\.\.\/apps";\n\n?/m, ""],
   [/(["'])@ashlar-ui\/core\/control-size\1/g, '"@/lib/control-size"'],
   [/(["'])\.\.\/icons\1/g, '"@/components/ui/icons"'],
   [/(["'])@ashlar-ui\/ui\/icons\1/g, '"@/components/ui/icons"'],
@@ -19,6 +24,10 @@ const REWRITES: [RegExp, string][] = [
 ];
 
 const rewrite = (src: string) => REWRITES.reduce((s, [re, to]) => s.replace(re, to), src);
+
+/** A lib that installs outside `lib/` (its own `target`, e.g. nav-menu) loses its `./sibling` imports: point them at `@/lib`. */
+const rewriteFile = (f: File, src: string) =>
+  f.target && /^packages\/ui\/src\/lib\//.test(f.path) ? rewrite(src).replace(/(["'])\.\/([\w-]+)\1/g, '"@/lib/$2"') : rewrite(src);
 const base = new URL(import.meta.env.BASE_URL, import.meta.env.SITE).href.replace(/\/$/, "");
 
 export function getStaticPaths() {
@@ -35,7 +44,7 @@ export const GET: APIRoute = ({ params }) => {
     files: (item.files as File[]).map((f) => ({
       ...f,
       path: f.path.replace(/^packages\/(ui|core)\/src\//, "").replace(/^packages\/tokens\//, ""),
-      content: rewrite(readSource(f.path)),
+      content: rewriteFile(f, readSource(f.path)),
     })),
   });
 };

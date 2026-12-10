@@ -24,7 +24,13 @@ export default {
   },
   composition:
     "CandlestickChart\n├── Grid\n├── Bar (volume, optional)\n├── Candlestick\n├── XAxis\n├── YAxis\n└── ChartTooltip",
-  examples: [],
+  examples: [
+    {
+      id: "live",
+      title: "Live feed",
+      description: "Replace the data signal as ticks arrive; the last candle updates in place and old ones scroll off.",
+    },
+  ],
   notes: [
     {
       title: "Volume",

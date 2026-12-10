@@ -18,5 +18,15 @@
       "category": "Data",
       "pro": true
     }
+  },
+  {
+    "name": "pnl-calendar",
+    "type": "registry:ui",
+    "title": "P&L Calendar",
+    "description": "Daily trading results as a month heatmap with week totals, and a year of mini heatmaps.",
+    "meta": {
+      "category": "Data",
+      "pro": true
+    }
   }
 ]
