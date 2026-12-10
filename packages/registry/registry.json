@@ -2814,6 +2814,34 @@
    }
   },
   {
+   "name": "questionnaire",
+   "type": "registry:ui",
+   "title": "Questionnaire",
+   "description": "A form that asks one question at a time: choices, scales and written answers, with progress.",
+   "dependencies": [
+    "motion"
+   ],
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion",
+    "icons",
+    "auto-height",
+    "button",
+    "progress",
+    "textarea"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/questionnaire.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Forms"
+   }
+  },
+  {
    "name": "sortable-stack",
    "type": "registry:ui",
    "title": "Sortable Stack",
