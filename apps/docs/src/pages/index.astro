@@ -3,14 +3,17 @@ import Base from "@/src/layouts/Base.astro";
 import Header from "@/components/astro/Header.astro";
 import { Demo } from "@/components/docs/demo";
 import HeroApp from "@/components/site/hero-app";
-import HeroShader from "@/components/site/hero-shader";
+import HeroRays from "@/components/site/hero-rays";
 import HeroWord from "@/components/site/hero-word";
 import LandingFigures from "@/components/site/landing-figures";
 import PmCommand from "@/components/site/pm-command";
 import { AccentPicker, ThemeSwitch } from "@/components/site/theme-controls";
 import { AshlarMark } from "@/components/site/logo";
 import { ArrowRightIcon } from "@ashlar-ui/ui/icons";
-import { getGroups, getItems } from "@/lib/docs";
+import { Badge } from "@ashlar-ui/ui/components/badge";
+import { buttonVariants } from "@ashlar-ui/ui/components/button";
+import { GridBackground } from "@ashlar-ui/ui/components/grid-background";
+import { getGroups, getItem, getItems } from "@/lib/docs";
 import { CHANGELOG_HREF, COMPONENTS_HREF, REPO_URL } from "@/lib/pages";
 import { SITE } from "@/lib/site";
 import { fmt, getLocale, localize, ui } from "@/lib/i18n";
@@ -41,10 +44,10 @@ const wall = [
   { drift: -40, ids: ["line-chart", "progress-tracker", "slider"] },
 ];
 const stack = ["SolidJS 2", "Tailwind CSS 4", "Kobalte", "shadcn CLI"];
+/** A wall tile names its part in the corner, as gallery tiles do. */
+const partName = (id: string) => getItem(id)?.title ?? id;
 
 
-const btn =
-  "inline-flex h-9 items-center gap-1.5 rounded-control px-3.5 text-ui-lg font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring";
 ---
 
 <Base
@@ -69,52 +72,73 @@ const btn =
 >
   <Header />
   <main class="relative overflow-x-clip">
-    {/* Hero */}
+    {/* Hero: a library page, so the type is centred over a quiet grid and the product sits below it. */}
     <section class="relative isolate">
-      <div aria-hidden="true" class="landing-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem]"></div>
-      <div aria-hidden="true" class="landing-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem]"></div>
-      <div aria-hidden="true" class="landing-shader-box pointer-events-none absolute inset-x-0 top-0 -z-10 h-[48rem]"><HeroShader client:idle class="landing-shader block" /></div>
+      <GridBackground
+        client:load
+        aria-hidden="true"
+        size={56}
+        speed={0}
+        fade={62}
+        class="landing-grid-box pointer-events-none absolute inset-x-0 top-0 -z-10 h-[44rem]"
+      />
+      <div aria-hidden="true" class="landing-rays pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem]">
+        <HeroRays client:idle class="size-full" />
+      </div>
       <div class="mx-auto flex max-w-6xl flex-col items-center px-5 pt-16 text-center sm:px-8 lg:pt-24">
-        <a
+        <Badge
+          as="a"
           href={withBase(CHANGELOG_HREF)}
+          variant="outline"
           style="--i:0"
-          class="landing-in group inline-flex h-7 items-center gap-2 rounded-full border border-border bg-background/70 ps-1 pe-3 text-ui-sm text-muted-foreground backdrop-blur outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          class="landing-in group h-7 rounded-full bg-background ps-1 pe-2.5 font-normal hover:text-foreground"
         >
-          <span class="rounded-full bg-secondary px-2 py-0.5 font-medium text-foreground">{t.newBadge}</span>
+          <Badge size="sm" live class="rounded-full">{t.newBadge}</Badge>
           {t.heroBadge}
-          <ArrowRightIcon class="size-3 transition-transform group-hover:translate-x-0.5" />
-        </a>
-        <h1 style="--i:1" class="landing-in mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-          {t.heroTitle}
-          <span class="block text-foreground"><HeroWord client:load words={t.heroWords} /></span>
+          <ArrowRightIcon class="transition-transform group-hover:translate-x-0.5" />
+        </Badge>
+        <h1 style="--i:1" class="landing-in mt-6 max-w-4xl text-4xl font-semibold tracking-[-0.03em] text-balance sm:text-6xl">
+          <span class="landing-ink">{t.heroTitle}</span>
+          <span class="block text-muted-foreground"><HeroWord client:load words={t.heroWords} /></span>
         </h1>
-        <p style="--i:2" class="landing-in mt-5 max-w-xl text-ui-lg text-pretty text-muted-foreground sm:text-lg">
+        <p style="--i:2" class="landing-in mt-5 max-w-[40rem] text-lg text-pretty text-muted-foreground">
           {fmt(t.heroLede, count)}
         </p>
         <div style="--i:3" class="landing-in mt-8 flex flex-wrap justify-center gap-2">
-          <a href={withBase("/docs/installation/")} class={btn + " bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover"}>
-            {t.getStarted} <ArrowRightIcon class="size-3.5" />
+          <a href={withBase("/docs/installation/")} class={buttonVariants({ size: "lg" })}>
+            {t.getStarted} <ArrowRightIcon data-icon="inline-end" />
           </a>
-          <a href={withBase(COMPONENTS_HREF)} class={btn + " bg-secondary hover:bg-foreground/8"}>{t.browseComponents}</a>
-          <a href={REPO_URL} class={btn + " hover:bg-secondary"}>GitHub</a>
+          <a href={withBase(COMPONENTS_HREF)} class={buttonVariants({ variant: "outline", size: "lg" }) + " bg-background"}>
+            {t.browseComponents}
+          </a>
         </div>
+        <ul style="--i:4" aria-label={t.builtWith} class="landing-in mt-8 flex flex-wrap justify-center gap-1.5">
+          {stack.map((s) => (
+            <li><Badge variant="outline" size="sm">{s}</Badge></li>
+          ))}
+        </ul>
       </div>
-      <ul style="--i:4" aria-label={t.builtWith} class="landing-in mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-ui-sm text-muted-foreground">
-        {stack.map((t) => (
-          <li class="flex items-center gap-1.5"><span class="size-1 rounded-full bg-current opacity-50"></span>{t}</li>
-        ))}
-      </ul>
       <div style="--i:5" class="landing-in landing-wall mt-14 lg:mt-16">
         <div class="landing-wall-track mx-auto grid max-w-6xl grid-cols-1 items-start gap-3 px-3 sm:px-8 2xl:w-[150vw] 2xl:max-w-none 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,3fr)_minmax(0,1fr)_minmax(0,1fr)] 2xl:px-0">
           {wall.slice(0, 2).map((col) => (
             <div aria-hidden="true" inert class="landing-col hidden flex-col gap-3 2xl:flex" style={`--drift:${col.drift}px`}>
-              {col.ids.map((id) => <div class="landing-card"><Demo client:visible id={id} /></div>)}
+              {col.ids.map((id) => (
+                <div class="landing-card">
+                  <span class="landing-card-name">{partName(id)}</span>
+                  <Demo client:visible id={id} />
+                </div>
+              ))}
             </div>
           ))}
-          <div class="landing-hero relative z-10"><HeroApp client:load caption={t.heroCaption} /></div>
+          <div class="landing-hero relative z-10"><div aria-hidden="true" class="landing-halo"></div><HeroApp client:load caption={t.heroCaption} /></div>
           {wall.slice(2).map((col) => (
             <div aria-hidden="true" inert class="landing-col hidden flex-col gap-3 2xl:flex" style={`--drift:${col.drift}px`}>
-              {col.ids.map((id) => <div class="landing-card"><Demo client:visible id={id} /></div>)}
+              {col.ids.map((id) => (
+                <div class="landing-card">
+                  <span class="landing-card-name">{partName(id)}</span>
+                  <Demo client:visible id={id} />
+                </div>
+              ))}
             </div>
           ))}
         </div>
@@ -206,8 +230,8 @@ const btn =
       <div class="reveal mt-8 w-full max-w-xl text-start">
         <PmCommand client:visible command="pnpm dlx shadcn@latest add https://ashlarui.pages.dev/r/theme.json" />
       </div>
-      <a href={withBase("/docs/installation/")} class={"reveal mt-6 " + btn + " bg-primary text-primary-foreground shadow-primary hover:bg-primary-hover"}>
-        {t.startLink} <ArrowRightIcon class="size-3.5" />
+      <a href={withBase("/docs/installation/")} class={"reveal mt-6 " + buttonVariants({ size: "lg" })}>
+        {t.startLink} <ArrowRightIcon data-icon="inline-end" />
       </a>
     </section>
   </main>

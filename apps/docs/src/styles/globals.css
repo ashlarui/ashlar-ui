@@ -136,7 +136,7 @@
 .landing-hero {
   perspective: 1600px;
 }
-.landing-hero > * {
+.landing-hero > :not(.landing-halo) {
   animation: landing-tilt 1.2s var(--ease-ash) both;
   animation-delay: 520ms;
   transform-origin: 50% 0;
@@ -147,19 +147,36 @@
   }
 }
 
-/* A faint line grid behind the hero, fading out towards the bottom and edges. */
-.landing-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  background-position: center top;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+/* The hero grid (GridBackground) also fades out into the page below. */
+.landing-grid-box {
+  mask-image: linear-gradient(to bottom, black 50%, transparent 95%);
 }
-/* A soft wash of the accent above the window (neutral is a quiet grey). */
-.landing-glow {
-  background: radial-gradient(ellipse 50% 45% at 50% 55%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%);
-  filter: blur(20px);
+/* Light rays behind the headline: they fade in once drawing and thin out towards the edges and the window. */
+.landing-rays {
+  mask-image: radial-gradient(ellipse 60% 80% at 50% 0%, black 35%, transparent 80%);
+  animation: landing-fade 2s var(--ease-ash) 0.4s both;
+}
+@keyframes landing-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* The headline's ink fades from foreground into muted at its foot. */
+.landing-ink {
+  background: linear-gradient(to bottom, var(--foreground) 45%, color-mix(in oklab, var(--foreground) 62%, transparent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+/* A soft wash of the accent under the app window (neutral is a quiet grey). */
+.landing-halo {
+  position: absolute;
+  inset: -6rem -10% auto;
+  height: 70%;
+  z-index: -1;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 70%);
+  filter: blur(32px);
+  pointer-events: none;
 }
 
 /* Sections ease in as they scroll into view, where the browser supports scroll timelines. */
@@ -173,6 +190,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .landing-in,
+  .landing-rays,
   .landing-hero > *,
   .reveal {
     animation: none;
@@ -238,23 +256,6 @@ html:not([data-vt="theme"])::view-transition-new(docs-sidebar) {
   }
 }
 
-/* The GPU backdrop fades in once its first frame is drawn, and fades out into the page below. */
-.landing-shader-box {
-  /* The shader quiets the tiles behind the copy itself; here only the bottom fades into the page. */
-  mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
-}
-.landing-shader-box > astro-island {
-  display: block;
-  height: 100%;
-}
-.landing-shader {
-  opacity: 0;
-  transition: opacity 1.4s var(--ease-ash);
-}
-.landing-shader[data-ready] {
-  opacity: 1;
-}
-
 /* ── Hero wall ───────────────────────────────────────────────────────────────────────── */
 /* Live demos either side of the app window, wider than the screen and centred, so the outer
    columns run off both edges. Each column drifts at its own pace as the page scrolls. */
@@ -269,15 +270,23 @@ html:not([data-vt="theme"])::view-transition-new(docs-sidebar) {
     translate: -25vw 0;
   }
 }
+/* Quiet tiles, each naming its part in the corner. The shadow token carries the edge. */
 .landing-card {
+  position: relative;
   display: grid;
   place-items: center;
   min-height: 11rem;
-  padding: 1.25rem;
-  border-radius: 1.25rem;
-  border: 1px solid var(--border);
+  padding: 2.25rem 1.25rem 1.25rem;
+  border-radius: 1rem;
   background: var(--card);
-  box-shadow: var(--shadow-raised, 0 1px 2px rgb(0 0 0 / 0.08));
+  box-shadow: var(--shadow-raised);
+}
+.landing-card-name {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-start: 0.875rem;
+  font-size: var(--text-ui-xs, 11px);
+  color: var(--muted-foreground);
 }
 .landing-card > astro-island {
   display: contents;
@@ -307,10 +316,4 @@ html:not([data-vt="theme"])::view-transition-new(docs-sidebar) {
   .landing-col {
     animation: none;
   }
-}
-
-/* Once the GPU backdrop is drawing, the CSS grid and glow behind it (the no-WebGL fallback) step aside. */
-section:has(> .landing-shader-box canvas[data-ready]) > :is(.landing-grid, .landing-glow) {
-  opacity: 0;
-  transition: opacity 1.4s var(--ease-ash);
 }
