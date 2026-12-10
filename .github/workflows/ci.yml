@@ -21,3 +21,22 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm build
+
+  # The docs deploy lives in the private Pro repo (it builds with the Pro demos). Once a push to dev
+  # passes, ask it to deploy, so merges go live within minutes instead of at its daily run.
+  # Needs PRO_DISPATCH_TOKEN: a fine-grained token for ashlarui/ashlar-ui-pro, Contents read and write.
+  deploy-docs:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.PRO_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::PRO_DISPATCH_TOKEN is not set; the docs deploy at the Pro repo's daily run."
+            exit 0
+          fi
+          gh api repos/ashlarui/ashlar-ui-pro/dispatches \
+            -f event_type=docs-updated -f "client_payload[sha]=$GITHUB_SHA"
+          echo "Asked ashlarui/ashlar-ui-pro to deploy the docs for $GITHUB_SHA."
