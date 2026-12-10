@@ -67,7 +67,8 @@ printf '%s\n' "$draft" > "$draft_file"
 notes insert "$version" "$draft_file"
 echo
 echo "Edit the entry: plain sentences, what someone can now do, most important first; name Pro items but never show their source."
-"${EDITOR:-vi}" apps/docs/content/guides/changelog.mdx
+read -ra editor <<< "${EDITOR:-vi}" # "code --wait" is a command and its arguments
+"${editor[@]}" apps/docs/content/guides/changelog.mdx
 notes extract "$version" > /dev/null
 git add apps/docs/content/guides/changelog.mdx
 git commit -q -m "docs(changelog): add v$version"
