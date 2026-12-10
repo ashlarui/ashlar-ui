@@ -18,6 +18,7 @@ Each item can be checked mechanically. Cite the decision a finding breaks.
 - [ ] Payment and licence code goes through Stripe Managed Payments and Komori, and `/r/pro/*` checks the key signature and revocation list without calling Komori per request (`D-017`).
 - [ ] Pro source reaches the browser only from the Worker for a signed-in entitled buyer, with `private, no-store`; entitlement writes are idempotent; licence-key claim exists on `/account` (`D-018`).
 - [ ] No login, licence or gating code in this repository, and docs do not describe how keys are checked or revoked; templates ship from their own private repositories, never `ashlar-ui-pro` (`D-019`).
+- [ ] Links to the docs site use `https://ashlarui.com`, never `ashlarui.pages.dev` or `ashlarui.github.io` (`D-020`).
 - [ ] Release changes follow `D-021`: squash into `dev`; release notes reach `dev` as the changelog entry through a `docs(changelog)` PR; a `chore(release): vX.Y.Z` merge commit into `main`; version only in the `vX.Y.Z` tag, created from that changelog entry; production deploys only a `v*` tag from `main`.
 - [ ] Refund copy and code follow `D-022`: 14 days, no questions; a refund revokes the licence key, the Worker entitlement and template access, and the pricing page, terms and Komori agree.
 - [ ] New components have a registry item, a demo, a `content/docs/<name>.ts` page, and keyboard support.
