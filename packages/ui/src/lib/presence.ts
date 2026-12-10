@@ -1,4 +1,5 @@
-import { createEffect, createSignal } from "solid-js";
+import { createEffect, createSignal, flush } from "solid-js";
+import { reducedMotion } from "./motion";
 
 /*
  * Exit animations for Kobalte overlays.
@@ -98,4 +99,44 @@ export function createOverlayState(props: OverlayStateProps): OverlayState {
     forceMount: () => !!props.forceMount || exiting(),
     exiting,
   };
+}
+
+/** How long neighbours take to glide into the gap a removed item leaves, in ms. */
+const CLOSE_GAP_MS = 260;
+
+/**
+ * Removes one item of a list (a tag, a chip, a file row) with motion. The item is marked
+ * `data-closing`, which plays `itemExitMotion`; once that has finished, `remove` runs, and the
+ * items that shift to fill the gap glide there instead of jumping. Calling it again for an item
+ * already on its way out does nothing.
+ *
+ * `remove` should update the list's state; the DOM change is flushed before anything is measured,
+ * so the glide starts in the same frame as the removal.
+ */
+export async function removeWithExit(el: HTMLElement | null | undefined, remove: () => void): Promise<void> {
+  if (!el?.isConnected || reducedMotion()) {
+    remove();
+    return;
+  }
+  if (el.hasAttribute("data-closing")) return;
+  el.setAttribute("data-closing", "");
+  await exitsSettled();
+  const parent = el.parentElement;
+  const siblings = parent ? (Array.from(parent.children).filter((c) => c !== el) as HTMLElement[]) : [];
+  const before = new Map(siblings.map((s) => [s, s.getBoundingClientRect()]));
+  remove();
+  flush();
+  // The item may survive the update if the owner kept it; give it back its normal state.
+  if (el.isConnected) el.removeAttribute("data-closing");
+  for (const [s, from] of before) {
+    if (!s.isConnected) continue;
+    const to = s.getBoundingClientRect();
+    const dx = from.left - to.left;
+    const dy = from.top - to.top;
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) continue;
+    s.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], {
+      duration: CLOSE_GAP_MS,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    });
+  }
 }

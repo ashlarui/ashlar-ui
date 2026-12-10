@@ -74,3 +74,14 @@ export const dialogMotion = [
 /** The dimmed page behind a dialog. */
 export const backdropMotion =
   "data-expanded:animate-in data-expanded:fade-in-0 data-expanded:duration-standard data-expanded:ease-ash data-closed:animate-out data-closed:fade-out-0 data-closed:duration-quick data-closed:ease-exit";
+
+/**
+ * A tag, chip or row on its way out (see `removeWithExit`): it shrinks and fades in place, quickly,
+ * and stops taking the pointer. Under reduced motion it only fades.
+ */
+export const itemExitMotion =
+  "data-closing:pointer-events-none data-closing:animate-out data-closing:fade-out-0 data-closing:zoom-out-90 data-closing:duration-quick data-closing:ease-exit motion-reduce:data-closing:[--tw-exit-scale:1]";
+
+/** A full-width row on its way out: it fades with only a hint of shrink, since a wide row scaled far looks wrong. */
+export const rowExitMotion =
+  "data-closing:pointer-events-none data-closing:animate-out data-closing:fade-out-0 data-closing:zoom-out-98 data-closing:duration-quick data-closing:ease-exit motion-reduce:data-closing:[--tw-exit-scale:1]";

@@ -3,6 +3,8 @@ import type { JSX } from "@solidjs/web";
 import { For, omit } from "solid-js";
 import { useControlSize, type ControlSize } from "@ashlar-ui/core/control-size";
 import { ChevronsUpDownIcon, XIcon } from "../icons";
+import { itemExitMotion } from "../lib/motion";
+import { removeWithExit } from "../lib/presence";
 import { cn, type KobalteAttrs } from "../lib/utils";
 import { Combobox, comboboxWellClass, wellButtonClass } from "./combobox";
 import { useFieldControl } from "./field";
@@ -78,7 +80,7 @@ export function MultiSelectTrigger(props: MultiSelectTriggerProps) {
             {(option) => (
               <span
                 data-slot="multi-select-chip"
-                class={cn("flex max-w-48 animate-pop items-center gap-1 frame-inner frame-inset-0.5 bg-card pe-0.5 font-medium shadow-raised", c().chip)}
+                class={cn("flex max-w-48 animate-pop items-center gap-1 frame-inner frame-inset-0.5 bg-card pe-0.5 font-medium shadow-raised", itemExitMotion, c().chip)}
               >
                 <span class="truncate">{props.renderChip ? props.renderChip(option) : chipText(option)}</span>
                 <button
@@ -86,7 +88,7 @@ export function MultiSelectTrigger(props: MultiSelectTriggerProps) {
                   aria-label={props.removeLabel ? props.removeLabel(chipText(option)) : `Remove ${chipText(option)}`}
                   class={cn(wellButtonClass, "hover:bg-muted", c().remove)}
                   onPointerDown={(e) => e.preventDefault()}
-                  onClick={() => state.remove(option)}
+                  onClick={(e) => void removeWithExit(e.currentTarget.parentElement, () => state.remove(option))}
                 >
                   <XIcon size={12} />
                 </button>

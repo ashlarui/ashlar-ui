@@ -2,6 +2,8 @@ import type { JSX } from "@solidjs/web";
 import { For, Show, createSignal, omit } from "solid-js";
 import { cva } from "class-variance-authority";
 import { XIcon } from "../icons";
+import { itemExitMotion } from "../lib/motion";
+import { removeWithExit } from "../lib/presence";
 import { cn } from "../lib/utils";
 
 /*
@@ -89,8 +91,9 @@ export function TagGroup(props: TagGroupProps) {
     const list = enabled();
     const at = list.findIndex((i) => i.id === id);
     const next = list[at + 1] ?? list[at - 1];
-    props.onRemove?.(id);
-    if (next) queueMicrotask(() => focusTag(next.id));
+    // Focus moves on at once; the tag shrinks out, then the owner drops it and the rest close up.
+    if (next) focusTag(next.id);
+    void removeWithExit(refs.get(id), () => props.onRemove?.(id));
   };
   const onKey = (e: KeyboardEvent, id: string) => {
     const list = enabled();
@@ -135,6 +138,7 @@ export function TagGroup(props: TagGroupProps) {
                   tagVariants({ size: props.size, color: item.color ?? "default", selectable: mode() !== "none" }),
                   isSelected() && "bg-foreground text-background shadow-none",
                   props.onRemove && "pe-0.5",
+                  itemExitMotion,
                 )}
                 onFocus={() => setFocusId(item.id)}
                 onClick={() => toggle(item.id)}

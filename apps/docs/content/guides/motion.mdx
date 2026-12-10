@@ -62,6 +62,12 @@ Kobalte removes an overlay's content the moment it closes, which would cut every
   <KPopover.Content class={cn("…", popupMotion)} />
 </KPopover>`} />
 
+## Removing an item
+
+A tag, chip or file row that is removed shrinks and fades where it stands (`itemExitMotion`, or `rowExitMotion` for full-width rows), and only then leaves; the items after it glide into the gap. `removeWithExit` from `lib/presence` does all three:
+
+<Code code={`<button onClick={(e) => removeWithExit(e.currentTarget.closest("li"), () => setFiles((f) => f.filter((x) => x !== file)))}>`} />
+
 ## Rules
 
 - Movement uses `ease-ash`; only a pop overshoots.

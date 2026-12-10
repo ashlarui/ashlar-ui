@@ -76,7 +76,9 @@
    "title": "Presence",
    "description": "Holds an overlay's content mounted through its exit animation.",
    "dependencies": [],
-   "registryDependencies": [],
+   "registryDependencies": [
+    "motion"
+   ],
    "files": [
     {
      "path": "packages/ui/src/lib/presence.ts",
@@ -4085,7 +4087,9 @@
     "icons",
     "combobox",
     "field",
-    "select"
+    "select",
+    "motion",
+    "presence"
    ],
    "files": [
     {
@@ -4287,7 +4291,9 @@
     "theme",
     "utils",
     "icons",
-    "field"
+    "field",
+    "motion",
+    "presence"
    ],
    "files": [
     {
@@ -4362,7 +4368,9 @@
    "registryDependencies": [
     "theme",
     "utils",
-    "icons"
+    "icons",
+    "motion",
+    "presence"
    ],
    "files": [
     {
@@ -4436,7 +4444,9 @@
    "registryDependencies": [
     "theme",
     "utils",
-    "icons"
+    "icons",
+    "motion",
+    "presence"
    ],
    "files": [
     {
@@ -4458,7 +4468,9 @@
     "theme",
     "utils",
     "icons",
-    "field"
+    "field",
+    "motion",
+    "presence"
    ],
    "files": [
     {

@@ -1,5 +1,7 @@
 import { For, Show, createMemo, createSignal, untrack } from "solid-js";
 import { CheckIcon, ChevronDownIcon, XIcon } from "../icons";
+import { itemExitMotion } from "../lib/motion";
+import { removeWithExit } from "../lib/presence";
 import { cn } from "../lib/utils";
 
 /*
@@ -133,12 +135,12 @@ export function FilterMenu(props: FilterMenuProps) {
         <Show when={chips().length} fallback={<span class="px-1.5 py-1 text-ui-sm text-muted-foreground">{props.labels?.empty ?? "No filters"}</span>}>
           <For each={chips()}>
             {(c) => (
-              <span class="flex h-6 max-w-full animate-pop items-center gap-1 frame-inner frame-inset-0.5 bg-card ps-2 pe-0.5 text-ui-sm font-medium shadow-raised">
+              <span class={cn("flex h-6 max-w-full animate-pop items-center gap-1 frame-inner frame-inset-0.5 bg-card ps-2 pe-0.5 text-ui-sm font-medium shadow-raised", itemExitMotion)}>
                 <span class="truncate">{c.text}</span>
                 <button
                   type="button"
                   aria-label={props.labels?.remove?.(c.text) ?? `Remove ${c.text}`}
-                  onClick={() => toggle(c.g, c.o)}
+                  onClick={(e) => void removeWithExit(e.currentTarget.parentElement, () => toggle(c.g, c.o))}
                   class="grid size-5 shrink-0 cursor-pointer place-items-center rounded-inner text-muted-foreground outline-none transition-colors duration-instant hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <XIcon size={12} />

@@ -1,6 +1,8 @@
 import type { JSX } from "@solidjs/web";
 import { For, Show, createSignal, omit } from "solid-js";
 import { FileIcon, FileTextIcon, ImageIcon, UploadIcon, XIcon } from "../icons";
+import { rowExitMotion } from "../lib/motion";
+import { removeWithExit } from "../lib/presence";
 import { cn } from "../lib/utils";
 import { useFieldControl } from "./field";
 
@@ -99,7 +101,6 @@ export function FileUpload(props: FileUploadProps) {
     if (rejected.length) props.onReject?.(rejected);
     if (kept.length) commit(multiple() ? [...base, ...kept] : kept.slice(0, 1));
   };
-  const removeAt = (i: number) => commit(files().filter((_, j) => j !== i));
   const browse = () => {
     if (!props.disabled) input.click();
   };
@@ -175,7 +176,7 @@ export function FileUpload(props: FileUploadProps) {
             {(f, i) => {
               const pct = () => props.progress?.[f.name];
               return (
-                <li class="flex items-center gap-3 px-3 py-2">
+                <li class={cn("flex items-center gap-3 px-3 py-2", rowExitMotion)}>
                   <span class="grid size-7 shrink-0 place-items-center rounded-md bg-secondary text-muted-foreground [&_svg]:size-3.5">{iconFor(f)}</span>
                   <span class="flex min-w-0 flex-1 flex-col gap-1">
                     <span class="flex justify-between gap-2 text-ui-sm">
@@ -192,7 +193,7 @@ export function FileUpload(props: FileUploadProps) {
                     type="button"
                     aria-label={`Remove ${f.name}`}
                     class="grid size-6 shrink-0 cursor-pointer place-items-center rounded-control-sm text-muted-foreground hover:bg-secondary hover:text-foreground [&_svg]:size-3.5"
-                    onClick={() => removeAt(i())}
+                    onClick={(e) => void removeWithExit(e.currentTarget.closest("li"), () => commit(files().filter((x) => x !== f)))}
                   >
                     <XIcon />
                   </button>
