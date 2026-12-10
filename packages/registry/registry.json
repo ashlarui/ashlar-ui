@@ -3554,6 +3554,27 @@
    }
   },
   {
+   "name": "preview-link",
+   "type": "registry:ui",
+   "title": "Preview Link",
+   "description": "A link that previews its page in a card on hover or focus: image, site, title and description.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "hover-card",
+    "skeleton"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/preview-link.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Overlays"
+   }
+  },
+  {
    "name": "toast",
    "type": "registry:ui",
    "title": "Toast",
