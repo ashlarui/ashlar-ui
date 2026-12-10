@@ -45,6 +45,18 @@ const columns: TableColumn<Settlement>[] = [
   { key: "currency", header: "Currency", width: 100 },
   { key: "amount", header: "Amount", width: 120, align: "right", sortable: true, cell: (r) => money.format(r.amount) },
   { key: "settledAt", header: "Date", width: 130, align: "right", sortable: true },
+  {
+    key: "actions",
+    header: <span class="sr-only">Actions</span>,
+    width: 76,
+    pinned: "end",
+    align: "right",
+    cell: (r) => (
+      <Button size="xs" variant="ghost" aria-label={`Open ${r.id}`}>
+        Open
+      </Button>
+    ),
+  },
 ]
 
 export default function TablePinned() {
@@ -53,7 +65,7 @@ export default function TablePinned() {
   return (
     <div class="flex w-[min(36rem,calc(100vw-4rem))] flex-col gap-3">
       <div class="flex items-center justify-between gap-2 px-1">
-        <span class="text-ui-xs text-muted-foreground">Scroll sideways to test pinned selection and merchant columns.</span>
+        <span class="text-ui-xs text-muted-foreground">Scroll sideways: selection and Merchant stay at the start, Open at the end.</span>
         <Button size="xs" variant="outline" onClick={() => setCompact((v) => !v)}>
           {compact() ? "Default density" : "Compact"}
         </Button>

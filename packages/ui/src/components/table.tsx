@@ -11,7 +11,7 @@ import { Spinner } from "./spinner";
  * Virtualized data table: 10k+ rows render only what is on screen. Headers sort on click
  * (asc → desc → off), drag to reorder (Alt+←/→ from the keyboard) and resize from their end edge;
  * an optional checkbox lane selects rows, with Shift-click or Shift-drag for ranges. Supports
- * pinned start columns and smooth layout transitions. TableEditable and TableAsync build on it.
+ * columns pinned to either edge and smooth layout transitions. TableEditable and TableAsync build on it.
  *
  *   <Table aria-label="Invoices" data={invoices} columns={columns} getRowId={(r) => r.id} height={320} />
  */
@@ -35,8 +35,8 @@ export type TableColumn<T> = {
   sortable?: boolean;
   /** Opt this column out of resizing when the table is `resizable`. */
   resizable?: boolean;
-  /** Keep this column pinned to the start edge when scrolling sideways. */
-  pinned?: "start";
+  /** Keep this column at the start or end edge when scrolling sideways. */
+  pinned?: "start" | "end";
   /** Raw value for the cell, sorting and default rendering. Defaults to `row[key]`. */
   accessor?: (row: T) => unknown;
   /** Value used for sorting when it differs from the accessor. */
@@ -204,6 +204,10 @@ const MOVE = "transition-[transform,width,background-color,box-shadow] duration-
 const SELECT_WIDTH = 44;
 const DEFAULT_COLUMN_WIDTH = 160;
 const DRAG_THRESHOLD = 4;
+
+/** A soft shade on the start side of the first end-pinned column, while content runs under it. */
+const pinnedEndEdgeClass =
+  "before:pointer-events-none before:absolute before:inset-y-0 before:-start-4 before:hidden before:w-4 before:bg-linear-to-l before:from-foreground/6 before:to-transparent rtl:before:bg-linear-to-r in-data-scrolled-end:before:block";
 
 const pinnedEdgeClass =
   "after:pointer-events-none after:absolute after:inset-y-0 after:-end-4 after:hidden after:w-4 after:bg-linear-to-r after:from-foreground/6 after:to-transparent rtl:after:bg-linear-to-l in-data-scrolled-start:after:block";
@@ -400,8 +404,12 @@ export function Table<T>(props: TableProps<T>) {
   const baseOrder = createMemo(() => {
     const byKey = columnByKey();
     const order = reconcileOrder(orderState(), columnKeys());
-    return [...order.filter((k) => byKey.get(k)?.pinned === "start"), ...order.filter((k) => byKey.get(k)?.pinned !== "start")];
+    const pin = (k: string) => byKey.get(k)?.pinned;
+    return [...order.filter((k) => pin(k) === "start"), ...order.filter((k) => !pin(k)), ...order.filter((k) => pin(k) === "end")];
   });
+  const endPinnedCount = createMemo(() => baseOrder().filter((k) => columnByKey().get(k)?.pinned === "end").length);
+  /** Index past the last movable column: reordering stays between the pinned groups. */
+  const lastMovable = () => baseOrder().length - 1 - endPinnedCount();
   const pinnedCount = createMemo(() => baseOrder().filter((k) => columnByKey().get(k)?.pinned === "start").length);
 
   const [widthOverrides, setWidthOverrides] = createSignal<Record<string, number>>({});
@@ -486,11 +494,18 @@ export function Table<T>(props: TableProps<T>) {
     return cursor;
   });
 
+  const endPinnedWidth = createMemo(() => {
+    let sum = 0;
+    for (let i = baseOrder().length - endPinnedCount(); i < baseOrder().length; i++) sum += widthOf(baseOrder()[i]);
+    return sum;
+  });
+
   const columnX = (key: string) => {
     const d = drag();
     if (d?.active && d.key === key) {
       const w = widthOf(key);
-      return Math.min(Math.max(d.origin + d.dx, pinnedFloor()), Math.max(pinnedFloor(), contentWidth() - w));
+      const ceiling = contentWidth() - w - endPinnedWidth();
+      return Math.min(Math.max(d.origin + d.dx, pinnedFloor()), Math.max(pinnedFloor(), ceiling));
     }
     return displayLayout().x[key] ?? 0;
   };
@@ -510,7 +525,7 @@ export function Table<T>(props: TableProps<T>) {
       if (cursor + ow / 2 < center) target++;
       cursor += ow;
     }
-    return Math.max(pinnedCount(), target);
+    return Math.min(Math.max(pinnedCount(), target), Math.max(pinnedCount(), lastMovable()));
   };
 
   /* resize ----------------------------------------------------------------- */
@@ -802,7 +817,8 @@ export function Table<T>(props: TableProps<T>) {
     showSkeleton() || rows().length === 0 ? Math.max(height() - headerHeight(), rowHeight()) : virtualizer.totalSize() + footerHeight();
   const skeletonCount = () => props.skeletonRows ?? Math.max(1, Math.ceil((height() - headerHeight()) / rowHeight()));
 
-  const hasPinned = () => pinnedCount() > 0;
+  const hasPinned = () => pinnedCount() > 0 || endPinnedCount() > 0;
+  const firstEndPinnedKey = () => (endPinnedCount() > 0 ? baseOrder()[baseOrder().length - endPinnedCount()] : undefined);
   const lastPinnedKey = () => (pinnedCount() > 0 ? orderedColumns()[pinnedCount() - 1]?.key : undefined);
   const pinOffsets = createMemo(() => {
     const offsets: Record<string, number> = {};
@@ -813,8 +829,25 @@ export function Table<T>(props: TableProps<T>) {
         cursor += widthOf(col.key);
       }
     }
+    // End-pinned columns: distance from the end edge, last column at 0.
+    let fromEnd = 0;
+    for (const col of [...orderedColumns()].reverse()) {
+      if (col.pinned !== "end") continue;
+      offsets[col.key] = fromEnd;
+      fromEnd += widthOf(col.key);
+    }
     return offsets;
   });
+
+  /** Sticky placement for a pinned cell; the first end-pinned one is pushed to the row's end. */
+  const pinStyle = (column: TableColumn<T>): JSX.CSSProperties =>
+    column.pinned === "end"
+      ? {
+          "inset-inline-end": px(pinOffsets()[column.key] ?? 0),
+          "margin-inline-start": column.key === firstEndPinnedKey() ? "auto" : undefined,
+          width: px(widthOf(column.key)),
+        }
+      : { "inset-inline-start": px(pinOffsets()[column.key] ?? 0), width: px(widthOf(column.key)) };
 
   const pinnedHeadBg = () => (isSurface() ? "bg-(--table-head-bg)" : "bg-(--table-bg)");
   const pinnedBodyBg =
@@ -823,7 +856,7 @@ export function Table<T>(props: TableProps<T>) {
   const headerName = (column: TableColumn<T>) => (typeof column.header === "string" ? column.header : column.key);
 
   const headerContext = (column: TableColumn<T>, colIndex: () => number): TableHeaderContext<T> => {
-    const canReorder = () => !!props.reorderable && column.pinned !== "start";
+    const canReorder = () => !!props.reorderable && !column.pinned;
     const labelProps: TableHeaderLabelProps = {
       get "data-dragging"() {
         return isDragging(column.key) ? "true" : "false";
@@ -880,7 +913,7 @@ export function Table<T>(props: TableProps<T>) {
         const order = baseOrder();
         const from = order.indexOf(column.key);
         const step = (e.key === "ArrowLeft" ? -1 : 1) * (isRtl() ? -1 : 1);
-        const to = Math.min(Math.max(from + step, pinnedCount()), order.length - 1);
+        const to = Math.min(Math.max(from + step, pinnedCount()), lastMovable());
         if (to !== from) commitOrder(moveItem(order, from, to));
       },
     };
@@ -1098,7 +1131,8 @@ export function Table<T>(props: TableProps<T>) {
               <For each={orderedColumns()}>
                 {(column, colIndex) => {
                   const ctx = headerContext(column, colIndex);
-                  const isPinned = () => column.pinned === "start";
+                  const isPinned = () => !!column.pinned;
+                  const isFirstEnd = () => column.key === firstEndPinnedKey();
                   const isLastPinned = () => column.key === lastPinnedKey();
                   const canResize = () => !!props.resizable && column.resizable !== false;
                   const width = () => widthOf(column.key);
@@ -1110,20 +1144,20 @@ export function Table<T>(props: TableProps<T>) {
                       aria-colindex={leadCount() + colIndex() + 1}
                       aria-sort={column.sortable ? (ctx.sort === "asc" ? "ascending" : ctx.sort === "desc" ? "descending" : "none") : undefined}
                       data-col-key={column.key}
-                      data-pinned={isPinned() ? "start" : undefined}
+                      data-pinned={column.pinned}
                       data-pinned-edge={isLastPinned() ? "" : undefined}
                       data-dragging={isDragging(column.key) ? "" : undefined}
                       class={cn(
                         "group/header flex items-center focus-within:z-40 hover:z-10",
                         isPinned()
-                          ? cn("sticky z-30 shrink-0", pinnedHeadBg(), isLastPinned() && pinnedEdgeClass)
+                          ? cn("sticky z-30 shrink-0", pinnedHeadBg(), isLastPinned() && pinnedEdgeClass, isFirstEnd() && pinnedEndEdgeClass)
                           : cn("absolute inset-y-0 start-0", cellMotion(column.key)),
                         isDragging(column.key) && cn("z-40 rounded-xl shadow-raised-hover hover:z-40", pinnedHeadBg()),
                         column.headerClass,
                       )}
                       style={
                         isPinned()
-                          ? { "inset-inline-start": px(pinOffsets()[column.key] ?? 0), width: px(width()) }
+                          ? pinStyle(column)
                           : { width: px(width()), transform: translateX(column.key) }
                       }
                     >
@@ -1326,7 +1360,8 @@ export function Table<T>(props: TableProps<T>) {
                         </Show>
                         <For each={orderedColumns()}>
                           {(column, colIndex) => {
-                            const isPinned = () => column.pinned === "start";
+                            const isPinned = () => !!column.pinned;
+                            const isFirstEnd = () => column.key === firstEndPinnedKey();
                             const isLastPinned = () => column.key === lastPinnedKey();
                             const value = () => readValue(entry().row, column);
                             const cellCtx = (): TableCellContext<T> => ({ ...ctx(), selected: isSelected(), column, colIndex: colIndex(), value: value() });
@@ -1336,13 +1371,13 @@ export function Table<T>(props: TableProps<T>) {
                                 role={cellRole()}
                                 aria-colindex={leadCount() + colIndex() + 1}
                                 data-col-key={column.key}
-                                data-pinned={isPinned() ? "start" : undefined}
+                                data-pinned={column.pinned}
                                 data-pinned-edge={isLastPinned() ? "" : undefined}
                                 class={cn(
                                   "flex min-w-0 items-center tabular-nums",
                                   cellPaddingClass(),
                                   isPinned()
-                                    ? cn("sticky z-10 shrink-0 focus-within:z-20", pinnedBodyBg, isLastPinned() && pinnedEdgeClass)
+                                    ? cn("sticky z-10 shrink-0 focus-within:z-20", pinnedBodyBg, isLastPinned() && pinnedEdgeClass, isFirstEnd() && pinnedEndEdgeClass)
                                     : cn("absolute inset-y-0 start-0", cellMotion(column.key)),
                                   alignClass(column.align),
                                   isDragging(column.key) && "z-20 bg-(--table-bg) shadow-raised",
@@ -1350,7 +1385,7 @@ export function Table<T>(props: TableProps<T>) {
                                 )}
                                 style={
                                   isPinned()
-                                    ? { "inset-inline-start": px(pinOffsets()[column.key] ?? 0), width: px(widthOf(column.key)) }
+                                    ? pinStyle(column)
                                     : { width: px(widthOf(column.key)), transform: translateX(column.key) }
                                 }
                               >

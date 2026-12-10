@@ -40,7 +40,7 @@ export default {
       id: "pinned",
       title: "Pinned Columns and Compact Density",
       description:
-        'Pin leading columns and toggle `size="sm"` for dense operational tables.',
+        'Pin identifier columns to the start and row actions to the end, and toggle `size="sm"` for dense operational tables.',
     },
     {
       id: "reorder-rows",
@@ -353,7 +353,7 @@ export default {
         },
         {
           name: "data-pinned",
-          description: "Present on columns pinned to `start`.",
+          description: "`start` or `end` on pinned columns.",
         },
         {
           name: "data-pinned-edge",
@@ -428,9 +428,9 @@ export default {
         },
         {
           name: "pinned",
-          type: `"start"`,
+          type: `"start" | "end"`,
           description:
-            "Keep this column sticky at the start edge during horizontal scroll.",
+            "Keep this column sticky at the start or end edge during horizontal scroll. End-pinned columns sit last, in their given order; reordering stays between the pinned groups.",
         },
         {
           name: "resizable",
