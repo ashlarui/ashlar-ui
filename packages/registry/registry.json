@@ -2727,6 +2727,47 @@
    }
   },
   {
+   "name": "text-type",
+   "type": "registry:ui",
+   "title": "Text Type",
+   "description": "Text that types itself out behind a caret, one line or several in turn.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/text-type.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Text"
+   }
+  },
+  {
+   "name": "text-rotate",
+   "type": "registry:ui",
+   "title": "Text Rotate",
+   "description": "A word that rolls to the next on a timer, pausing on hover and off screen.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion",
+    "text-cascade"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/text-rotate.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Text"
+   }
+  },
+  {
    "name": "magnetic",
    "type": "registry:ui",
    "title": "Magnetic",
