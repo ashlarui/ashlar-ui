@@ -1,3 +1,5 @@
+<img src="assets/brand/ashlar-mark.svg" width="56" height="56" alt="" />
+
 # solid-ashlar
 
 Dense, calm, accessible UI components for **SolidJS 2.0**, with design tokens you own.
