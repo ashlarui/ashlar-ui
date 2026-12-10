@@ -1,8 +1,8 @@
 import { For, Match, Switch, createSignal } from "solid-js";
 import { AutoHeight } from "@ashlar-ui/ui/components/auto-height";
-import { Highlight, HighlightItem } from "@ashlar-ui/ui/components/highlight";
+import { SegmentedControl } from "@ashlar-ui/ui/components/segmented-control";
 
-const tabs = ["Summary", "Fees", "Limits"] as const;
+type Tab = "summary" | "fees" | "limits";
 
 const fees = [
   ["Card payments", "1.4% + $0.25"],
@@ -13,39 +13,25 @@ const fees = [
 ];
 
 export default function AutoHeightDemo() {
-  const [tab, setTab] = createSignal<(typeof tabs)[number]>("Summary");
+  const [tab, setTab] = createSignal<Tab>("summary");
   return (
-    <div class="w-88 max-w-full rounded-2xl bg-card shadow-raised">
-      <Highlight
-        role="tablist"
-        aria-label="Plan details"
+    <div class="flex w-88 max-w-full flex-col gap-3">
+      <SegmentedControl
+        ariaLabel="Plan details"
         value={tab()}
-        hover={false}
-        highlightClass="rounded-md bg-background shadow-raised dark:bg-fill-active dark:shadow-none"
-        class="m-3 mb-0 flex gap-0.5 rounded-lg bg-muted p-0.5"
-      >
-        <For each={tabs}>
-          {(t) => (
-            <HighlightItem
-              as="button"
-              type="button"
-              role="tab"
-              aria-selected={tab() === t ? "true" : "false"}
-              value={t}
-              onClick={() => setTab(t)}
-              class="h-7 flex-1 cursor-pointer rounded-md text-ui-sm font-medium text-muted-foreground outline-none data-highlighted:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {t}
-            </HighlightItem>
-          )}
-        </For>
-      </Highlight>
-      <AutoHeight contentClass="p-4" role="tabpanel" aria-label={tab()}>
+        onChange={(v) => setTab(v as Tab)}
+        options={[
+          { value: "summary", label: "Summary" },
+          { value: "fees", label: "Fees" },
+          { value: "limits", label: "Limits" },
+        ]}
+      />
+      <AutoHeight class="rounded-2xl bg-card shadow-raised" contentClass="p-4">
         <Switch>
-          <Match when={tab() === "Summary"}>
+          <Match when={tab() === "summary"}>
             <p class="text-ui text-muted-foreground">Standard pricing, paid out every two business days.</p>
           </Match>
-          <Match when={tab() === "Fees"}>
+          <Match when={tab() === "fees"}>
             <dl class="flex flex-col gap-2 text-ui">
               <For each={fees}>
                 {([k, v]) => (
@@ -57,7 +43,7 @@ export default function AutoHeightDemo() {
               </For>
             </dl>
           </Match>
-          <Match when={tab() === "Limits"}>
+          <Match when={tab() === "limits"}>
             <p class="text-ui text-muted-foreground">
               Up to $50,000 a day in card volume. Ask support to raise it once you have three months of history.
             </p>
