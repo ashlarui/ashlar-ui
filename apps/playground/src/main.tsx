@@ -3,6 +3,7 @@ import { createSignal, For } from "solid-js";
 import { Button } from "@solid-ashlar/ui/components/button";
 import { SegmentedControl } from "@solid-ashlar/ui/components/segmented-control";
 import { ControlSizeContext } from "@solid-ashlar/core/control-size";
+import { LogoMark } from "./logo";
 import "./app.css";
 
 const VARIANTS = ["default", "secondary", "outline", "ghost", "destructive", "link", "inverse"] as const;
@@ -27,7 +28,10 @@ function App() {
   return (
     <main class="mx-auto flex max-w-3xl flex-col gap-8 p-10">
       <header class="flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-ui-lg font-semibold">solid-ashlar</h1>
+        <h1 class="flex items-center gap-2 text-ui-lg font-semibold">
+          <LogoMark size={20} />
+          solid-ashlar
+        </h1>
         <div class="flex gap-2">
           <SegmentedControl
             ariaLabel="Theme"
