@@ -2750,6 +2750,26 @@
    }
   },
   {
+   "name": "highlight",
+   "type": "registry:ui",
+   "title": "Highlight",
+   "description": "One background that glides to the hovered or selected item in a list, menu, grid or tab row.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "motion"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/highlight.tsx",
+     "type": "registry:ui"
+    }
+   ],
+   "meta": {
+    "category": "Motion"
+   }
+  },
+  {
    "name": "sortable-stack",
    "type": "registry:ui",
    "title": "Sortable Stack",
