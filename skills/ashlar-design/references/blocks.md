@@ -1,11 +1,11 @@
 # Blocks and templates
 
-A **block** is one region built from library parts (a KPI row, a settings group, an inbox). A **template** is a whole screen of blocks inside an app shell (`admin-dashboard` is the reference). Both are compositions: if a part exists, use it; if a block needs a new part, build the part first.
+A **block** is one region built from library parts (a KPI row, a settings group, an inbox). A **template** is a whole screen of blocks inside an app shell. Both are compositions: if a part exists, use it; if a block needs a new part, build the part first.
 
 ## Composition rules
 
 - Install as one file built only from library parts, so the buyer can edit every line. Sample data is generated in the file (a seeded generator) and replaced through a `data` prop.
-- Export each page or region on its own (`AdminOverview`) as well as the whole screen.
+- Export each page or region on its own (an `Overview` part) as well as the whole screen.
 - Use container queries so it fits a preview frame, a split pane or a full page. Offer `frame="page" | "window"` for templates: `page` fills the viewport with a sticky sidebar and a mobile drawer, `window` is bounded.
 - One `h1` per page; sections below use `h2`. The header shows where you are (a breadcrumb), so the page title is not repeated in a second header bar.
 - Domain-specific sample data (orders, customers, runs, invoices) that looks real: names, dates relative to today, believable totals. Never lorem ipsum, never round numbers everywhere.
