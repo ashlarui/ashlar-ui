@@ -4744,6 +4744,41 @@
    "meta": {
     "category": "Forms"
    }
+  },
+  {
+   "name": "admin-dashboard",
+   "type": "registry:block",
+   "title": "Admin Dashboard",
+   "description": "A store back office: KPIs, revenue, top products, orders and customers in an app shell.",
+   "registryDependencies": [
+    "theme",
+    "utils",
+    "icons",
+    "nav-menu",
+    "app-shell",
+    "badge",
+    "button",
+    "card",
+    "area-chart",
+    "data-table",
+    "empty-state",
+    "search-button",
+    "segmented-control",
+    "stat-card",
+    "user-menu",
+    "workspace-switcher"
+   ],
+   "files": [
+    {
+     "path": "packages/ui/src/components/admin-dashboard.tsx",
+     "type": "registry:block",
+     "target": "components/ui/admin-dashboard.tsx"
+    }
+   ],
+   "meta": {
+    "category": "Templates",
+    "pro": true
+   }
   }
  ]
 }

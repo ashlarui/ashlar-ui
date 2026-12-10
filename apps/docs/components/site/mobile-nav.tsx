@@ -6,7 +6,7 @@ import { ChevronRightIcon, MenuIcon, SearchIcon, XIcon } from "@ashlar-ui/ui/ico
 import { AshlarMark } from "@/components/site/logo";
 import { ui, type Locale } from "@/lib/i18n";
 
-export type NavGroup = { title: string; links: { href: string; title: string; isNew?: boolean }[] };
+export type NavGroup = { title: string; links: { href: string; title: string; isNew?: boolean; isPro?: boolean }[] };
 
 /**
  * The sidebar as a sheet on small screens: a filter at the top, sections that fold (the one
@@ -127,6 +127,11 @@ export default function MobileNav(props: { groups: NavGroup[]; pathname: string;
                                   <Show when={l.isNew}>
                                     <span class="ms-auto rounded-full bg-secondary px-1.5 text-[10px] leading-4 font-medium text-muted-foreground">
                                       {t.newBadge}
+                                    </span>
+                                  </Show>
+                                  <Show when={l.isPro}>
+                                    <span class="ms-auto rounded-full px-1.5 text-[10px] leading-4 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--border-strong)]">
+                                      {t.proBadge}
                                     </span>
                                   </Show>
                                 </a>

@@ -84,6 +84,7 @@ const en = {
   allComponents: "All components",
   changelog: "Changelog",
   newBadge: "New",
+  proBadge: "Pro",
   // Page chrome
   onThisPage: "On this page",
   copyPage: "Copy page",
@@ -183,6 +184,7 @@ const en = {
     Charts: "Charts",
     Agents: "Agents",
     Blocks: "Blocks",
+    Templates: "Templates",
   } as Record<string, string>,
   accents: { neutral: "Neutral", blue: "Blue", green: "Green", orange: "Orange", rose: "Rose", violet: "Violet" } as Record<string, string>,
 };
@@ -215,6 +217,7 @@ const zhHant: Dict = {
   allComponents: "所有元件",
   changelog: "更新日誌",
   newBadge: "新",
+  proBadge: "Pro",
   onThisPage: "本頁內容",
   copyPage: "複製頁面",
   copied: "已複製",
@@ -310,6 +313,7 @@ const zhHant: Dict = {
     Charts: "圖表",
     Agents: "Agent",
     Blocks: "區塊",
+    Templates: "範本",
   },
   accents: { neutral: "中性", blue: "藍", green: "綠", orange: "橙", rose: "玫瑰", violet: "紫" },
 };
@@ -340,6 +344,7 @@ const ja: Dict = {
   allComponents: "すべてのコンポーネント",
   changelog: "変更履歴",
   newBadge: "新着",
+  proBadge: "Pro",
   onThisPage: "このページの内容",
   copyPage: "ページをコピー",
   copied: "コピーしました",
@@ -435,6 +440,7 @@ const ja: Dict = {
     Charts: "チャート",
     Agents: "エージェント",
     Blocks: "ブロック",
+    Templates: "テンプレート",
   },
   accents: { neutral: "ニュートラル", blue: "ブルー", green: "グリーン", orange: "オレンジ", rose: "ローズ", violet: "バイオレット" },
 };

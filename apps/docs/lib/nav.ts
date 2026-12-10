@@ -2,7 +2,7 @@ import { getGroups } from "./docs";
 import { guides } from "./guides";
 import { ui, type Locale } from "./i18n";
 
-export type NavLink = { href: string; title: string; isNew?: boolean };
+export type NavLink = { href: string; title: string; isNew?: boolean; isPro?: boolean };
 
 /** Recently added components, marked "New" in the sidebar. Trim as they settle in. */
 const NEW = new Set(["text-type", "text-rotate", "questionnaire", "preview-link", "pinned-list", "auto-height", "kanban", "event-calendar", "gantt", "highlight", "close-button", "search-field", "tag-group", "file-upload", "agent-log", "glow-border", "chat-message", "chat-composer", "chat-history", "thinking-loader"]);
@@ -14,7 +14,7 @@ export function sidebar() {
     guides: guides.filter((g) => g.slug !== "changelog").map((g) => ({ href: g.href, title: g.frontmatter.title })),
     categories: getGroups().map((g) => ({
       title: g.category,
-      links: g.items.map((i) => ({ href: `/docs/${i.name}/`, title: i.title, isNew: NEW.has(i.name) })),
+      links: g.items.map((i) => ({ href: `/docs/${i.name}/`, title: i.title, isNew: NEW.has(i.name), isPro: !!i.meta?.pro })),
     })) as NavCategory[],
   };
 }

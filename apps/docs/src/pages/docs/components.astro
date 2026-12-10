@@ -27,14 +27,25 @@ const t = ui(locale);
       <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {g.items.map((item) => (
           <article class="flex flex-col overflow-hidden rounded-xl bg-card shadow-raised">
-            <div class="flex min-h-44 flex-1 items-center justify-center p-6">
-              <Demo client:visible id={item.name} />
-            </div>
+            {item.meta?.category === "Templates" ? (
+              <div class="pointer-events-none relative h-52 overflow-hidden" inert aria-hidden="true">
+                <div class="absolute start-0 top-0 h-[333.4%] w-[333.4%] origin-top-left scale-[0.3] p-6 rtl:origin-top-right">
+                  <Demo client:visible id={item.name} />
+                </div>
+              </div>
+            ) : (
+              <div class="flex min-h-44 flex-1 items-center justify-center p-6">
+                <Demo client:visible id={item.name} />
+              </div>
+            )}
             <a
               href={localize(`/docs/${item.name}/`, locale)}
               class="flex flex-col gap-0.5 border-t border-border px-4 py-3 outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
             >
-              <span class="text-ui font-medium">{item.title}</span>
+              <span class="flex items-center gap-2 text-ui font-medium">
+                {item.title}
+                {item.meta?.pro && <span class="rounded-full px-1.5 text-[10px] leading-4 font-medium shadow-[inset_0_0_0_1px_var(--border-strong)]">{t.proBadge}</span>}
+              </span>
               <span lang="en" class="text-ui-sm text-muted-foreground">{item.description}</span>
             </a>
           </article>

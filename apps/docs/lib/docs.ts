@@ -14,6 +14,7 @@ export const CATEGORIES = [
   "Charts",
   "Agents",
   "Blocks",
+  "Templates",
 ] as const;
 
 export type RegistryItem = {
@@ -24,7 +25,7 @@ export type RegistryItem = {
   dependencies?: string[];
   registryDependencies?: string[];
   files: { path: string; type: string; target?: string }[];
-  meta?: { category?: string };
+  meta?: { category?: string; /** A paid AshlarUI Pro item (D-010). */ pro?: boolean };
 };
 
 const items = registry.items as RegistryItem[];

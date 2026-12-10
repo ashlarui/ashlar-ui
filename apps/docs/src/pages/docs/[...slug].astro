@@ -119,7 +119,10 @@ const toc = doc
       <article class="flex min-w-0 max-w-3xl flex-col gap-12">
         <header class="flex flex-col gap-3">
           <Breadcrumbs items={[{ title: t.components, href: "/docs/components/" }, { title: t.cat[category] ?? category, href: `/docs/components/#${category.toLowerCase()}` }, { title: item.title }]} />
-          <h2 class="text-3xl font-semibold tracking-tight">{item.title}</h2>
+          <h2 class="flex items-center gap-3 text-3xl font-semibold tracking-tight">
+            {item.title}
+            {item.meta?.pro && <span class="rounded-full px-2 py-0.5 text-ui-sm font-medium tracking-normal shadow-[inset_0_0_0_1px_var(--border-strong)]">{t.proBadge}</span>}
+          </h2>
           <p lang="en" class="max-w-xl text-ui-lg text-muted-foreground">{item.description}</p>
           {locale !== "en" && <p class="w-fit rounded-control-md bg-secondary px-2.5 py-1 text-ui-sm text-muted-foreground">{t.untranslated}</p>}
         </header>

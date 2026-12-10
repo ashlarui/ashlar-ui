@@ -45,6 +45,7 @@ const chevron = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
                 <a href={withBase(l.href)} aria-current={path === l.href ? "page" : undefined} class={link}>
                   {l.title}
                   {l.isNew && <span class="ms-auto rounded-full bg-secondary px-1.5 text-[10px] leading-4 font-medium text-muted-foreground">{t.newBadge}</span>}
+                  {l.isPro && <span class="ms-auto rounded-full px-1.5 text-[10px] leading-4 font-medium text-foreground shadow-[inset_0_0_0_1px_var(--border-strong)]">{t.proBadge}</span>}
                 </a>
               ))}
             </div>
