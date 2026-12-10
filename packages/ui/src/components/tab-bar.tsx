@@ -1,6 +1,7 @@
 import type { JSX, ValidComponent } from "@solidjs/web";
 import { dynamic } from "@solidjs/web";
-import { createMemo, Show, omit } from "solid-js";
+import { createMemo, createSignal, onSettled, Show, omit } from "solid-js";
+import { reducedMotion } from "../lib/motion";
 import { cn } from "../lib/utils";
 import { useLocale } from "./locale-provider";
 
@@ -13,16 +14,76 @@ import { useLocale } from "./locale-provider";
  *     <TabBarItem icon={<InboxIcon />} activeIcon={<InboxFilledIcon />} label="Inbox" active />
  *     <TabBarItem icon={<CalendarDaysIcon />} label="Calendar" as="a" href="/calendar" />
  *   </TabBar>
+ *
+ * With `indicator`, one pill sits behind the active icon and glides to the next active item, so the
+ * eye follows the switch. It finds the active item by its `data-active`, so it works with links and
+ * router state as well as `active`.
  */
 
-export function TabBar(props: JSX.HTMLAttributes<HTMLElement>) {
-  const rest = omit(props, "class");
+export type TabBarProps = JSX.HTMLAttributes<HTMLElement> & {
+  /** A pill behind the active icon that slides between items. Default false. */
+  indicator?: boolean;
+};
+
+export function TabBar(props: TabBarProps) {
+  const rest = omit(props, "class", "indicator", "children");
+  const [pill, setPill] = createSignal<{ x: number; y: number } | null>(null, { ownedWrite: true });
+  const [instant, setInstant] = createSignal(true, { ownedWrite: true });
+  let nav!: HTMLElement;
+
+  const place = () => {
+    const icon = nav.querySelector<HTMLElement>('[data-slot="tab-bar-item"][data-active] [data-slot="tab-bar-icon"]');
+    if (!icon) return setPill(null);
+    const a = icon.getBoundingClientRect();
+    const o = nav.getBoundingClientRect();
+    // From nothing, appear in place; afterwards, slide.
+    setInstant(!pill() || reducedMotion());
+    setPill({ x: a.left - o.left - nav.clientLeft, y: a.top - o.top - nav.clientTop });
+    if (instant()) requestAnimationFrame(() => setInstant(reducedMotion()));
+  };
+
+  onSettled(() => {
+    if (!props.indicator) return;
+    place();
+    const mutations = new MutationObserver(place);
+    mutations.observe(nav, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-active"] });
+    const sizes = new ResizeObserver(() => {
+      setInstant(true);
+      place();
+    });
+    sizes.observe(nav);
+    return () => {
+      mutations.disconnect();
+      sizes.disconnect();
+    };
+  });
+
   return (
     <nav
+      ref={nav}
       data-slot="tab-bar"
-      class={cn("flex w-full min-w-0 items-stretch border-t border-border bg-background px-1 pb-[env(safe-area-inset-bottom)]", props.class)}
+      data-indicator={props.indicator ? "" : undefined}
+      class={cn(
+        "relative flex w-full min-w-0 items-stretch border-t border-border bg-background px-1 pb-[env(safe-area-inset-bottom)]",
+        props.class,
+      )}
       {...rest}
-    />
+    >
+      <Show when={props.indicator && pill()}>
+        {(p) => (
+          <span
+            aria-hidden="true"
+            data-slot="tab-bar-indicator"
+            class={cn(
+              "pointer-events-none absolute top-0 left-0 h-7 w-12 rounded-full bg-fill-active",
+              !instant() && "transition-[translate] duration-standard ease-ash motion-reduce:transition-none",
+            )}
+            style={{ translate: `${p().x}px ${p().y}px` }}
+          />
+        )}
+      </Show>
+      {props.children}
+    </nav>
   );
 }
 

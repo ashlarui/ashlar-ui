@@ -12,6 +12,7 @@ export default {
   accessibility: [
     "The bar is a `nav` landmark; give it an `aria-label` when there is more than one.",
     "The active item carries `aria-current=\"page\"`; its label is the accessible name.",
+    "The sliding indicator is decoration; under reduced motion it moves without gliding.",
     "An attention dot announces \"New activity\" from the locale; counts above 99 read \"99+\".",
   ],
   usage: {
@@ -25,6 +26,11 @@ export default {
   composition: `TabBar
 └── TabBarItem`,
   examples: [
+    {
+      id: "indicator",
+      title: "Sliding Indicator",
+      description: "One pill glides from the old active icon to the new one.",
+    },
     {
       id: "links",
       title: "Links",
@@ -52,7 +58,15 @@ export default {
     {
       name: "TabBar",
       extends: "nav",
-      props: [],
+      props: [
+        {
+          name: "indicator",
+          type: "boolean",
+          default: "false",
+          description: "A pill behind the active icon that glides to the next active item. It follows `data-active`, so links and router state work too.",
+        },
+      ],
+      dataAttributes: [{ name: "data-indicator", description: "While the sliding indicator is on." }],
     },
     {
       name: "TabBarItem",
