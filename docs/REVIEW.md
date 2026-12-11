@@ -22,5 +22,6 @@ Each item can be checked mechanically. Cite the decision a finding breaks.
 - [ ] Release changes follow `D-021`: squash into `dev`; release notes reach `dev` as the changelog entry through a `docs(changelog)` PR; a `chore(release): vX.Y.Z` merge commit into `main`; version only in the `vX.Y.Z` tag, created from that changelog entry; production deploys only a `v*` tag from `main`.
 - [ ] Refund copy and code follow `D-022`: 14 days, no questions; a refund revokes the licence key, the Worker entitlement and template access, and the pricing page, terms and Komori agree.
 - [ ] Licence copy follows `D-023`: Pro items allowed in end products, not in public repositories, packages or kits; the licence ends on refund, with no use in new work after it.
+- [ ] Pro docs changes follow `D-024`: no source maps, `?raw` imports or code tabs that show Pro source, and the private deploy's Pro source check still runs.
 - [ ] New components have a registry item, a demo, a `content/docs/<name>.ts` page, and keyboard support.
 - [ ] `pnpm typecheck && pnpm build` pass; visual changes come with light and dark screenshots.
