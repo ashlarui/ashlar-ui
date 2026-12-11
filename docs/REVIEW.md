@@ -14,7 +14,7 @@ Each item can be checked mechanically. Cite the decision a finding breaks.
 - [ ] A Pro item has `meta.pro: true` and no checkout, licence or gating code, and is not rebuilt from another library's paid item (`D-010`).
 - [ ] No Pro source, example or docs page in this repository; Pro items are only listed on the Pro guide page (`D-011`).
 - [ ] Product kind matches `D-015`: a single part is `registry:ui`, a section or page is `registry:block` (free or Pro), and a whole app is a Pro template outside `/r`; no single page is labelled a template.
-- [ ] Pricing copy matches `D-016`: one solo tier, one-time, lifetime updates scoped to the SolidJS edition, and no subscription or other-framework promise.
+- [ ] Pricing copy matches `D-016` and `D-026`: Solo (USD 149, one developer) and Team (USD 349, up to 10 developers in one company), both one-time, lifetime updates scoped to the SolidJS edition, and no subscription, per-seat or other-framework promise.
 - [ ] Payment and licence code goes through Stripe Managed Payments and Komori, and `/r/pro/*` checks the key signature and revocation list without calling Komori per request (`D-017`).
 - [ ] Pro source reaches the browser only from the Worker for a signed-in entitled buyer, with `private, no-store`; entitlement writes are idempotent; licence-key claim exists on `/account` (`D-018`).
 - [ ] No login, licence or gating code in this repository, and docs do not describe how keys are checked or revoked; templates ship from their own private repositories, never `ashlar-ui-pro` (`D-019`).
