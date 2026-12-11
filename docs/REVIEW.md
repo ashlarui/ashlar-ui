@@ -26,6 +26,7 @@ Each item can be checked mechanically. Cite the decision a finding breaks.
 - [ ] Licence copy defines a developer per `D-027`: an individual who accesses or writes code with Pro source, counted per person, not concurrently; end users and CI do not count; Solo is one person, Team is one company.
 - [ ] Upgrade copy follows `D-028`: Solo to Team at any time for the price difference, handled by refunding the full Solo order (or a one-time code once ASH-57 ships), never by partial refunds on the Team order.
 - [ ] Licence copy follows `D-029`: licensor is the owner trading as Niskan516 Labs, Hong Kong law, AI training banned but AI coding assistants allowed, 14-day cure, purchases keep their licence version.
+- [ ] Pricing changes follow `D-030`: Team steps with Solo (349/449/549 against 149/199/249), and no payment link or pricing page goes public before buyer sign-in serves Pro source.
 - [ ] Komori admin changes follow `D-025`: SolidJS 2 and AshlarUI components from the registries, missing parts filed as AshlarUI issues rather than built as Komori-only copies, and no new React screens.
 - [ ] New components have a registry item, a demo, a `content/docs/<name>.ts` page, and keyboard support.
 - [ ] `pnpm typecheck && pnpm build` pass; visual changes come with light and dark screenshots.
