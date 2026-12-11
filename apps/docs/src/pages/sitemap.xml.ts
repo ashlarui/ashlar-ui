@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { posts } from "@/lib/blog";
+import { legalPages } from "@/lib/legal";
 import { docPaths } from "@/lib/doc-paths";
 import { LOCALES } from "@/lib/i18n";
 import { COMPONENTS_HREF } from "@/lib/pages";
@@ -24,6 +25,7 @@ export const GET: APIRoute = () => {
     ...posts.map(
       (p) => `  <url>\n    <loc>${SITE}${p.href}</loc>\n    <lastmod>${p.frontmatter.updated ?? p.frontmatter.date}</lastmod>\n  </url>`,
     ),
+    ...legalPages.map((p) => `  <url>\n    <loc>${SITE}${p.href}</loc>\n    <lastmod>${p.frontmatter.effective}</lastmod>\n  </url>`),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
