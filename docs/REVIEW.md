@@ -23,5 +23,6 @@ Each item can be checked mechanically. Cite the decision a finding breaks.
 - [ ] Refund copy and code follow `D-022`: 14 days, no questions; a refund revokes the licence key, the Worker entitlement and template access, and the pricing page, terms and Komori agree.
 - [ ] Licence copy follows `D-023`: Pro items allowed in end products, not in public repositories, packages or kits; the licence ends on refund, with no use in new work after it.
 - [ ] Pro docs changes follow `D-024`: no source maps, `?raw` imports or code tabs that show Pro source, and the private deploy's Pro source check still runs.
+- [ ] Komori admin changes follow `D-025`: SolidJS 2 and AshlarUI components from the registries, missing parts filed as AshlarUI issues rather than built as Komori-only copies, and no new React screens.
 - [ ] New components have a registry item, a demo, a `content/docs/<name>.ts` page, and keyboard support.
 - [ ] `pnpm typecheck && pnpm build` pass; visual changes come with light and dark screenshots.
