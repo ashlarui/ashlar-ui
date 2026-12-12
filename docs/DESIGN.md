@@ -28,9 +28,15 @@ Controls are 24 / 28 / 32 / 36px (`xs`, `sm`, `default`, `lg`); 32px is the defa
 
 Containers use `frame-*` with `frame-p-*`; their children use `rounded-inner`. Controls use `rounded-control` (`-md` at sm, `-sm` at xs). Never exceed `--radius-max`.
 
-## 8. Motion with restraint
+## 8. Motion is the signature
 
-Springs settle without bounce (`SPRING_THUMB`, `SPRING_PANEL` in `lib/motion.ts`). Under `prefers-reduced-motion`, cross-fade instead of moving. Buttons do not scale when pressed.
+Every component moves in the way that fits what it does. A radio's dot travels to the new choice, a menu grows out of its trigger, and a drawer slides on its own curve. Each component's motion is the best version among the reference libraries, rebuilt in our tokens; the per-component list is the Motion map in `skills/ashlar-design/references/motion.md`, and a component is not done until its row there is met.
+
+- Input-aware: under the pointer things glide; from the keyboard highlights jump and popups appear at once (`lib/glide.ts`).
+- Springs settle without bounce (`SPRING_THUMB`, `SPRING_PANEL`); a small overshoot only for a pop in place.
+- Every pressable control dips on press: buttons 0.97, icon buttons 0.94, checkboxes and radios 0.92, large cards 0.98 or more.
+- Exits are quicker and quieter than entrances.
+- Under `prefers-reduced-motion`, positions jump and only opacity fades; the state change is never dropped.
 
 ## 9. Accessible by default
 
