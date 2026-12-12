@@ -31,3 +31,4 @@ Each item can be checked mechanically. Cite the decision a finding breaks.
 - [ ] Komori admin changes follow `D-025`: SolidJS 2 and AshlarUI components from the registries, missing parts filed as AshlarUI issues rather than built as Komori-only copies, and no new React screens.
 - [ ] New components have a registry item, a demo, a `content/docs/<name>.ts` page, and keyboard support.
 - [ ] `pnpm typecheck && pnpm build` pass; visual changes come with light and dark screenshots.
+- [ ] A changed or new component meets its row in the Motion map, has one if it is new, and moves only by opacity under reduced motion (`D-034`).
