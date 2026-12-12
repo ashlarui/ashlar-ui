@@ -89,6 +89,7 @@ const en = {
   proBadge: "Pro",
   getPro: "Get Pro",
   proCode: "The source of this Pro item comes with AshlarUI Pro, which is not on sale yet.",
+  proSignIn: "Bought AshlarUI Pro? Sign in to see the code.",
   // Page chrome
   onThisPage: "On this page",
   copyPage: "Copy page",
@@ -226,6 +227,7 @@ const zhHant: Dict = {
   proBadge: "Pro",
   getPro: "取得 Pro",
   proCode: "此 Pro 項目的原始碼隨 AshlarUI Pro 提供，目前尚未開售。",
+  proSignIn: "已購買 AshlarUI Pro？登入即可查看程式碼。",
   onThisPage: "本頁內容",
   copyPage: "複製頁面",
   copied: "已複製",
@@ -357,6 +359,7 @@ const ja: Dict = {
   proBadge: "Pro",
   getPro: "Pro を入手",
   proCode: "この Pro アイテムのソースコードは AshlarUI Pro に含まれます。現在は未販売です。",
+  proSignIn: "AshlarUI Pro を購入済みですか？サインインするとコードを表示できます。",
   onThisPage: "このページの内容",
   copyPage: "ページをコピー",
   copied: "コピーしました",
